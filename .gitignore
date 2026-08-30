@@ -1,0 +1,20 @@
+# Database (don't commit the actual .db file, only the schema scripts)
+data/*.db
+
+# Maven build output
+target/
+
+# IntelliJ / JetBrains project files
+.idea/
+*.iml
+out/
+
+# Compiled class files
+*.class
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
