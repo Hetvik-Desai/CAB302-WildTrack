@@ -17,8 +17,10 @@ public class MapController {
 
     @FXML
     public void initialize() {
+        //WebEngine, used to load pages and run javascript against
         WebEngine engine = webView.getEngine();
-
+        //Listener for page state, if success load sighting markers as
+        //addMarker does not exist until leaflet has run
         engine.getLoadWorker().stateProperty().addListener((obs, old, state) -> {
             if (state == Worker.State.SUCCEEDED) {
                 for (Sighting s : mapService.getAllSightings()) {
@@ -29,7 +31,7 @@ public class MapController {
                 }
             }
         });
-
+        //HTML connector, triggers the above listener
         engine.load(getClass()
                 .getResource("/com/wildtrack/html/map.html")
                 .toExternalForm());
