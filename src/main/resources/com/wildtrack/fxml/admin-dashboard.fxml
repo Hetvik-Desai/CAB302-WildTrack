@@ -11,5 +11,5 @@
         <Insets top="40" right="40" bottom="40" left="40"/>
     </padding>
     <Label fx:id="welcomeLabel" text="Welcome, Admin!" style="-fx-font-size: 18px;"/>
-    <Label text="Researcher dashboard placeholder - pecies, user and content management go here."/>
+    <Label text="Admin dashboard placeholder - species, user and content management go here."/>
 </VBox>

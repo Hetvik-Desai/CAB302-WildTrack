@@ -102,7 +102,7 @@ public class LoginController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
             Parent root = loader.load();
 
-            // Placeholder dashboards can show who's logged in;
+            // Placeholder dashboards will show who's logged in;
 
             Object controller = loader.getController();
             if (controller instanceof ExplorerDashboardController c) {
