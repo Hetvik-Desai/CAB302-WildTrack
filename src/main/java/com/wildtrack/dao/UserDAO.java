@@ -2,6 +2,7 @@ package com.wildtrack.dao;
 
 import com.wildtrack.model.User;
 
+import javax.swing.text.html.Option;
 import java.util.List;
 import java.util.Optional;
 
@@ -12,6 +13,8 @@ import java.util.Optional;
 public interface UserDAO {
     /** Finds one user by their unique username. */
     Optional<User> findByUsername(String username);
+    /** Finds one user by their unique email ID. */
+    Optional<User> findByEmail(String email);
     /** Finds one user by the database-generated ID. */
     Optional<User> findById(int userId);
     /** Returns every user in a predictable alphabetical order. */
