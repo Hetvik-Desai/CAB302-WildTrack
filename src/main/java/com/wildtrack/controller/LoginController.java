@@ -41,6 +41,7 @@ public class LoginController {
     // so they don't have to hit the real SQLite database.
     private UserDAO userDAO = new SqliteUserDAO(DatabaseConnection.getInstance());
 
+    /** Package-private on purpose - only LoginControllerTest needs this. */
     void setUserDAO(UserDAO userDAO) {
         this.userDAO = userDAO;
     }
@@ -71,9 +72,7 @@ public class LoginController {
 
     /**
      * Runs when the user clicks "Log in". Delegates the actual decision to
-     * authenticate(), then updates the UI based on the result. Kept thin on
-     * purpose so the real logic in authenticate() can be unit tested without
-     * needing JavaFX running.
+     * authenticate(), then updates the UI based on the result.
      */
     @FXML
     private void handleLogin() {
