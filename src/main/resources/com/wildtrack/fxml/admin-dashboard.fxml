@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!--
+  Temporary placeholder dashboard for the Admin role.
+  Stands in until M5 builds the real admin dashboard (species/user/content
+  management).
+-->
+
 <?import javafx.geometry.Insets ?>
 <?import javafx.scene.control.Label ?>
 <?import javafx.scene.layout.VBox?>

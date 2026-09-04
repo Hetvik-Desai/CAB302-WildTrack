@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!--
+  Temporary placeholder dashboard for the Researcher role.
+  Stands in until M4 build the migration timeline (US-R09) and pattern-change
+  alerts (US-R10/US-R11).
+-->
+
 <?import javafx.geometry.Insets ?>
 <?import javafx.scene.control.Label ?>
 <?import javafx.scene.layout.VBox?>

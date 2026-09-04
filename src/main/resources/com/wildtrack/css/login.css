@@ -1,3 +1,7 @@
+/*
+ * Stylesheet for login.fxml.
+ * Colour palette taken directly from the team's medium-fidelity mockup
+ */
 .root-pane {
     -fx-background-color: #FEFCF9;
 }
@@ -71,6 +75,8 @@
     -fx-text-fill: #666666;
 }
 
+/* Used by errorLabel in LoginController - stays empty/invisible until
+   handleLogin() sets a validation or auth failure message. */
 .error-text {
     -fx-font-size: 12px;
     -fx-text-fill: #B00020;
@@ -98,7 +104,7 @@
     -fx-font-size: 12px;
     -fx-text-fill: #111111;
 }
-
+/* Placeholder for the real photo from the medium fidelity until it's added */
 .photo-pane {
     -fx-background-color: linear-gradient(to bottom right, #BDBDBD, #666666);
     -fx-min-width: 400;

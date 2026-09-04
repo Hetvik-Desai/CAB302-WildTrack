@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!--
+  Login screen for WildTrack (US-S01).
+  Layout matches the team's medium-fidelity design: a form on the left
+  (email/password) and a photo panel on the right. Styling is in
+  login.css rather than inline, so the visual design can change without
+  touching this file.
+-->
+
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
@@ -15,6 +23,10 @@
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.wildtrack.controller.LoginController"
             stylesheets="@../css/login.css" styleClass="root-pane">
+
+    <!-- Top nav bar - just visual for now. The Log in/Sign up buttons here
+         aren't routed to anything since we're already on the login screen and
+         sign-up isn't built yet. -->
 
     <top>
         <HBox alignment="CENTER_LEFT" spacing="24" styleClass="nav-bar">
@@ -35,6 +47,7 @@
 
     <center>
         <HBox>
+            <!-- Login form -->
             <VBox alignment="CENTER_LEFT" spacing="18" styleClass="form-pane"
                   HBox.hgrow="ALWAYS" maxWidth="520">
                 <padding><Insets top="60" right="70" bottom="60" left="70"/></padding>
@@ -52,6 +65,8 @@
                     <Label text="Use 8 or more characters with a mix of letters, numbers &amp; symbols"
                            styleClass="helper-text" wrapText="true"/>
                 </VBox>
+                <!-- Left empty until handleLogin() sets a message; also
+                     cleared at the top of every login attempt. -->
 
                 <Label fx:id="errorLabel" styleClass="error-text" wrapText="true"/>
 
@@ -64,15 +79,8 @@
                 </HBox>
             </VBox>
 
-            <!-- Right-hand photo panel. To use the real photo from the mockup:
-                 1. Save it as src/main/resources/com/wildtrack/images/login-hero.jpg
-                 2. Add: <?import javafx.scene.image.Image?> and
-                          <?import javafx.scene.image.ImageView?>
-                 3. Replace the Label below with:
-                    <ImageView preserveRatio="false" fitWidth="700">
-                        <image><Image url="@../images/login-hero.jpg"/></image>
-                    </ImageView>
-                    wrapped so it fills the StackPane. -->
+            <!-- Right-hand photo panel. Placeholder section until we have
+               the real photo from the design -->
             <StackPane styleClass="photo-pane" HBox.hgrow="ALWAYS">
                 <Label text="[ Photo placeholder ]" styleClass="photo-placeholder-text"/>
             </StackPane>

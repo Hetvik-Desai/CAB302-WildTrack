@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!--
+  Temporary placeholder dashboard for the Explorer role.
+  Only exists so login (US-S02/S03) has somewhere to route.
+  M1/M2/M3 (whoever is required to do so) will replace this with the real Explorer
+  home screen once the map/species/sightings features are built.
+-->
+
 <?import javafx.geometry.Insets ?>
 <?import javafx.scene.control.Label ?>
 <?import javafx.scene.layout.VBox?>
