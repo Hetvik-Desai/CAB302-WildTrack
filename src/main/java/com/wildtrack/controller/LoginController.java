@@ -1,4 +1,5 @@
 package com.wildtrack.controller;
+
 import com.wildtrack.dao.DataAccessException;
 import com.wildtrack.dao.SqliteUserDAO;
 import com.wildtrack.dao.UserDAO;
@@ -18,86 +19,130 @@ import javafx.stage.Stage;
 import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.IOException;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
  * Controller for the login screen (login.fxml).
- * Handles US-S01 (login) and US-S02/S03 (routing by role after login).
- * Authenticates against user table and sends each role to its own dashboard screen. **/
-
-
+ * Handles US-S01 (authenticate a user against the users table) and
+ * US-S02/US-S03 (send each role to its own dashboard after a successful login).
+ */
 public class LoginController {
+
     // =====================================================================
     // FXML-injected fields
-    // These are started automatically by FXMLLoader based on fx:id, so
-    // they'll be null until the FXML has actually finished loading.
     // =====================================================================
 
-    @FXML
-    private TextField emailField;
-    @FXML
-    private PasswordField passwordField;
-    @FXML
-    private Label errorLabel;
-    @FXML
-    private Button loginButton;
+    @FXML private TextField emailField;
+    @FXML private PasswordField passwordField;
+    @FXML private Label errorLabel;
+    @FXML private Button loginButton;
 
-    // Talking to SqliteUserDAO directly for now since login is a single, simple operation.
-    // If more auth-related logic gets added later (e.g. password reset, "remember me"), this is where we will add
-    // a LoginService instead of combining everything in controller further.
-    private final UserDAO userDAO = new SqliteUserDAO(DatabaseConnection.getInstance());
+    // Not final anymore - tests swap this out for a fake via setUserDAO()
+    // so they don't have to hit the real SQLite database.
+    private UserDAO userDAO = new SqliteUserDAO(DatabaseConnection.getInstance());
+
+    void setUserDAO(UserDAO userDAO) {
+        this.userDAO = userDAO;
+    }
+
+    // =====================================================================
+    // Authentication result types
+    // =====================================================================
+
+    /** The various ways a login attempt can end, success or otherwise. */
+    enum AuthOutcome {
+        SUCCESS, EMPTY_FIELDS, NOT_FOUND, INACTIVE, WRONG_PASSWORD, DB_ERROR
+    }
+
+    /** Pairs an outcome with the matched user (null unless a row was found). */
+    static class AuthResult {
+        final AuthOutcome outcome;
+        final User user;
+
+        AuthResult(AuthOutcome outcome, User user) {
+            this.outcome = outcome;
+            this.user = user;
+        }
+    }
 
     // =====================================================================
     // Event Handlers
     // =====================================================================
 
     /**
-     * Runs when the user clicks "Log in". Validates the entered credentials
-     * against the database and, if they're correct, it moves towards
-     * navigateToDashboard(). Any failure just updates errorLabel.
+     * Runs when the user clicks "Log in". Delegates the actual decision to
+     * authenticate(), then updates the UI based on the result. Kept thin on
+     * purpose so the real logic in authenticate() can be unit tested without
+     * needing JavaFX running.
      */
-
     @FXML
     private void handleLogin() {
-        // It clears any error from a previous failed attempt before trying again.
         errorLabel.setText("");
 
-        String email = emailField.getText() == null ? "" : emailField.getText().trim();
-        String password = passwordField.getText() == null ? "" : passwordField.getText();
+        AuthResult result = authenticate(emailField.getText(), passwordField.getText());
 
-        if (email.isEmpty() || password.isEmpty()) {
-            errorLabel.setText("Please enter a valid email and password");
-            return;
+        switch (result.outcome) {
+            case EMPTY_FIELDS:
+                errorLabel.setText("Please enter a valid email and password");
+                break;
+            case DB_ERROR:
+                errorLabel.setText("Unable to reach database. Please try again later.");
+                break;
+            // Same message for both - telling someone "email not found" vs
+            // "wrong password" separately would let someone know which emails
+            // are actually registered.
+            case NOT_FOUND:
+            case WRONG_PASSWORD:
+                errorLabel.setText("Incorrect email or password");
+                break;
+            case INACTIVE:
+                errorLabel.setText("This account has been deactivated.");
+                break;
+            case SUCCESS:
+                navigateToDashboard(result.user);
+                break;
+        }
+    }
+
+    // =====================================================================
+    // Authentication logic
+    // =====================================================================
+
+    /**
+     * Checks the given email/password against the users table. Deliberately
+     * has no dependency on @FXML fields so it can be exercised directly by
+     * LoginControllerTest with a fake UserDAO instead of the real database.
+     */
+    AuthResult authenticate(String email, String password) {
+        String cleanEmail = email == null ? "" : email.trim();
+        String cleanPassword = password == null ? "" : password;
+
+        if (cleanEmail.isEmpty() || cleanPassword.isEmpty()) {
+            return new AuthResult(AuthOutcome.EMPTY_FIELDS, null);
         }
 
         Optional<User> maybeUser;
         try {
-            maybeUser = userDAO.findByEmail(email);
+            maybeUser = userDAO.findByEmail(cleanEmail);
         } catch (DataAccessException e) {
-            // The DB itself is unreachable/has trouble - don't leak the data/stack.
-            // Tells the user to try again.
-            errorLabel.setText("Unable to reach database. Please try again later.");
-            return;
+            return new AuthResult(AuthOutcome.DB_ERROR, null);
         }
+
         if (maybeUser.isEmpty()) {
-            // Same message, so someone can't guess which emails are registered by trying different addresses.
-            errorLabel.setText("Incorrect email or password");
-            return;
+            return new AuthResult(AuthOutcome.NOT_FOUND, null);
         }
+
         User user = maybeUser.get();
 
         if (!user.isActive()) {
-            errorLabel.setText("This account has been deactived.");
-            return;
+            return new AuthResult(AuthOutcome.INACTIVE, user);
         }
 
-        if (!BCrypt.checkpw(password, user.getPasswordHash())) {
-            errorLabel.setText("Incorrect email or password.");
-            return;
+        if (!BCrypt.checkpw(cleanPassword, user.getPasswordHash())) {
+            return new AuthResult(AuthOutcome.WRONG_PASSWORD, user);
         }
 
-        navigateToDashboard(user);
+        return new AuthResult(AuthOutcome.SUCCESS, user);
     }
 
     // =====================================================================
@@ -105,8 +150,8 @@ public class LoginController {
     // =====================================================================
 
     /**
-     * Loads the placeholder dashboard screen for the user's role and swaps the scene.
-     * Each dashboard controller gets the User object passed through so it can show a personalised welcome message.
+     * Swaps the current scene for the placeholder dashboard that matches
+     * the logged-in user's role.
      */
     private void navigateToDashboard(User user) {
         String fxmlPath;
@@ -129,9 +174,6 @@ public class LoginController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
             Parent root = loader.load();
 
-            // Pass the logged-in user into whichever dashboard controller just got created, so it knows who to greet.
-            // Only one of these branches will actually match, based on which fxmlPath loaded.
-
             Object controller = loader.getController();
             if (controller instanceof ExplorerDashboardController c) {
                 c.setUser(user);
@@ -143,11 +185,10 @@ public class LoginController {
 
             Stage stage = (Stage) loginButton.getScene().getWindow();
             stage.setScene(new Scene(root, 900, 600));
-            stage.setTitle("wildtrack - " + user.getRole().name());
+            stage.setTitle("WildTrack - " + user.getRole().name());
+
         } catch (IOException e) {
             errorLabel.setText("Unable to load dashboard. Please try again later.");
         }
     }
 }
-
-
