@@ -22,11 +22,18 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
+ * Controller for the login screen (login.fxml).
  * Handles US-S01 (login) and US-S02/S03 (routing by role after login).
  * Authenticates against user table and sends each role to its own dashboard screen. **/
 
 
 public class LoginController {
+    // =====================================================================
+    // FXML-injected fields
+    // These are started automatically by FXMLLoader based on fx:id, so
+    // they'll be null until the FXML has actually finished loading.
+    // =====================================================================
+
     @FXML
     private TextField emailField;
     @FXML
@@ -36,12 +43,24 @@ public class LoginController {
     @FXML
     private Button loginButton;
 
-    // used for now as login is a single operation; ******
-    // a loginService will be introduced later; ******
+    // Talking to SqliteUserDAO directly for now since login is a single, simple operation.
+    // If more auth-related logic gets added later (e.g. password reset, "remember me"), this is where we will add
+    // a LoginService instead of combining everything in controller further.
     private final UserDAO userDAO = new SqliteUserDAO(DatabaseConnection.getInstance());
+
+    // =====================================================================
+    // Event Handlers
+    // =====================================================================
+
+    /**
+     * Runs when the user clicks "Log in". Validates the entered credentials
+     * against the database and, if they're correct, it moves towards
+     * navigateToDashboard(). Any failure just updates errorLabel.
+     */
 
     @FXML
     private void handleLogin() {
+        // It clears any error from a previous failed attempt before trying again.
         errorLabel.setText("");
 
         String email = emailField.getText() == null ? "" : emailField.getText().trim();
@@ -56,10 +75,13 @@ public class LoginController {
         try {
             maybeUser = userDAO.findByEmail(email);
         } catch (DataAccessException e) {
+            // The DB itself is unreachable/has trouble - don't leak the data/stack.
+            // Tells the user to try again.
             errorLabel.setText("Unable to reach database. Please try again later.");
             return;
         }
         if (maybeUser.isEmpty()) {
+            // Same message, so someone can't guess which emails are registered by trying different addresses.
             errorLabel.setText("Incorrect email or password");
             return;
         }
@@ -78,8 +100,13 @@ public class LoginController {
         navigateToDashboard(user);
     }
 
+    // =====================================================================
+    // Navigation
+    // =====================================================================
+
     /**
-     * Loads the placeholder dashboard for the user's role and swaps the scene.
+     * Loads the placeholder dashboard screen for the user's role and swaps the scene.
+     * Each dashboard controller gets the User object passed through so it can show a personalised welcome message.
      */
     private void navigateToDashboard(User user) {
         String fxmlPath;
@@ -102,7 +129,8 @@ public class LoginController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
             Parent root = loader.load();
 
-            // Placeholder dashboards will show who's logged in;
+            // Pass the logged-in user into whichever dashboard controller just got created, so it knows who to greet.
+            // Only one of these branches will actually match, based on which fxmlPath loaded.
 
             Object controller = loader.getController();
             if (controller instanceof ExplorerDashboardController c) {
