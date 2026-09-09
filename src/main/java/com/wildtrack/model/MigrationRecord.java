@@ -5,14 +5,11 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
 /**
- * One row from migration_records - a single known location/point in a
- * species' migration route at a point in time.
+ * One row from migration_records - a single known location/point in a species' migration route at a point in time.
  */
 public class MigrationRecord {
 
-    // The schema stores record_date as dd-MM-yyyy text (see seed data),
-    // not ISO format, so anything that needs date order has to parse it
-    // explicitly rather than relying on a string/SQL sort.
+    // The schema stores record_date as dd-MM-yyyy text (see seed data),so anything that needs date order has to parse it explicitly.
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy");
     private static final DateTimeFormatter DISPLAY_FORMAT = DateTimeFormatter.ofPattern("dd MMM yyyy");
 
@@ -22,7 +19,7 @@ public class MigrationRecord {
     private double latitude;
     private double longitude;
     private String recordDate;
-    private Integer sequenceOrder; // nullable in the schema
+    private Integer sequenceOrder;
     private String notes;
     private String createdAt;
 
@@ -106,13 +103,12 @@ public class MigrationRecord {
     }
 
     // =====================================================================
-    // Derived helpers
+    // Helpers
     // =====================================================================
 
     /**
-     * Parses recordDate for sorting. Returns null instead of throwing if the
-     * stored value is missing or malformed, so one bad row can be pushed to
-     * the end and flagged rather than crashing the whole timeline (US-S04).
+     * Parses recordDate for sorting. Returns null instead of throwing if the stored value is missing or malformed,
+     * so one bad row can be pushed to the end and flagged rather than crashing the whole timeline (US-S04).
      */
     public LocalDate getParsedDate() {
         if (recordDate == null || recordDate.isBlank()) {
@@ -127,8 +123,6 @@ public class MigrationRecord {
 
     /**
      * Human-readable date for the timeline table (e.g. "15 Jun 2023").
-     * Falls back to the raw stored value if it can't be parsed, so a bad
-     * row is still visible rather than silently dropped.
      */
     public String getDisplayDate() {
         LocalDate parsed = getParsedDate();

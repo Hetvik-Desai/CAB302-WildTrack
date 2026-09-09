@@ -2,8 +2,8 @@
 
 <!--
   Researcher dashboard.
-  Sprint 2: links out to the migration timeline (US-R09). Correlation
-  tools and pattern-change alerts (US-R10/US-R11) still go here later.
+  Sprint 2: links to the migration timeline (US-R09). Correlation
+  tools and pattern-change alerts (US-R10/US-R11) will be done later.
 -->
 
 <?import javafx.geometry.Insets ?>

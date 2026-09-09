@@ -11,9 +11,8 @@
 
 <!--
   Migration Timeline screen (US-R09, Sprint 2 basic version).
-  Lets a Researcher pick a species and see its migration records in date
-  order. Pattern-change alerts (US-R10/US-R11) and period navigation are
-  added in Sprint 3.
+  Lets a Researcher pick a species and see its migration records in date order.
+  Pattern-change alerts (US-R10/US-R11) and period navigation are added in Sprint 3 and will be done later.
 -->
 <VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.wildtrack.controller.TimelineController">

@@ -26,9 +26,7 @@ import java.util.List;
 
 /**
  * Controller for the migration timeline screen (timeline.fxml).
- * Sprint 2 (US-R09, basic version): lets a Researcher pick a species and
- * see its migration history in date order. Pattern-change alerts
- * (US-R10/US-R11) and period navigation are added in Sprint 3.
+ * Sprint 2 (US-R09, basic version): lets a Researcher pick a species and see its migration history in date order.
  */
 public class TimelineController {
 
@@ -45,17 +43,17 @@ public class TimelineController {
     @FXML private Label errorLabel;
     @FXML private Button backButton;
 
-    // Not final - tests can swap this out for a fake, same seam as LoginController.
     private MigrationRecordDAO migrationRecordDAO = new SqliteMigrationRecordDAO(DatabaseConnection.getInstance());
 
+    // Carried over from the dashboard so the Back button can return to it with the user still "logged in" (no re-fetching from the DB).
     private User currentUser;
 
-    /** Package-private on purpose - only a future TimelineControllerTest needs this. */
+    /** Package-private on purpose - only TimelineControllerTest needs this. */
     void setMigrationRecordDAO(MigrationRecordDAO migrationRecordDAO) {
         this.migrationRecordDAO = migrationRecordDAO;
     }
 
-    /** Lets the caller pass the logged-in user through for the Back button. */
+    /** Called by whoever navigates here, so the Back button knows who to return to. */
     public void setUser(User user) {
         this.currentUser = user;
     }
@@ -63,6 +61,11 @@ public class TimelineController {
     // =====================================================================
     // Setup
     // =====================================================================
+
+    /**
+     * Runs automatically when the FXML loads. Fetches up the table columns, loads the species list into the dropdown,
+     * and sets up the listener that reloads the timeline whenever a different species is picked.
+     */
 
     @FXML
     public void initialize() {
@@ -72,6 +75,7 @@ public class TimelineController {
 
         loadSpeciesOptions();
 
+        // Reload the table every time the user picks a different species.
         speciesComboBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal != null) {
                 loadTimelineFor(newVal);
@@ -83,6 +87,7 @@ public class TimelineController {
     // Data loading
     // =====================================================================
 
+    /** Fetches every active species and fills the dropdown, selecting the first one by default. */
     private void loadSpeciesOptions() {
         try {
             List<SpeciesOption> options = migrationRecordDAO.findActiveSpeciesOptions();
@@ -98,6 +103,7 @@ public class TimelineController {
         }
     }
 
+    /** Loads and displays the migration history for the given species. */
     private void loadTimelineFor(SpeciesOption species) {
         errorLabel.setText("");
         try {
@@ -117,6 +123,7 @@ public class TimelineController {
         }
     }
 
+    /** Clears the table and shows a plain-English error message instead of a stack trace (US-S05). */
     private void showError(String message) {
         errorLabel.setText(message);
         noDataLabel.setVisible(false);
@@ -127,6 +134,7 @@ public class TimelineController {
     // Navigation
     // =====================================================================
 
+    /** Returns to the Researcher dashboard, carrying the current user along. */
     @FXML
     private void handleBack() {
         try {
