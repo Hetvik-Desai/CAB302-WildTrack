@@ -11,8 +11,7 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * SQLite implementation of {@link MigrationRecordDAO}. Each method opens and
- * closes its own connection so resources are released even if a query fails.
+ * SQLite implementation. Each method opens and closes its own connection so resources are released even if a query fails.
  */
 public class SqliteMigrationRecordDAO implements MigrationRecordDAO {
     // =====================================================================
