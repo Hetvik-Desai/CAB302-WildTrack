@@ -29,6 +29,12 @@ Each team member is mainly responsible for features related to one user type. Th
 
 **Why we split the work this way:** each primary feature is an important part of its user type. For example, Explorers need the map, Researchers need analysis tools, and Admins need working accounts and permissions. Having these main features working by Week 9 means we can demonstrate a working version of the whole app.
 
+**Role access hierarchy:** the table above shows who *builds* each feature, not who can *access* it once logged in. Access is a superset relationship - `Admin > Researcher > Explorer`:
+- **Explorer** access: map, species profiles, search & filter, sightings.
+- **Researcher** access: everything an Explorer can see, **plus** Researcher-exclusive tools (environmental correlation, migration timeline, pattern alerts, advanced comparison).
+- **Admin** access: everything a Researcher can see, **plus** Admin-exclusive tools (user management, species management, moderation).
+
+
 `US-S04` (handle missing data) and `US-S05` (handle app errors) apply to the whole application. Each person should handle these issues in their own feature, followed by a final check in Sprint 6.
 
 ---
@@ -76,12 +82,12 @@ Each team member is mainly responsible for features related to one user type. Th
 | M2 | Add conservation status to the species profile and clearly explain when conservation information is missing. | `US-E05`, `US-S04` |
 | M3 | Show a clear message when environmental data is missing. Make migration data and environmental data easy to tell apart. | `US-R08` (AC completion) |
 | M4 | Add logic to find important changes in migration patterns and show them in an alert list (`US-R10`, `US-R11`); let the user open the migration data related to an alert | `US-R10`, `US-R11` |
-| M5 | Make sure changing a user's role immediately changes what they can access. Test that users cannot open screens they are not allowed to use. | `US-A06`, `US-A07` (AC completion), `US-S02` |
+| M5 | Make sure changing a user's role immediately changes what they can access. Test the full access hierarchy: Explorers can only reach Explorer screens; Researchers can reach Explorer **and** Researcher screens; Admins can reach everything. | `US-A06`, `US-A07` (AC completion), `US-S02` |
 | All | Test the full flow from login through all five main screens. Make sure navigation works correctly. |  |
 
 **Definition of Done / 50% checkpoint:**
 - All 5 main features meet their acceptance criteria
-- Login and role permissions work on every screen
+- Login and role permissions work on every screen, following the access hierarchy (Researchers can also use Explorer screens; Admins can also use Researcher and Explorer screens)
 - The app can be demonstrated from start to finish for all 3 user types
 - About half of the planned user stories are completed, including the main features and login/role stories
 
