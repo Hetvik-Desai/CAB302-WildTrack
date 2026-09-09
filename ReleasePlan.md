@@ -54,7 +54,7 @@ All 10 features are complete, connected to each other, and the whole app feels l
 | Admin | Full dashboard, plus a queue to review/flag/resolve sightings and reports (`US-A01`, `US-A08`–`US-A10`) |
 | Whole app | Friendly error messages and "no data" messages everywhere (`US-S04`, `US-S05`) |
 
-**Access note:** the full role hierarchy is now in effect end to end — `Admin > Researcher > Explorer`. Explorers see only Explorer features; Researchers see Explorer features plus their own; Admins see everything.
+**Access note:** the full role hierarchy is now in effect end to end - `Admin > Researcher > Explorer`. Explorers see only Explorer features; Researchers see Explorer features plus their own; Admins see everything.
 
 ## Quick Summary Table
 
