@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Migration Timeline screen (US-R09, Sprint 2 basic version).
+  Lets a Researcher pick a species and see its migration records in date
+  order. Pattern-change alerts (US-R10/US-R11) and period navigation are
+  added in Sprint 3.
+-->
+<VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.wildtrack.controller.TimelineController">
+    <padding>
+        <Insets top="24" right="32" bottom="24" left="32"/>
+    </padding>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button fx:id="backButton" text="Back" onAction="#handleBack"/>
+        <Label text="Migration Timeline" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Species:"/>
+        <ComboBox fx:id="speciesComboBox" prefWidth="240"/>
+    </HBox>
+
+    <Label fx:id="noDataLabel" visible="false" style="-fx-text-fill: #cc0000;"/>
+    <Label fx:id="errorLabel" style="-fx-text-fill: #cc0000;"/>
+
+    <TableView fx:id="timelineTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="dateColumn" text="Date" prefWidth="140"/>
+            <TableColumn fx:id="regionColumn" text="Region" prefWidth="180"/>
+            <TableColumn fx:id="notesColumn" text="Notes" prefWidth="360"/>
+        </columns>
+    </TableView>
+</VBox>
