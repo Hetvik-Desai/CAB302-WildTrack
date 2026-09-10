@@ -1,0 +1,82 @@
+/*
+ * Stylesheet for researcher-tools.fxml.
+ * Colour palette taken directly from the team's medium-fidelity mockup
+ */
+
+/* Navigation Bar Section*/
+.root-pane {
+    -fx-background-color: #FEFCF9;
+}
+
+.nav-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E5E5E5 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.logo-icon {
+    -fx-font-size: 20px;
+}
+
+.logo-text {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.nav-link {
+    -fx-font-size: 13px;
+    -fx-text-fill: #666666;
+    -fx-cursor: hand;
+}
+
+.btn-outline {
+    -fx-background-color: transparent;
+    -fx-border-color: #BDBDBD;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #111111;
+    -fx-padding: 6 16 6 16;
+    -fx-cursor:hand;
+}
+
+.btn-solid {
+    -fx-background-color: #111111;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-radius: 6;
+    -fx-padding: 6 16 6 16;
+    -fx-cursor:hand;
+}
+
+
+/* Remaining Page CSS */
+.form-pane {
+    -fx-background-color: #FEFCF9;
+}
+
+.text-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.text-description {
+    fx-font-size: 13px;
+    -fx-font-weight: light;
+    -fx-text-fill: #111111;
+}
+
+.field-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #666666;
+    -fx-padding: 10px;
+}
+
+.dropdown-box{
+    -fx-font-size: 14px;
+}
+
+.text-subtitle{
+    -fx-font-size: 13px;
+    -fx-text-fill: #111111;
+}
