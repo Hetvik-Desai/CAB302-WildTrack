@@ -9,7 +9,8 @@ import javafx.scene.web.WebView;
 
 public class MapController {
 
-    @FXML private WebView webView;
+    @FXML
+    private WebView webView;
 
     private final MapService mapService = new MapService();
 
@@ -23,15 +24,29 @@ public class MapController {
             if (state == Worker.State.SUCCEEDED) {
                 for (MigrationRecord r : mapService.getAllRecords()) {
                     engine.executeScript(String.format(
-                        "addMarker(%d, %f, %f, '%s');",
-                        r.getSpeciesId(), r.getLatitude(), r.getLongitude(),
-                        "Species " + r.getSpeciesId()));
+                            "addMarker(%d, %f, %f, '%s');",
+                            r.getSpeciesId(), r.getLatitude(), r.getLongitude(),
+                            "Species " + r.getSpeciesId()));
                 }
+                showRoute(1);
             }
         });
         //HTML connector, triggers the above listener
         engine.load(getClass()
                 .getResource("/com/wildtrack/html/map.html")
                 .toExternalForm());
+    }
+
+
+    private void showRoute(int speciesId) {
+        WebEngine engine = webView.getEngine();
+        //Loop through MigrationRecord, compile coords into an array
+        for (MigrationRecord r : mapService.getRouteForSpecies(speciesId)) {
+            engine.executeScript(String.format("addRoutePoint(%f, %f);",
+                    r.getLatitude(), r.getLongitude()));
+        }
+
+        //draw line
+        engine.executeScript("drawRoute();");
     }
 }
