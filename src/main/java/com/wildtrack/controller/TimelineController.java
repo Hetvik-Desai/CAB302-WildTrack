@@ -16,9 +16,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -26,7 +27,9 @@ import java.util.List;
 
 /**
  * Controller for the migration timeline screen (timeline.fxml).
- * Sprint 2 (US-R09, basic version): lets a Researcher pick a species and see its migration history in date order.
+ * US-R09: lets a Researcher pick a species and see its migration history as a route diagram, in date order.
+ * The diagram plots real latitude/longitude scaled to fit - it is a styled diagram, not a real map.
+ * Pattern-change alerts (US-R10/US-R11) are added later.
  */
 public class TimelineController {
 
@@ -35,14 +38,17 @@ public class TimelineController {
     // =====================================================================
 
     @FXML private ComboBox<SpeciesOption> speciesComboBox;
-    @FXML private TableView<MigrationRecord> timelineTable;
-    @FXML private TableColumn<MigrationRecord, String> dateColumn;
-    @FXML private TableColumn<MigrationRecord, String> regionColumn;
-    @FXML private TableColumn<MigrationRecord, String> notesColumn;
-    @FXML private Label noDataLabel;
-    @FXML private Label errorLabel;
+    @FXML private Pane routePane;
+    @FXML private Label noDataLabel;   // shown when a species has zero migration records
+    @FXML private Label errorLabel;    // shown when a database call fails
+    @FXML private Label userRoleLabel;
     @FXML private Button backButton;
 
+    private static final Color ROUTE_COLOR = Color.web("#4FA8D8");
+    private static final double MARKER_RADIUS = 7;
+    private static final double DIAGRAM_MARGIN = 40;
+
+    // Not final - tests can swap this out for a fake.
     private MigrationRecordDAO migrationRecordDAO = new SqliteMigrationRecordDAO(DatabaseConnection.getInstance());
 
     // Carried over from the dashboard so the Back button can return to it with the user still "logged in" (no re-fetching from the DB).
@@ -56,26 +62,21 @@ public class TimelineController {
     /** Called by whoever navigates here, so the Back button knows who to return to. */
     public void setUser(User user) {
         this.currentUser = user;
+        userRoleLabel.setText(user.getRole().name());
     }
 
     // =====================================================================
     // Setup
     // =====================================================================
 
-    /**
-     * Runs automatically when the FXML loads. Fetches up the table columns, loads the species list into the dropdown,
-     * and sets up the listener that reloads the timeline whenever a different species is picked.
-     */
-
     @FXML
     public void initialize() {
-        dateColumn.setCellValueFactory(new PropertyValueFactory<>("displayDate"));
-        regionColumn.setCellValueFactory(new PropertyValueFactory<>("region"));
-        notesColumn.setCellValueFactory(new PropertyValueFactory<>("notes"));
+        // Redraw the diagram whenever the pane is resized, so it always fits its container.
+        routePane.widthProperty().addListener((obs, oldVal, newVal) -> redrawCurrentSelection());
+        routePane.heightProperty().addListener((obs, oldVal, newVal) -> redrawCurrentSelection());
 
         loadSpeciesOptions();
 
-        // Reload the table every time the user picks a different species.
         speciesComboBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal != null) {
                 loadTimelineFor(newVal);
@@ -87,7 +88,6 @@ public class TimelineController {
     // Data loading
     // =====================================================================
 
-    /** Fetches every active species and fills the dropdown, selecting the first one by default. */
     private void loadSpeciesOptions() {
         try {
             List<SpeciesOption> options = migrationRecordDAO.findActiveSpeciesOptions();
@@ -103,38 +103,103 @@ public class TimelineController {
         }
     }
 
-    /** Loads and displays the migration history for the given species. */
     private void loadTimelineFor(SpeciesOption species) {
         errorLabel.setText("");
         try {
             List<MigrationRecord> records = migrationRecordDAO.findBySpeciesId(species.getSpeciesId());
 
             if (records.isEmpty()) {
-                // US-S04: missing data is shown as an explicit message, never as an empty/blank table.
-                timelineTable.setItems(FXCollections.observableArrayList());
+                // US-S04: missing data is shown as an explicit message, never as a blank diagram.
+                routePane.getChildren().clear();
                 noDataLabel.setText("No migration data available for " + species.getCommonName() + ".");
                 noDataLabel.setVisible(true);
             } else {
                 noDataLabel.setVisible(false);
-                timelineTable.setItems(FXCollections.observableArrayList(records));
+                drawRoute(records);
             }
         } catch (DataAccessException e) {
             showError("Unable to load migration history. Please try again later.");
         }
     }
 
-    /** Clears the table and shows a plain-English error message instead of a stack trace (US-S05). */
     private void showError(String message) {
         errorLabel.setText(message);
         noDataLabel.setVisible(false);
-        timelineTable.setItems(FXCollections.observableArrayList());
+        routePane.getChildren().clear();
+    }
+
+    /** Redraws whichever species is currently selected - used when the pane is resized. */
+    private void redrawCurrentSelection() {
+        SpeciesOption selected = speciesComboBox.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            loadTimelineFor(selected);
+        }
+    }
+
+    // =====================================================================
+    // Route diagram
+    // =====================================================================
+
+    /**
+     * Plots each record's latitude/longitude, scaled to fit the pane, and connects them with dashed lines in date order.
+     * The last point (the most recent record) is drawn larger to mark the current position.
+     */
+    private void drawRoute(List<MigrationRecord> records) {
+        routePane.getChildren().clear();
+
+        double width = routePane.getWidth();
+        double height = routePane.getHeight();
+        if (width <= 0 || height <= 0) {
+            return; // Not laid out yet - the resize listener will trigger a redraw once it is.
+        }
+
+        double minLat = records.stream().mapToDouble(MigrationRecord::getLatitude).min().orElse(0);
+        double maxLat = records.stream().mapToDouble(MigrationRecord::getLatitude).max().orElse(0);
+        double minLon = records.stream().mapToDouble(MigrationRecord::getLongitude).min().orElse(0);
+        double maxLon = records.stream().mapToDouble(MigrationRecord::getLongitude).max().orElse(0);
+
+        double[] xPoints = new double[records.size()];
+        double[] yPoints = new double[records.size()];
+
+        for (int i = 0; i < records.size(); i++) {
+            MigrationRecord record = records.get(i);
+            xPoints[i] = scale(record.getLongitude(), minLon, maxLon, DIAGRAM_MARGIN, width - DIAGRAM_MARGIN);
+            // Latitude is inverted because screen y grows downward while latitude increases upward.
+            yPoints[i] = scale(record.getLatitude(), minLat, maxLat, height - DIAGRAM_MARGIN, DIAGRAM_MARGIN);
+        }
+
+        // Dashed connecting lines, drawn first so markers sit on top.
+        for (int i = 0; i < records.size() - 1; i++) {
+            Line line = new Line(xPoints[i], yPoints[i], xPoints[i + 1], yPoints[i + 1]);
+            line.setStroke(ROUTE_COLOR);
+            line.setStrokeWidth(2);
+            line.getStrokeDashArray().addAll(6.0, 6.0);
+            routePane.getChildren().add(line);
+        }
+
+        // Waypoint markers - hollow circles, with the most recent point drawn larger and filled.
+        for (int i = 0; i < records.size(); i++) {
+            boolean isLatest = (i == records.size() - 1);
+            Circle marker = new Circle(xPoints[i], yPoints[i], isLatest ? MARKER_RADIUS + 3 : MARKER_RADIUS);
+            marker.setStroke(ROUTE_COLOR);
+            marker.setStrokeWidth(2);
+            marker.setFill(isLatest ? ROUTE_COLOR : Color.WHITE);
+            routePane.getChildren().add(marker);
+        }
+    }
+
+    /** Linearly maps a value from one range to another. Falls back to the range's midpoint if the source range is zero. */
+    private double scale(double value, double sourceMin, double sourceMax, double targetMin, double targetMax) {
+        if (sourceMax - sourceMin == 0) {
+            return (targetMin + targetMax) / 2;
+        }
+        return targetMin + (value - sourceMin) / (sourceMax - sourceMin) * (targetMax - targetMin);
     }
 
     // =====================================================================
     // Navigation
     // =====================================================================
 
-    /** Returns to the Researcher dashboard, carrying the current user along. */
     @FXML
     private void handleBack() {
         try {
