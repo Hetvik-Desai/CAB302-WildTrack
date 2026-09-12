@@ -29,7 +29,7 @@ import java.util.List;
  * Controller for the migration timeline screen (timeline.fxml).
  * US-R09: lets a Researcher pick a species and see its migration history as a route diagram, in date order.
  * The diagram plots real latitude/longitude scaled to fit - it is a styled diagram, not a real map.
- * Pattern-change alerts (US-R10/US-R11) are added later.
+ * Pattern-change alerts (US-R10/US-R11) will be added in later sprint.
  */
 public class TimelineController {
 
