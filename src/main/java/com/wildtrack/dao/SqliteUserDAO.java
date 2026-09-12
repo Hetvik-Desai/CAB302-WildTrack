@@ -148,7 +148,7 @@ public class SqliteUserDAO implements UserDAO {
     }
 
     @Override
-    public void updateRole(int userId, User.Role newRole) {
+    public boolean updateRole(int userId, User.Role newRole) {
         String sql = "UPDATE users SET role = ?, updated_at = datetime('now') WHERE user_id = ?";
 
         try (Connection conn = connectionProvider.getConnection();
@@ -156,7 +156,8 @@ public class SqliteUserDAO implements UserDAO {
 
             stmt.setString(1, newRole.name());
             stmt.setInt(2, userId);
-            stmt.executeUpdate();
+            int rowsAffected = stmt.executeUpdate();
+            return rowsAffected > 0;
 
         } catch (SQLException e) {
             throw new DataAccessException("Failed to update role for user id: " + userId, e);
