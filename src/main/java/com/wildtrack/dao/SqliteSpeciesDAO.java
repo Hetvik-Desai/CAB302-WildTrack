@@ -1,0 +1,119 @@
+package com.wildtrack.dao;
+
+import com.wildtrack.database.ConnectionProvider;
+import com.wildtrack.model.Species;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+public class SqliteSpeciesDAO implements SpeciesDAO {
+
+    private final ConnectionProvider connectionProvider;
+
+    public SqliteSpeciesDAO(ConnectionProvider connectionProvider) {
+        this.connectionProvider = connectionProvider;
+    }
+
+    @Override
+    public Optional<Species> findById(int id) {
+        String sql = "SELECT species_id, common_name, scientific_name, description, "
+                + "fun_facts, conservation_status, conservation_notes, is_active "
+                + "FROM species WHERE species_id = ? AND is_active = 1";
+
+        try (Connection conn = connectionProvider.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, id);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next() ? Optional.of(mapRowToSpecies(rs)) : Optional.empty();
+            }
+
+        } catch (SQLException e) {
+            throw new DataAccessException("Failed to find species by id: " + id, e);
+        }
+    }
+
+    @Override
+    public List<Species> findAll() {
+        String sql = "SELECT species_id, common_name, scientific_name, description, "
+                + "fun_facts, conservation_status, conservation_notes, is_active "
+                + "FROM species WHERE is_active = 1 ORDER BY common_name";
+
+        List<Species> speciesList = new ArrayList<>();
+
+        try (Connection conn = connectionProvider.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                speciesList.add(mapRowToSpecies(rs));
+            }
+            return speciesList;
+
+        } catch (SQLException e) {
+            throw new DataAccessException("Failed to load all species", e);
+        }
+    }
+
+    @Override
+    public void insert(Species species) {
+        String sql = "INSERT INTO species (common_name, scientific_name, description, "
+                + "fun_facts, conservation_status, conservation_notes, is_active) VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection conn = connectionProvider.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            bindSpeciesFields(stmt, species);
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new DataAccessException("Failed to insert species: " + species.getCommonName(), e);
+        }
+    }
+
+    @Override
+    public void update(Species species) {
+        String sql = "UPDATE species SET common_name = ?, scientific_name = ?, description = ?, "
+                + "fun_facts = ?, conservation_status = ?, conservation_notes = ?, is_active = ? WHERE species_id = ?";
+
+        try (Connection conn = connectionProvider.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            bindSpeciesFields(stmt, species);
+            stmt.setInt(8, species.getSpeciesId());
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new DataAccessException("Failed to update species with id: " + species.getSpeciesId(), e);
+        }
+    }
+
+    private void bindSpeciesFields(PreparedStatement stmt, Species species) throws SQLException {
+        stmt.setString(1, species.getCommonName());
+        stmt.setString(2, species.getScientificName());
+        stmt.setString(3, species.getDescription());
+        stmt.setString(4, species.getFunFacts());
+        stmt.setString(5, species.getConservationStatus());
+        stmt.setString(6, species.getConservationNotes());
+        stmt.setInt(7, species.isActive() ? 1 : 0);
+    }
+
+    private Species mapRowToSpecies(ResultSet rs) throws SQLException {
+        Species species = new Species();
+        species.setSpeciesId(rs.getInt("species_id"));
+        species.setCommonName(rs.getString("common_name"));
+        species.setScientificName(rs.getString("scientific_name"));
+        species.setDescription(rs.getString("description"));
+        species.setFunFacts(rs.getString("fun_facts"));
+        species.setConservationStatus(rs.getString("conservation_status"));
+        species.setConservationNotes(rs.getString("conservation_notes"));
+        species.setActive(rs.getInt("is_active") == 1);
+        return species;
+    }
+}
