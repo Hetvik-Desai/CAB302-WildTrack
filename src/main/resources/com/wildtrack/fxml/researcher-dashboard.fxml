@@ -3,7 +3,7 @@
 <!--
   Researcher dashboard. Migration Timeline is fully wired (US-R09).
   Sightings and Species Profile buttons are disabled placeholders until
-  those screens exist.
+  those screens exist. (there is no placeholder screens for sighting & species profile buttons yet.)
 -->
 
 <?import javafx.geometry.Insets?>
@@ -15,8 +15,6 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
-<?import javafx.scene.shape.Ellipse?>
-<?import javafx.scene.Group?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 
