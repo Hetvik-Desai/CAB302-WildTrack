@@ -1,32 +1,26 @@
 package com.wildtrack.service;
 
+import com.wildtrack.dao.MigrationRecordDAO;
+import com.wildtrack.dao.SqliteMigrationRecordDAO;
+import com.wildtrack.database.DatabaseConnection;
 import com.wildtrack.model.MigrationRecord;
-
-import java.time.LocalDate;
-import java.util.Comparator;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class MapService {
+    private final MigrationRecordDAO dao = new SqliteMigrationRecordDAO(DatabaseConnection.getInstance());
 
-    //TODO: replace with MigrationRecordDAO once DAO exists (owned by M4)
-    private static final List<MigrationRecord> PLACEHOLDER = List.of(
-            new MigrationRecord(1, 1, "Arctic",   71.0,  -8.0,  LocalDate.of(2026, 5, 10), 1, null),
-            new MigrationRecord(2, 1, "Atlantic", 40.0, -30.0,  LocalDate.of(2026, 7, 2),  2, null),
-            new MigrationRecord(3, 1, "Antarctic", -65.0, -60.0, LocalDate.of(2026, 12, 1), 3, null),
-            new MigrationRecord(4, 2, "Tasman",   -42.88, 147.33, LocalDate.of(2026, 3, 12), 1, null),
-            new MigrationRecord(5, 2, "Coral Sea", -18.0, 147.0, LocalDate.of(2026, 6, 20), 2, null)
-    );
-
+    //Retrieves all records, currently loops but Aditi can provide a findAll sql script and replace this to be efficient
     public List<MigrationRecord> getAllRecords() {
-        return PLACEHOLDER;
+        List<MigrationRecord> list = new ArrayList<>();
+        for (MigrationRecordDAO.SpeciesOption s : dao.findActiveSpeciesOptions()) {
+            list.addAll(dao.findBySpeciesId(s.getSpeciesId()));
+        }
+        return list;
     }
 
-    /** Returns the route of an animal by ID in order */
+    //Route for a single specie by id
     public List<MigrationRecord> getRouteForSpecies(int speciesId) {
-        return PLACEHOLDER.stream()
-                .filter(r -> r.getSpeciesId() == speciesId)
-                .sorted(Comparator.comparingInt(MigrationRecord::getSequenceOrder))
-                .collect(Collectors.toList());
+        return dao.findBySpeciesId(speciesId);
     }
 }
