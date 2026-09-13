@@ -1,0 +1,85 @@
+/*
+ * Stylesheet for timeline.fxml.
+ */
+
+.root-pane {
+    -fx-background-color: #FEFCF9;
+}
+
+.nav-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E5E5E5 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.logo-icon {
+    -fx-font-size: 20px;
+}
+
+.logo-text {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.nav-link {
+    -fx-font-size: 13px;
+    -fx-text-fill: #666666;
+    -fx-cursor: hand;
+}
+
+.nav-link-active {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2F86C8;
+    -fx-cursor: hand;
+}
+
+.user-avatar-placeholder {
+    -fx-background-color: #BDBDBD;
+    -fx-background-radius: 50%;
+    -fx-min-width: 28;
+    -fx-min-height: 28;
+    -fx-max-width: 28;
+    -fx-max-height: 28;
+}
+
+.user-role-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: #111111;
+}
+
+.form-pane {
+    -fx-background-color: #FEFCF9;
+}
+
+.welcome-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.field-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #111111;
+}
+
+.muted-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666666;
+}
+
+.helper-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: #666666;
+}
+
+.error-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #B00020;
+}
+
+.signup-link {
+    -fx-font-size: 12px;
+    -fx-text-fill: #111111;
+}

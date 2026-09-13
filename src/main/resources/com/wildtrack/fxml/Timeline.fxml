@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Migration Timeline screen (US-R09).
+  Route diagram uses Migration Record -
+  it is a styled diagram, not a real map (no basemap data in this project).
+  The scrub bar and Pattern Alerts panel are static placeholders only for now:
+  Pattern Alerts is US-R10/US-R11.
+-->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.wildtrack.controller.TimelineController"
+            stylesheets="@../css/timeline.css" styleClass="root-pane">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="24" styleClass="nav-bar">
+            <padding><Insets top="16" right="32" bottom="16" left="32"/></padding>
+
+            <Label text="&#127758;" styleClass="logo-icon"/>
+            <Label text="WILDTRACK" styleClass="logo-text"/>
+            <Label text="Home" styleClass="nav-link"/>
+            <Label text="Map" styleClass="nav-link"/>
+            <Label text="Migration History" styleClass="nav-link-active"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <StackPane styleClass="user-avatar-placeholder"/>
+            <Label fx:id="userRoleLabel" styleClass="user-role-text"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="form-pane">
+            <VBox spacing="20" styleClass="form-pane">
+                <padding>
+                    <Insets top="20" right="40" bottom="32" left="40"/>
+                </padding>
+
+                <!-- Interim navigation, separate from the decorative Home/Map links above -->
+                <Hyperlink text="← Back to Dashboard" onAction="#handleBack" styleClass="signup-link"/>
+
+                <!--  Header: title/subtitle on left, species dropdown menu/selector on right  -->
+                <HBox alignment="CENTER_LEFT">
+                    <VBox spacing="4">
+                        <Label text="Migration History" styleClass="welcome-title"/>
+                        <Label text="Track past movement patterns for individual species"
+                               styleClass="muted-text"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Species:" styleClass="muted-text"/>
+                        <ComboBox fx:id="speciesComboBox" prefWidth="220"/>
+                    </HBox>
+                </HBox>
+
+                <Label fx:id="noDataLabel" visible="false" styleClass="error-text"/>
+                <Label fx:id="errorLabel" styleClass="error-text"/>
+
+                <!--  Route diagram section/card -->
+                <VBox spacing="16" style="-fx-background-color: #ffffff; -fx-border-color: #E0DED9;
+                      -fx-border-radius: 10; -fx-background-radius: 10;">
+                    <padding>
+                        <Insets top="20" right="24" bottom="20" left="24"/>
+                    </padding>
+
+                    <StackPane style="-fx-background-color: #d9d9d9; -fx-background-radius: 6;"
+                               prefHeight="420" minHeight="420">
+                        <Pane fx:id="routePane"/>
+                    </StackPane>
+
+                    <!-- Scrub bar row - visual placeholder only, not working to any playback logic yet -->
+                    <HBox spacing="14" alignment="CENTER_LEFT">
+                        <Button text="▶" style="-fx-background-radius: 50%; -fx-min-width: 34; -fx-min-height: 34;
+                                -fx-max-width: 34; -fx-max-height: 34; -fx-border-color: #444444; -fx-border-radius: 50%;
+                                -fx-background-color: transparent;"/>
+                        <StackPane HBox.hgrow="ALWAYS">
+                            <Region style="-fx-background-color: #E0DED9; -fx-background-radius: 4;" prefHeight="6"/>
+                            <HBox alignment="CENTER_LEFT">
+                                <Region style="-fx-background-color: #4FA8D8; -fx-background-radius: 4;"
+                                        prefHeight="6" prefWidth="240" HBox.hgrow="NEVER"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                            </HBox>
+                        </StackPane>
+                        <CheckBox text="Compare to last year" styleClass="muted-text"/>
+                    </HBox>
+                    <Label text="Scrub the timeline or press play to replay past movement" styleClass="helper-text"/>
+                </VBox>
+
+                <!--  Pattern Alerts card - static placeholder, logic added in US-R10/US-R11 -->
+                <VBox spacing="14" style="-fx-background-color: #ffffff; -fx-border-color: #E0DED9;
+                      -fx-border-radius: 10; -fx-background-radius: 10;">
+                    <padding>
+                        <Insets top="20" right="24" bottom="20" left="24"/>
+                    </padding>
+                    <Label text="🔔  Pattern Alerts" styleClass="welcome-title" style="-fx-font-size: 16px;"/>
+
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox spacing="2">
+                            <Label text="Delayed migration start" styleClass="field-label"/>
+                            <Label text="Moreton Bay region · 2 days ago" styleClass="helper-text"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="View on map" styleClass="signup-link"/>
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox spacing="2">
+                            <Label text="Shorter route than usual" styleClass="field-label"/>
+                            <Label text="Hervey Bay region · 6 days ago" styleClass="helper-text"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="View on map" styleClass="signup-link"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
