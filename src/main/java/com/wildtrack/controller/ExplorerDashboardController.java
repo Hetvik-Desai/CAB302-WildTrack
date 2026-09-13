@@ -14,6 +14,7 @@ import java.io.IOException;
 
 /**
  * Controller for the Explorer dashboard (explorer-dashboard.fxml).
+ * Explorers can view their profile and the Migration Map.
  * Sightings and Species Profile buttons are disabled placeholders until
  * M2 builds those screens (US-E04-E09).
  */
@@ -28,6 +29,7 @@ public class ExplorerDashboardController {
         welcomeLabel.setText("Welcome, " + user.getUsername() + "!");
     }
 
+    /** Runs when "User Profile" is clicked - opens the placeholder profile screen. */
     @FXML
     private void handleUserProfile(ActionEvent event) {
         try {
@@ -46,9 +48,7 @@ public class ExplorerDashboardController {
     }
 
     /**
-     * Loads the map screen. Does NOT call setUser() on MapController since
-     * its API isn't confirmed yet - check with M1 if the map needs the
-     * logged-in user passed through.
+     * Passes the logged-in user through so the map's Back button knows which dashboard to return to
      */
     @FXML
     private void handleMigrationMap(ActionEvent event) {
@@ -67,6 +67,7 @@ public class ExplorerDashboardController {
         }
     }
 
+    /** Runs when the logout icon is clicked - returns to the login screen. */
     @FXML
     private void handleLogout(ActionEvent event) {
         try {
@@ -78,6 +79,7 @@ public class ExplorerDashboardController {
         }
     }
 
+    /** Shared helper - swaps the current scene for a newly loaded one and updates the window title. */
     private void navigateTo(ActionEvent event, Parent root, String title) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setScene(new Scene(root, 900, 600));

@@ -16,7 +16,6 @@ import java.io.IOException;
  * Placeholder controller for the User Profile screen. Full design/build
  * is a later task - this just holds the logged-in user and routes the
  * Back button to the correct dashboard for their role.
- *
  * Only Explorer and Researcher are handled here for now - Admin has no
  * design yet and isn't wired into this screen.
  */
@@ -26,11 +25,13 @@ public class UserProfileController {
 
     private User currentUser;
 
+    /** Called by whoever navigates here, so the welcome message and Back button have the right user. */
     public void setUser(User user) {
         this.currentUser = user;
         welcomeLabel.setText("Welcome, " + user.getUsername() + "!");
     }
 
+    /** Routes back to whichever dashboard the user came from, based on their role. */
     @FXML
     private void handleBack(ActionEvent event) {
         if (currentUser == null) {
