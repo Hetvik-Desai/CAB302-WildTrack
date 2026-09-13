@@ -1,23 +1,33 @@
 package com.wildtrack.service;
 
-import com.wildtrack.model.Sighting;
+import com.wildtrack.model.MigrationRecord;
 import org.junit.jupiter.api.Test;
+
 import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class MapServiceTest {
 
     @Test
-    void returnsAllSightings() {
-        List<Sighting> result = new MapService().getAllSightings();
-        assertEquals(6, result.size());
+    void allCoordinatesAreValid() {
+        for (MigrationRecord r : new MapService().getAllRecords()) {
+            assertTrue(r.getLatitude() >= -90 && r.getLatitude() <= 90);
+            assertTrue(r.getLongitude() >= -180 && r.getLongitude() <= 180);
+        }
     }
 
     @Test
-    void allCoordinatesAreValid() {
-        for (Sighting s : new MapService().getAllSightings()) {
-            assertTrue(s.getLatitude() >= -90 && s.getLatitude() <= 90);
-            assertTrue(s.getLongitude() >= -180 && s.getLongitude() <= 180);
+    void routeIsReturnedInSequenceOrder() {
+        List<MigrationRecord> route = new MapService().getRouteForSpecies(1);
+        assertFalse(route.isEmpty());
+        for (int i = 1; i < route.size(); i++) {
+            assertTrue(route.get(i).getSequenceOrder() > route.get(i - 1).getSequenceOrder());
         }
+    }
+
+    @Test
+    void unknownSpeciesReturnsEmptyRoute() {
+        assertTrue(new MapService().getRouteForSpecies(999).isEmpty());
     }
 }
