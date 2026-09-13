@@ -1,24 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
-  Temporary placeholder dashboard for the Explorer role.
-  Only exists so login (US-S02/S03) has somewhere to route.
-  M1/M2/M3 (whoever is required to do so) will replace this with the real Explorer
-  home screen once the map/species/sightings features are built.
+  Explorer dashboard. Sightings and Species Profile buttons are disabled
+  placeholders until M2 builds those screens (US-E04-E09).
 -->
 
-<?import javafx.geometry.Insets ?>
-<?import javafx.scene.control.Label ?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 
-<VBox alignment="CENTER" spacing="10"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.wildtrack.controller.ExplorerDashboardController">
-    <padding>
-        <Insets top="40" right="40" bottom="40" left="40"/>
-    </padding>
-    <Label fx:id="welcomeLabel" text="Welcome, Explorer!" style="-fx-font-size: 18px;"/>
-    <Label text="Explorer dashboard placeholder - map, species profile and sightings go here."/>
-</VBox>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.wildtrack.controller.ExplorerDashboardController"
+            stylesheets="@../css/dashboard.css" styleClass="root-pane">
 
+    <top>
+        <BorderPane styleClass="nav-bar">
+            <padding><Insets top="20" right="32" bottom="20" left="32"/></padding>
+            <center>
+                <HBox alignment="CENTER" spacing="10">
+                    <Label text="&#127758;" styleClass="dash-logo-icon"/>
+                    <Label text="WILDTRACK" styleClass="dash-logo-text"/>
+                </HBox>
+            </center>
+            <right>
+                <Button text="&#9211;" styleClass="logout-button" onAction="#handleLogout" BorderPane.alignment="CENTER"/>
+            </right>
+        </BorderPane>
+    </top>
 
+    <center>
+        <HBox spacing="60" alignment="CENTER_LEFT">
+            <padding><Insets top="20" right="60" bottom="40" left="60"/></padding>
+
+            <VBox spacing="18" alignment="CENTER_LEFT">
+                <Label fx:id="welcomeLabel" styleClass="dash-welcome"/>
+
+                <Button fx:id="userProfileButton" text="&#128100;  User Profile"
+                        styleClass="side-button, btn-cream" onAction="#handleUserProfile" maxWidth="Infinity"/>
+
+                <Button fx:id="migrationMapButton" text="&#128506;  Migration Map"
+                        styleClass="side-button, btn-blue" onAction="#handleMigrationMap" maxWidth="Infinity"/>
+
+                <Button text="&#128205;  Sightings"
+                        styleClass="side-button, btn-disabled" disable="true" maxWidth="Infinity"/>
+
+                <Button text="&#129516;  Species Profile"
+                        styleClass="side-button, btn-disabled" disable="true" maxWidth="Infinity"/>
+            </VBox>
+
+            <StackPane HBox.hgrow="ALWAYS" alignment="CENTER">
+                <Circle radius="150" styleClass="globe-glow"/>
+                <ImageView fitWidth="240" fitHeight="240" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/earth-img.jpg"/>
+                    </image>
+                    <clip>
+                        <Circle radius="120" centerX="120" centerY="120"/>
+                    </clip>
+                </ImageView>
+            </StackPane>
+        </HBox>
+    </center>
+</BorderPane>

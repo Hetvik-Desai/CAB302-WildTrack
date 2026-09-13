@@ -1,0 +1,88 @@
+.root-pane {
+    -fx-background-color: linear-gradient(to bottom right, #0b0d1e, #05060d);
+}
+
+/* ===== Nav bar ===== */
+.nav-bar {
+    -fx-background-color: transparent;
+}
+
+.dash-logo-icon {
+    -fx-font-size: 24px;
+}
+
+.dash-logo-text {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1px;
+}
+
+.logout-button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #111111;
+    -fx-background-radius: 50%;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+
+/* ===== Welcome text above button column ===== */
+.dash-welcome {
+    -fx-text-fill: #cfd3e6;
+    -fx-font-size: 14px;
+}
+
+/* ===== Side buttons ===== */
+.side-button {
+    -fx-background-radius: 8px;
+    -fx-padding: 14 20 14 20;
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 10;
+    -fx-min-width: 280px;
+}
+
+.btn-cream {
+    -fx-background-color: #E8ECF5;
+    -fx-text-fill: #111111;
+}
+
+.btn-blue {
+    -fx-background-color: #2E6DA4;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-green {
+    -fx-background-color: #4C9A5B;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-disabled {
+    -fx-background-color: #2a2d3d;
+    -fx-text-fill: #767a8c;
+    -fx-opacity: 0.8;
+}
+
+/* ===== Globe (built from shapes, not an emoji glyph - large color emoji
+   crashes JavaFX's Prism ES2 renderer on some Apple Silicon setups) ===== */
+.globe-glow {
+    -fx-fill: #4FA8D8;
+    -fx-opacity: 0.35;
+}
+
+.globe-sphere {
+    -fx-fill: radial-gradient(center 35% 30%, radius 70%, #8FD0F0, #2E6DA4 70%, #16324a);
+    -fx-stroke: #4FA8D8;
+    -fx-stroke-width: 1.5;
+}
+
+.globe-continent {
+    -fx-fill: #4C9A5B;
+    -fx-opacity: 0.85;
+}

@@ -21,6 +21,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.stage.Stage;
+import javafx.scene.control.Hyperlink;
 
 import java.io.IOException;
 import java.util.List;
@@ -42,7 +43,7 @@ public class TimelineController {
     @FXML private Label noDataLabel;   // shown when a species has zero migration records
     @FXML private Label errorLabel;    // shown when a database call fails
     @FXML private Label userRoleLabel;
-    @FXML private Button backButton;
+    @FXML private Hyperlink backButton;
 
     private static final Color ROUTE_COLOR = Color.web("#4FA8D8");
     private static final double MARKER_RADIUS = 7;
