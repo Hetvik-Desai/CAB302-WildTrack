@@ -142,7 +142,7 @@ class LoginControllerTest {
         }
 
         @Override
-        public void updateRole(int userId, User.Role newRole) {
+        public boolean updateRole(int userId, User.Role newRole) {
             throw new UnsupportedOperationException("Not used by LoginController");
         }
 

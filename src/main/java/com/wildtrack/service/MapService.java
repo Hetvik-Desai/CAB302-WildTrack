@@ -1,20 +1,26 @@
 package com.wildtrack.service;
 
-import com.wildtrack.model.Sighting;
-import java.time.LocalDateTime;
+import com.wildtrack.dao.MigrationRecordDAO;
+import com.wildtrack.dao.SqliteMigrationRecordDAO;
+import com.wildtrack.database.DatabaseConnection;
+import com.wildtrack.model.MigrationRecord;
+import java.util.ArrayList;
 import java.util.List;
 
 public class MapService {
+    private final MigrationRecordDAO dao = new SqliteMigrationRecordDAO(DatabaseConnection.getInstance());
 
-    // TODO: replace with SightingDAO once the database layer exists
-    public List<Sighting> getAllSightings() {
-        return List.of(
-                new Sighting(1, 1, -42.88, 147.33, LocalDateTime.of(2026, 3, 12, 9, 0)),
-                new Sighting(2, 1, -33.87, 151.21, LocalDateTime.of(2026, 4, 2, 14, 30)),
-                new Sighting(3, 2,  35.68, 139.69, LocalDateTime.of(2026, 5, 18, 8, 15)),
-                new Sighting(4, 2,  64.13, -21.90, LocalDateTime.of(2026, 6, 1, 11, 0)),
-                new Sighting(5, 3, -54.42, -36.59, LocalDateTime.of(2026, 7, 9, 16, 45)),
-                new Sighting(6, 3,   0.00,   0.00, LocalDateTime.of(2026, 8, 21, 12, 0))
-        );
+    //Retrieves all records, currently loops but Aditi can provide a findAll sql script and replace this to be efficient
+    public List<MigrationRecord> getAllRecords() {
+        List<MigrationRecord> list = new ArrayList<>();
+        for (MigrationRecordDAO.SpeciesOption s : dao.findActiveSpeciesOptions()) {
+            list.addAll(dao.findBySpeciesId(s.getSpeciesId()));
+        }
+        return list;
+    }
+
+    //Route for a single specie by id
+    public List<MigrationRecord> getRouteForSpecies(int speciesId) {
+        return dao.findBySpeciesId(speciesId);
     }
 }

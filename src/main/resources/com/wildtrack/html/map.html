@@ -10,20 +10,41 @@
     </style>
 </head>
 <body>
-
 <div id="map"></div>
 <script>
     //Map initialisation, OSM tile sourcing + set initial view
     window.map = L.map('map').setView([-25, 135], 3);
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(window.map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'})
+        .addTo(window.map);
 
     //Marker function, used in MapController
-    function addMarker(id, lat, lon, label) {
+    function addMarker(id, lat, lon, label){
         L.marker([lat, lon]).addTo(window.map).bindPopup(label);
+    }
+
+    //Holds route coordinates
+    var routePoints = [];
+    var routeLine = [];
+
+    //Appends coord onto end of routePoint
+    function addRoutePoint(lat, lon){
+        routePoints.push([lat, lon]);
+    }
+
+    //Draws route
+    function drawRoute() {
+        routeLine = L.polyline(routePoints,{color: "red", weight: 2 }).addTo(window.map);
+    }
+
+    //Clears all lines and empties arrays
+    function clearRoute(){
+        if (routeLine !== null){
+            window.map.removeLayer(routeLine);
+            routeLine = null;
+        }
+        routePoints = [];
+
     }
 </script>
 </body>

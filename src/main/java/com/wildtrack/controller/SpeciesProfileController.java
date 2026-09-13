@@ -6,7 +6,6 @@ import javafx.scene.control.Label;
 
 /**
  * Controller for the Species Profile screen (species-profile.fxml).
- *
  * Sprint 1 version: shows hardcoded Humpback Whale data so we can
  * confirm the screen and layout work. Sprint 2 will replace the
  * hardcoded values in initialize() with a real call to

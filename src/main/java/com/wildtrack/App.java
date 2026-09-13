@@ -14,6 +14,8 @@ public class App extends Application {
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(
         getClass().getResource("/com/wildtrack/fxml/login.fxml")); //instead of map, entry point is now login-screen
+        //Comment out the above line and uncomment the below line to access the map for now to see lines
+        //getClass().getResource("/com/wildtrack/fxml/map.fxml"));
         stage.setScene(new Scene(loader.load(), 900, 600));
         stage.setTitle("WildTrack");
         stage.show();

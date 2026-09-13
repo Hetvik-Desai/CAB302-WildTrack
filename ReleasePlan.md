@@ -33,6 +33,8 @@ All three user types can log in and use **one core feature each**, fully working
 | Researcher | Migration pattern alerts (`US-R09`, `US-R10`, `US-R11`) |
 | Admin | User management and role permissions (`US-A06`, `US-A07`) |
 
+**Access note:** Researcher accounts also have access to the Explorer features above (map, species profile) since Researcher is a superset of Explorer. Admin accounts have access to everything Explorers and Researchers can use, in addition to Admin tools.
+
 ---
 
 ## Release 3 - Final Release
@@ -51,6 +53,8 @@ All 10 features are complete, connected to each other, and the whole app feels l
 | Admin | Create, edit and remove species records (`US-A02`, `US-A03`, `US-A04`, `US-A11`) |
 | Admin | Full dashboard, plus a queue to review/flag/resolve sightings and reports (`US-A01`, `US-A08`–`US-A10`) |
 | Whole app | Friendly error messages and "no data" messages everywhere (`US-S04`, `US-S05`) |
+
+**Access note:** the full role hierarchy is now in effect end to end - `Admin > Researcher > Explorer`. Explorers see only Explorer features; Researchers see Explorer features plus their own; Admins see everything.
 
 ## Quick Summary Table
 
