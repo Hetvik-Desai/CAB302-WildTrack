@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.web.WebView?>
 
 <StackPane xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"
            fx:controller="com.wildtrack.controller.MapController">
+
     <WebView fx:id="webView"/>
+
+    <!-- Back button overlaid top-right, on top of the map -->
+    <Hyperlink text="&#8592; Back to Dashboard" onAction="#handleBack"
+               StackPane.alignment="TOP_RIGHT"
+               style="-fx-background-color: #ffffff; -fx-background-radius: 6; -fx-padding: 8 14 8 14;">
+        <StackPane.margin>
+            <Insets top="16" left="16"/>
+        </StackPane.margin>
+    </Hyperlink>
 </StackPane>
