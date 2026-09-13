@@ -2,9 +2,8 @@ package com.wildtrack.service;
 
 import com.wildtrack.model.MigrationRecord;
 import org.junit.jupiter.api.Test;
-
+import java.time.LocalDate;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class MapServiceTest {
@@ -17,12 +16,15 @@ class MapServiceTest {
         }
     }
 
+    //Date order, not sequence order as records span over years
     @Test
-    void routeIsReturnedInSequenceOrder() {
+    void routeIsReturnedInDateOrder() {
         List<MigrationRecord> route = new MapService().getRouteForSpecies(1);
         assertFalse(route.isEmpty());
         for (int i = 1; i < route.size(); i++) {
-            assertTrue(route.get(i).getSequenceOrder() > route.get(i - 1).getSequenceOrder());
+            LocalDate previous = route.get(i - 1).getParsedDate();
+            LocalDate current = route.get(i).getParsedDate();
+            assertFalse(current.isBefore(previous));
         }
     }
 
