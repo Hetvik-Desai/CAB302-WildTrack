@@ -15,7 +15,9 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.image.ImageView?>
 <BorderPane fx:id="rootPane" styleClass="root-pane" stylesheets="@../css/researcherTools.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.wildtrack.controller.ResearcherToolsController">
 
     <!-- Top nav bar - visually made to match the rest of the app: function currently is nonexistent  -->
@@ -53,35 +55,21 @@
                         <Region HBox.hgrow="ALWAYS" />
 
                         <Label alignment="CENTER_RIGHT" styleClass="field-label" text="species" textAlignment="RIGHT" />
-                        <ComboBox styleClass="dropdown-box" promptText="Humpback Whale"/>
+                    <ComboBox fx:id="speciesDropdown" styleClass="dropdown-box" promptText="Select Species" />
                 </HBox>
 
                 <!-- Upper Section (Map/Graph) -->
                 <VBox spacing="6">
-                    <!-- Placeholder Canvas until function is added -->
-                    <Label alignment="CENTER" contentDisplay="CENTER" text="[PLACEHOLDER]" textAlignment="CENTER" />
-                    <Region fx:id="placeholder" prefHeight="300.0" prefWidth="750.0" style="-fx-background-color:  #D3D3D3; -fx-background-radius: 5;"/>
+                    <StackPane fx:id="mapContainer">
+                        <ImageView fx:id="worldMapImage" fitWidth="1008" fitHeight="504"/>
+                        <Pane fx:id="dotOverlay" prefWidth="1008" prefHeight="504" />
+                    </StackPane>
                 </VBox>
 
                 <!-- Lower Section (Pattern Alerts) -->
                 <VBox spacing="6">
                     <Label styleClass="text-subtitle" text="Pattern Alerts" />
-                    <VBox>
-                        <ButtonBar>
-                            <buttons>
-                                <Label styleClass="field-label" text="Observation 1" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Button mnemonicParsing="false" text="view on map" />
-                            </buttons>
-                        </ButtonBar>
-                        <ButtonBar>
-                            <buttons>
-                                <Label styleClass="field-label" text="Observation 1" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Button mnemonicParsing="false" text="view on map" />
-                            </buttons>
-                        </ButtonBar>
-                    </VBox>
+                    <VBox fx:id="alertsList" spacing="4" />
                 </VBox>
             </VBox>
         </HBox>
