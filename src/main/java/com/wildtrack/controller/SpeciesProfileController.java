@@ -1,17 +1,12 @@
 package com.wildtrack.controller;
 
+import com.wildtrack.model.Species;
+import com.wildtrack.service.SpeciesService;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
-/**
- * Controller for the Species Profile screen (species-profile.fxml).
- * Sprint 1 version: shows hardcoded Humpback Whale data so we can
- * confirm the screen and layout work. Sprint 2 will replace the
- * hardcoded values in initialize() with a real call to
- * SpeciesService.getSpeciesProfile(speciesId) and handle the
- * "species not found" case using noDataLabel (US-S04).
- */
+import java.util.Optional;
+
 public class SpeciesProfileController {
 
     @FXML
@@ -30,32 +25,57 @@ public class SpeciesProfileController {
     private Label conservationStatusLabel;
 
     @FXML
+    private Label conservationNotesLabel;
+
+    @FXML
     private Label noDataLabel;
 
-    // not used for images yet -- reserved for when real photos are added
-    // (see speciesImageView in the FXML)
+    private SpeciesService speciesService;
 
-    @FXML
-    private Button viewMigrationRouteButton;
+    public void init(SpeciesService speciesService, int speciesId) {
+        this.speciesService = speciesService;
+        loadSpecies(speciesId);
+    }
 
-    /**
-     * FXMLLoader calls this automatically once the FXML is loaded.
-     * For now it just fills in placeholder data so the screen has
-     * something to show.
-     */
-    @FXML
-    public void initialize() {
-        commonNameLabel.setText("Humpback Whale");
-        scientificNameLabel.setText("Megaptera novaeangliae");
-        descriptionLabel.setText("A large baleen whale known for long migrations.");
-        funFactsLabel.setText("Fun fact: they can travel over 8,000 km a year.");
-        conservationStatusLabel.setText("Conservation status: Least Concern");
+    private void loadSpecies(int speciesId) {
+        Optional<Species> speciesOpt = speciesService.getSpeciesProfile(speciesId);
+
+        if (speciesOpt.isEmpty()) {
+            showNoDataMessage();
+            return;
+        }
+
+        Species species = speciesOpt.get();
+        commonNameLabel.setText(species.getCommonName());
+        scientificNameLabel.setText(species.getScientificName());
+
+        descriptionLabel.setText(
+                species.getDescription() != null ? species.getDescription() : "No description available.");
+        funFactsLabel.setText(
+                species.getFunFacts() != null ? species.getFunFacts() : "No fun facts available.");
+
+        if (species.getConservationStatus() != null) {
+            conservationStatusLabel.setText("Conservation status: " + species.getConservationStatus());
+        } else {
+            conservationStatusLabel.setText("Conservation status: not available");
+        }
+
+        conservationNotesLabel.setText(
+                species.getConservationNotes() != null
+                        ? species.getConservationNotes()
+                        : "No conservation notes available.");
+
         noDataLabel.setVisible(false);
+    }
 
-        // TODO: once the Map screen (US-E01) exists, make this button
-        // navigate there filtered to the current species instead of
-        // doing nothing.
-        viewMigrationRouteButton.setOnAction(event ->
-                System.out.println("View migration route clicked -- navigation not built yet"));
+    private void showNoDataMessage() {
+        noDataLabel.setText("No data available for this species.");
+        noDataLabel.setVisible(true);
+        commonNameLabel.setText("");
+        scientificNameLabel.setText("");
+        descriptionLabel.setText("");
+        funFactsLabel.setText("");
+        conservationStatusLabel.setText("");
+        conservationNotesLabel.setText("");
     }
 }
