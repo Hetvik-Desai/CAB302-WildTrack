@@ -3,12 +3,22 @@
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.web.WebView?>
+<?import javafx.scene.control.ComboBox?>
 
 <StackPane xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"
            fx:controller="com.wildtrack.controller.MapController">
 
     <WebView fx:id="webView"/>
+
+    <!-- Species selector overlay -->
+    <ComboBox fx:id="speciesSelector" promptText="Select a species"
+              StackPane.alignment="TOP_RIGHT"
+            style="-fx-background-color: #ffffff; -fx-background-radius: 6; -fx-padding: 8 14 8 14;">
+        <StackPane.margin>
+            <Insets top="56" left="60"/>
+        </StackPane.margin>
+    </ComboBox>
 
     <!-- Back button overlaid top-right, on top of the map -->
     <Hyperlink text="&#8592; Back to Dashboard" onAction="#handleBack"

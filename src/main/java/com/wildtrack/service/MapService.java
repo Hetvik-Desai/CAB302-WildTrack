@@ -20,7 +20,11 @@ public class MapService {
     }
 
     //Route for a single specie by id
-    public List<MigrationRecord> getRouteForSpecies(int speciesId) {
-        return dao.findBySpeciesId(speciesId);
+    public List<MigrationRecord> getRouteForSpecies(int speciesId) {return dao.findBySpeciesId(speciesId);
+    }
+
+    //Species list for the dropdown in the map
+    public List<MigrationRecordDAO.SpeciesOption> getSpecies() {return dao.findActiveSpeciesOptions();
     }
 }
+

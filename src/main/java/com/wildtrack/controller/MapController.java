@@ -13,13 +13,17 @@ import javafx.scene.Scene;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
-
+import com.wildtrack.dao.MigrationRecordDAO;
+import javafx.scene.control.ComboBox;
 import java.io.IOException;
 
 public class MapController {
 
     @FXML
     private WebView webView;
+
+    @FXML
+    private ComboBox<MigrationRecordDAO.SpeciesOption> speciesSelector;
 
     private final MapService mapService = new MapService();
 
@@ -46,7 +50,16 @@ public class MapController {
                             r.getSpeciesId(), r.getLatitude(), r.getLongitude(),
                             "Species " + r.getSpeciesId()));
                 }
-                showRoute(1);
+
+                //Fill dropdown, then redraw the route when the selection updates
+                speciesSelector.getItems().addAll(mapService.getSpecies());
+                speciesSelector.setOnAction(e -> {
+                    MigrationRecordDAO.SpeciesOption selected = speciesSelector.getValue();
+                    if (selected != null) {
+                        engine.executeScript("clearRoute();");
+                        showRoute(selected.getSpeciesId());
+                    }
+                });
             }
         });
         //HTML connector, triggers the above listener
