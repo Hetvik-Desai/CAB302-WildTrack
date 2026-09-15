@@ -1,6 +1,10 @@
 package com.wildtrack.controller;
-
 import com.wildtrack.model.User;
+
+import com.wildtrack.dao.SqliteSightingDAO;
+import com.wildtrack.database.DatabaseConnection;
+import com.wildtrack.service.SightingService;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -15,8 +19,6 @@ import java.io.IOException;
 /**
  * Controller for the Explorer dashboard (explorer-dashboard.fxml).
  * Explorers can view their profile and the Migration Map.
- * Sightings and Species Profile buttons are disabled placeholders until
- * M2 builds those screens (US-E04-E09).
  */
 public class ExplorerDashboardController {
 
@@ -64,6 +66,23 @@ public class ExplorerDashboardController {
             navigateTo(event, root, "WildTrack - Migration Map");
         } catch (IOException e) {
             welcomeLabel.setText("Unable to open the map. Please try again later.");
+        }
+    }
+
+    /** Runs when "Sightings" is clicked - opens the sightings page. */
+    @FXML
+    private void handleSightings(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/Sightings.fxml"));
+            Parent root = loader.load();
+
+            SightingsController controller = loader.getController();
+            SightingService sightingService = new SightingService(new SqliteSightingDAO(DatabaseConnection.getInstance()));
+            controller.init(sightingService);
+
+            navigateTo(event, root, "WildTrack - Sightings");
+        } catch (IOException e) {
+            welcomeLabel.setText("Unable to open sightings. Please try again later.");
         }
     }
 
