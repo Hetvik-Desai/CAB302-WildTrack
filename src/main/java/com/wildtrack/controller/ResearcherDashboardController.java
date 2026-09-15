@@ -102,7 +102,7 @@ public class ResearcherDashboardController {
 
             SightingsController controller = loader.getController();
             SightingService sightingService = new SightingService(new SqliteSightingDAO(DatabaseConnection.getInstance()));
-            controller.init(sightingService);
+            controller.init(sightingService, currentUser);
 
             navigateTo(event, root, "WildTrack - Sightings");
         } catch (IOException e) {

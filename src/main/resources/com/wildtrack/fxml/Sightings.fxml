@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
 
-<SplitPane dividerPositions="0.5" prefHeight="700.0" prefWidth="900.0"
-           xmlns="http://javafx.com/javafx/17"
-           xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="com.wildtrack.controller.SightingsController">
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.wildtrack.controller.SightingsController">
 
-    <AnchorPane fx:id="sightingListPane" />
+    <top>
+        <Button fx:id="backButton" text="Back to Dashboard" onAction="#handleBack" BorderPane.alignment="CENTER_RIGHT"/>
+    </top>
 
-    <AnchorPane fx:id="mapPane" />
+    <center>
+        <SplitPane dividerPositions="0.5" prefHeight="700.0" prefWidth="900.0">
+            <AnchorPane fx:id="sightingListPane" />
+            <AnchorPane fx:id="mapPane" />
+        </SplitPane>
+    </center>
 
-</SplitPane>
+</BorderPane>
