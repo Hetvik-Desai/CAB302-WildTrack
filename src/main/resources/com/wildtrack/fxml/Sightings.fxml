@@ -44,8 +44,12 @@
                 </VBox>
             </AnchorPane>
 
-            <AnchorPane fx:id="mapPane" />
-
+            <!-- Globe fills in right side pane-->
+            <AnchorPane fx:id="mapPane">
+            <fx:include fx:id="sightingMap" source="sighting-map.fxml"
+                        AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                        AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"/>
+            </AnchorPane>
         </SplitPane>
     </center>
 

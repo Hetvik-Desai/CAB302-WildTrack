@@ -30,6 +30,7 @@ public class SightingsController {
     @FXML private ComboBox<String> speciesFilterBox;
     @FXML private ComboBox<String> statusFilterBox;
     @FXML private ListView<Sighting> sightingListView;
+    @FXML private SightingMapController sightingMapController;
 
     private SightingService sightingService;
     private User currentUser;
@@ -84,6 +85,16 @@ public class SightingsController {
                 setText(null);
             }
         });
+
+        //Listener for sightingListView to call showSighting()
+        sightingListView.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((obs, old, selected) -> {
+                    if (selected != null) {
+                        sightingMapController.showSighting(
+                                selected.getLatitude(), selected.getLongitude());
+                    }
+                });
     }
 
     private String statusStyle(String status) {
