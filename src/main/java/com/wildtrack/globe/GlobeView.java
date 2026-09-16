@@ -68,8 +68,6 @@ public class GlobeView {
     }
 
     public void showSighting(double lat, double lon) {
-        //Temporarily here to only show 1 node
-        globeGroup.getChildren().removeIf(n -> n instanceof Sphere s && s.getRadius() < RADIUS);
         //Derives marker lat by linear
         double y = -RADIUS * (lat / 90.0);
         //Finds a points, calculates radius
@@ -93,5 +91,10 @@ public class GlobeView {
         Sphere sphere = new Sphere(RADIUS);
         sphere.setMaterial(material);
         return sphere;
+    }
+
+    //Clears all markers
+    public void clearMarkers() {
+        globeGroup.getChildren().removeIf(n -> n instanceof Sphere s && s.getRadius() < RADIUS);
     }
 }

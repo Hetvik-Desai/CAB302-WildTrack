@@ -19,4 +19,9 @@
         public void showSighting(double lat, double lon) {
             globe.showSighting(lat, lon);
         }
+
+        //Clears all markers
+        public void clearMarkers() {
+            globe.clearMarkers();
+        }
     }
