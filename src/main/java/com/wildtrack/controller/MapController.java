@@ -70,10 +70,29 @@ public class MapController {
 
     private void showRoute(int speciesId) {
         WebEngine engine = webView.getEngine();
-        //Loop through MigrationRecord, compile coords into an array
+        int currentYear = -1;
+
+        //Loops through MigrationRecord, compile coords into an array
         for (MigrationRecord r : mapService.getRouteForSpecies(speciesId)) {
+            java.time.LocalDate parsed = r.getParsedDate();
+            if (parsed == null) {
+                continue;   //skip records with an unreadable date
+            }
+            int year = r.getParsedDate().getYear();
+
+            //A new year is a separate journey, so draw the previous one first
+            if(currentYear != -1 && year != currentYear) {
+                engine.executeScript("drawRoute();");
+            }
+
+            currentYear = year;
+
+            //Adds routes and markers
             engine.executeScript(String.format("addRoutePoint(%f, %f);",
                     r.getLatitude(), r.getLongitude()));
+            engine.executeScript(String.format("addMarker(%d, %f, %f, '%s');",
+                    r.getSpeciesId(), r.getLatitude(), r.getLongitude(),
+                    "Species " + r.getSpeciesId()));
         }
 
         //draw line
