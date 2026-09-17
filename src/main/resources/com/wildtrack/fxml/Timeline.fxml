@@ -15,11 +15,12 @@
 <?import javafx.scene.layout.VBox?>
 
 <!--
-  Migration Timeline screen (US-R09).
-  Route diagram uses Migration Record -
-  it is a styled diagram, not a real map (no basemap data in this project).
-  The scrub bar and Pattern Alerts panel are static placeholders only for now:
-  Pattern Alerts is US-R10/US-R11.
+  Migration Timeline screen (US-R09) + Pattern Alerts panel (US-R10/US-R11).
+  Route diagram uses MigrationRecord lat/long - it is a styled diagram, not a real map
+  (no basemap data in this project).
+  The scrub bar is still a visual placeholder only, not wired to any playback logic.
+  Pattern Alerts rows are generated in TimelineController from whichever species is
+  currently selected above - MigrationPatternAnalyzer decides what counts as "notable".
 -->
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.wildtrack.controller.TimelineController"
@@ -43,7 +44,7 @@
     </top>
 
     <center>
-        <ScrollPane fitToWidth="true" styleClass="form-pane">
+        <ScrollPane fx:id="scrollPane" fitToWidth="true" styleClass="form-pane">
             <VBox spacing="20" styleClass="form-pane">
                 <padding>
                     <Insets top="20" right="40" bottom="32" left="40"/>
@@ -81,7 +82,7 @@
                         <Pane fx:id="routePane"/>
                     </StackPane>
 
-                    <!-- Scrub bar row - visual placeholder only, not working to any playback logic yet -->
+                    <!-- Scrub bar row - visual placeholder only, not wired to any playback logic yet -->
                     <HBox spacing="14" alignment="CENTER_LEFT">
                         <Button text="▶" style="-fx-background-radius: 50%; -fx-min-width: 34; -fx-min-height: 34;
                                 -fx-max-width: 34; -fx-max-height: 34; -fx-border-color: #444444; -fx-border-radius: 50%;
@@ -99,7 +100,7 @@
                     <Label text="Scrub the timeline or press play to replay past movement" styleClass="helper-text"/>
                 </VBox>
 
-                <!--  Pattern Alerts card - static placeholder, logic added in US-R10/US-R11 -->
+                <!--  Pattern Alerts card (US-R10/US-R11) - rows built in TimelineController -->
                 <VBox spacing="14" style="-fx-background-color: #ffffff; -fx-border-color: #E0DED9;
                       -fx-border-radius: 10; -fx-background-radius: 10;">
                     <padding>
@@ -107,23 +108,10 @@
                     </padding>
                     <Label text="🔔  Pattern Alerts" styleClass="welcome-title" style="-fx-font-size: 16px;"/>
 
-                    <HBox alignment="CENTER_LEFT">
-                        <VBox spacing="2">
-                            <Label text="Delayed migration start" styleClass="field-label"/>
-                            <Label text="Moreton Bay region · 2 days ago" styleClass="helper-text"/>
-                        </VBox>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label text="View on map" styleClass="signup-link"/>
-                    </HBox>
+                    <Label fx:id="noAlertsLabel" text="No notable pattern changes detected for this species."
+                           styleClass="helper-text" visible="false"/>
 
-                    <HBox alignment="CENTER_LEFT">
-                        <VBox spacing="2">
-                            <Label text="Shorter route than usual" styleClass="field-label"/>
-                            <Label text="Hervey Bay region · 6 days ago" styleClass="helper-text"/>
-                        </VBox>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label text="View on map" styleClass="signup-link"/>
-                    </HBox>
+                    <VBox fx:id="alertsListContainer" spacing="14"/>
                 </VBox>
             </VBox>
         </ScrollPane>
