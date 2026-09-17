@@ -87,7 +87,8 @@ public class ExplorerDashboardController {
             navigateTo(event, root, "WildTrack - Sightings");
         } catch (IOException e) {
             welcomeLabel.setText("Unable to open sightings. Please try again later.");
-          
+        }
+    }
     /** Runs when "Species Profile" is clicked - opens the species selection screen. */
     @FXML
     private void handleSpeciesProfile(ActionEvent event) {

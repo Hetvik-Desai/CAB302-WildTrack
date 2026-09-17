@@ -32,4 +32,12 @@ class MapServiceTest {
     void unknownSpeciesReturnsEmptyRoute() {
         assertTrue(new MapService().getRouteForSpecies(999).isEmpty());
     }
+
+    @Test
+    void routeContainsRequestedSpecies() {
+        List<MigrationRecord> route = new MapService().getRouteForSpecies(1);
+        for (MigrationRecord record : route) {
+            assertEquals(1, record.getSpeciesId());
+        }
+    }
 }
