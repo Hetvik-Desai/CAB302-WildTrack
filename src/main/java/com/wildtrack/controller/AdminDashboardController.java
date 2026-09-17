@@ -1,18 +1,77 @@
 package com.wildtrack.controller;
 import com.wildtrack.model.User;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 /**
- * Placeholder controller for the Admin dashboard. Temporary
- * screen - M5 will replace this with the real admin dashboard once
- * species/user/content management (US-A01, US-A08-US-A10) is built.
+ * Controller for the Admin dashboard.
  */
 
 public class AdminDashboardController {
     @FXML private Label welcomeLabel;
+    @FXML private Button userManagementButton;
+
+    private User currentUser;
 
     public void setUser(User user) {
+        this.currentUser = user;
         welcomeLabel.setText("Welcome, " + user.getUsername() + "!");
+
+        // The button should only be usable by an Admin. The check in the
+        // handler below is still required because a disabled button alone
+        // does not stop code from calling the handler directly.
+        userManagementButton.setDisable(!isAdmin());
+    }
+
+    @FXML
+    private void handleUserManagement(ActionEvent event) {
+        // Check the logged-in user's role before the FXML is loaded. This
+        // prevents Explorer and Researcher accounts from opening this screen.
+        if (!isAdmin()) {
+            welcomeLabel.setText("Access denied. User management is for Admins only.");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/wildtrack/fxml/UserManagementView.fxml"));
+            Parent root = loader.load();
+
+            UserManagementController controller = loader.getController();
+            controller.setCurrentUser(currentUser);
+            navigateTo(event, root, "WildTrack - User Management");
+        } catch (IOException e) {
+            welcomeLabel.setText("Unable to open user management. Please try again later.");
+        }
+    }
+
+    /** Returns true only when the current session belongs to an Admin. */
+    private boolean isAdmin() {
+        return currentUser != null && currentUser.getRole() == User.Role.ADMIN;
+    }
+
+    @FXML
+    private void handleLogout(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/com/wildtrack/fxml/login.fxml"));
+            navigateTo(event, root, "WildTrack");
+        } catch (IOException e) {
+            welcomeLabel.setText("Unable to log out. Please try again later.");
+        }
+    }
+
+    private void navigateTo(ActionEvent event, Parent root, String title) {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(root, 900, 600));
+        stage.setTitle(title);
     }
 }
