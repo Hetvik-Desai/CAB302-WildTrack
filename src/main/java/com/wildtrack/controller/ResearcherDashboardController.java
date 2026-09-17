@@ -15,9 +15,8 @@ import java.io.IOException;
 
 /**
  * Controller for the Researcher dashboard (researcher-dashboard.fxml).
- * Researchers have all Explorer features (profile, map) plus Migration
- * Timeline (US-R09).
- * Correlation tools and pattern-change alerts (US-R10/US-R11) will be done later.
+ * Researchers have all Explorer features (profile, map) plus Migration Timeline (US-R09).
+ * Pattern-change alerts (US-R10/US-R11) are implemented.
  */
 public class ResearcherDashboardController {
 
@@ -32,6 +31,7 @@ public class ResearcherDashboardController {
     }
 
     /** Runs when "User Profile" is clicked - opens the placeholder profile screen. */
+
     @FXML
     private void handleUserProfile(ActionEvent event) {
         try {
@@ -51,6 +51,7 @@ public class ResearcherDashboardController {
 
     /** Runs when "Migration Map" is clicked - passes the logged-in user through so
      *  the map's Back button knows which dashboard to return to. */
+
     @FXML
     private void handleMigrationMap(ActionEvent event) {
         try {
@@ -69,6 +70,7 @@ public class ResearcherDashboardController {
     }
 
     /** Runs when "Migration Timeline" is clicked - changes to the timeline screen (US-R09). */
+
     @FXML
     private void handleViewTimeline() {
         try {
@@ -90,6 +92,7 @@ public class ResearcherDashboardController {
     }
 
     /** Runs when the logout icon is clicked - returns to the login screen. */
+
     @FXML
     private void handleLogout(ActionEvent event) {
         try {

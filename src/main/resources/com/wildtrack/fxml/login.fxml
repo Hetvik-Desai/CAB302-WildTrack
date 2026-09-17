@@ -25,8 +25,7 @@
             stylesheets="@../css/login.css" styleClass="root-pane">
 
     <!-- Top nav bar - just visual for now. The Log in/Sign up buttons here
-         aren't routed to anything since we're already on the login screen and
-         sign-up isn't built yet. -->
+         aren't routed to anything since we're already on the login screen -->
 
     <top>
         <HBox alignment="CENTER_LEFT" spacing="24" styleClass="nav-bar">
@@ -79,10 +78,8 @@
                 </HBox>
             </VBox>
 
-            <!-- Right-hand photo panel. Placeholder section until we have
-               the real photo from the design -->
+            <!-- Right-hand photo panel -->
             <StackPane styleClass="photo-pane" HBox.hgrow="ALWAYS">
-                <Label text="[ Photo placeholder ]" styleClass="photo-placeholder-text"/>
             </StackPane>
         </HBox>
     </center>

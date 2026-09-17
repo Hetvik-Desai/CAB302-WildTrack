@@ -16,8 +16,6 @@ public interface MigrationRecordDAO {
 
     /**
      * Minimal (id, name) pair used only to populate the species selector.
-     * Deliberately not a full Species model - there's no SpeciesDAO yet, and that will be done by M2/M5.
-     * Once a proper SpeciesDAO exists, this can be replaced with a real species lookup.
      */
     class SpeciesOption {
         private final int speciesId;

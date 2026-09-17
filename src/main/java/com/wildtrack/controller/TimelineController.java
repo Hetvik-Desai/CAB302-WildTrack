@@ -38,7 +38,8 @@ import java.util.List;
  * US-R09: lets a Researcher pick a species and see its migration history as a route diagram, in date order.
  * US-R10/US-R11: the Pattern Alerts panel below the diagram shows notable changes for
  * whichever species is currently selected, worked out by MigrationPatternAnalyzer.
- * The diagram plots real latitude/longitude scaled to fit - it is a styled diagram, not a real map.
+ * The diagram plots real latitude/longitude scaled to fit -
+ * it is a styled diagram, not a real map (real map will implemented soon).
  */
 public class TimelineController {
 
@@ -136,8 +137,8 @@ public class TimelineController {
                 drawRoute(records);
             }
 
-            // Alerts are worked out fresh every time - same records we just used for the diagram,
-            // so there's no risk of the two disagreeing with each other.
+            // Alerts are worked out fresh every time - same records we used for the diagram,
+            // so there's no risk of the two conflicting each other.
             List<MigrationAlert> alerts = analyzer.analyze(species.getSpeciesId(), species.getCommonName(), records);
             renderAlerts(alerts);
 
