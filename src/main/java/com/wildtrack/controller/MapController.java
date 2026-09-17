@@ -16,6 +16,7 @@ import javafx.stage.Stage;
 import com.wildtrack.dao.MigrationRecordDAO;
 import javafx.scene.control.ComboBox;
 import java.io.IOException;
+import java.util.List;
 
 public class MapController {
 
@@ -137,5 +138,12 @@ public class MapController {
             // No error label available on this screen to show a message in -
             // safest fallback is to just not navigate, rather than crash.
         }
+    }
+
+    static String errorMessageFor(List<MigrationRecord> route) {
+        if (route.isEmpty()) {
+            return "No migration data available for this species.";
+        }
+        return null;
     }
 }
