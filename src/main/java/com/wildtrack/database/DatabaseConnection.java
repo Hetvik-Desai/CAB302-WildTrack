@@ -115,7 +115,7 @@ public final class DatabaseConnection implements ConnectionProvider {
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
                 String line;
                 while ((line = reader.readLine()) != null) {
-                    // Strip full-line comments so they don't confuse the ";" split above.
+                    // Strip full-line comments so they do not confuse the ";" split above.
                     if (!line.trim().startsWith("--")) {
                         sb.append(line).append("\n");
                     }
