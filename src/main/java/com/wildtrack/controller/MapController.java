@@ -10,6 +10,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
@@ -25,6 +26,9 @@ public class MapController {
 
     @FXML
     private ComboBox<MigrationRecordDAO.SpeciesOption> speciesSelector;
+
+    @FXML
+    private Label errorLabel;
 
     private final MapService mapService = new MapService();
 
@@ -57,12 +61,18 @@ public class MapController {
                 speciesSelector.setOnAction(e -> {
                     MigrationRecordDAO.SpeciesOption selected = speciesSelector.getValue();
                     if (selected != null) {
-                        engine.executeScript("clearRoute();");
-                        showRoute(selected.getSpeciesId());
+                        List<MigrationRecord> route = mapService.getRouteForSpecies(selected.getSpeciesId());
+                        String error = errorMessage(route);
+                        if (error != null) {
+                            errorLabel.setText(error);
+                        } else {
+                            errorLabel.setText("");
+                            engine.executeScript("clearRoute();");
+                            showRoute(selected.getSpeciesId());
+                        }
                     }
                 });
-            }
-        });
+            }});
         //HTML connector, triggers the above listener
         engine.load(getClass()
                 .getResource("/com/wildtrack/html/map.html")
@@ -140,7 +150,7 @@ public class MapController {
         }
     }
 
-    static String errorMessageFor(List<MigrationRecord> route) {
+    static String errorMessage(List<MigrationRecord> route) {
         if (route.isEmpty()) {
             return "No migration data available for this species.";
         }

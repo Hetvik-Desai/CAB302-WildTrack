@@ -4,6 +4,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.web.WebView?>
 <?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
 
 <StackPane xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"
@@ -19,6 +20,8 @@
             <Insets top="56" left="60"/>
         </StackPane.margin>
     </ComboBox>
+
+    <Label fx:id="errorLabel" text="" />
 
     <!-- Back button overlaid top-right, on top of the map -->
     <Hyperlink text="&#8592; Back to Dashboard" onAction="#handleBack"
