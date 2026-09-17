@@ -106,7 +106,7 @@
                     <padding>
                         <Insets top="20" right="24" bottom="20" left="24"/>
                     </padding>
-                    <Label text="🔔  Pattern Alerts" styleClass="welcome-title" style="-fx-font-size: 16px;"/>
+                    <Label text="🔔Pattern Alerts" styleClass="welcome-title" style="-fx-font-size: 16px;"/>
 
                     <Label fx:id="noAlertsLabel" text="No notable pattern changes detected for this species."
                            styleClass="helper-text" visible="false"/>
