@@ -82,7 +82,7 @@ class MigrationPatternAnalyzerTest {
     @Test
     void noComparison_whenYearsAreNotConsecutive() {
         // 2022 and 2024 both have data, but 2023 is missing - this should NOT be compared,
-        // otherwise a missing year gets treated as if it were a real, gradual change (US-R10 AC).
+        // otherwise a missing year gets treated as if it were a real, gradual change (US-R10).
         List<MigrationRecord> records = List.of(
                 newRecord("01-03-2022", 10.0, 20.0),
                 newRecord("01-03-2024", 40.0, 60.0)
