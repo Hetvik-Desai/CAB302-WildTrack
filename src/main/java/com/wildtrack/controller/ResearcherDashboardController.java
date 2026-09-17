@@ -1,6 +1,9 @@
 package com.wildtrack.controller;
 
+import com.wildtrack.dao.SqliteSpeciesDAO;
+import com.wildtrack.database.DatabaseConnection;
 import com.wildtrack.model.User;
+import com.wildtrack.service.SpeciesService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -86,6 +89,23 @@ public class ResearcherDashboardController {
 
         } catch (IOException e) {
             welcomeLabel.setText("Unable to open the timeline. Please try again later.");
+        }
+    }
+
+    /** Runs when "Species Profile" is clicked - opens the species selection screen. */
+    @FXML
+    private void handleSpeciesProfile(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/species-list-view.fxml"));
+            Parent root = loader.load();
+
+            SpeciesListController controller = loader.getController();
+            SpeciesService speciesService = new SpeciesService(new SqliteSpeciesDAO(DatabaseConnection.getInstance()));
+            controller.init(speciesService, currentUser);
+
+            navigateTo(event, root, "WildTrack - Species Selection");
+        } catch (IOException e) {
+            welcomeLabel.setText("Unable to open species selection. Please try again later.");
         }
     }
 
