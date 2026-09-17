@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.wildtrack.controller.SpeciesListController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Choose a species" style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
+                  <Label text="Select an animal to view its profile" style="-fx-text-fill: gray; -fx-font-size: 12px;"/>
+            </VBox>
+            <Button fx:id="backButton" text="Back to Dashboard" onAction="#handleBack"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true">
+            <FlowPane fx:id="speciesFlowPane" alignment="TOP_CENTER" hgap="20" vgap="20">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            </FlowPane>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
