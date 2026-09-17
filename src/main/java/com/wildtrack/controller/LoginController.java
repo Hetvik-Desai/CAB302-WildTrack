@@ -37,7 +37,7 @@ public class LoginController {
     @FXML private Label errorLabel;
     @FXML private Button loginButton;
 
-    // Not final anymore - tests swap this out for a fake via setUserDAO()
+    // Not final - tests swap this out for a fake via setUserDAO()
     // so they don't have to hit the real SQLite database.
     private UserDAO userDAO = new SqliteUserDAO(DatabaseConnection.getInstance());
 
@@ -149,7 +149,7 @@ public class LoginController {
     // =====================================================================
 
     /**
-     * Swaps the current scene for the placeholder dashboard that matches
+     * Swaps the current scene for the user dashboard that matches
      * the logged-in user's role.
      */
     private void navigateToDashboard(User user) {

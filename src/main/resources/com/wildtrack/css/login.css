@@ -104,15 +104,11 @@
     -fx-font-size: 12px;
     -fx-text-fill: #111111;
 }
-/* Placeholder for the real photo from the medium fidelity until it's added */
-.photo-pane {
-    -fx-background-color: linear-gradient(to bottom right, #BDBDBD, #666666);
-    -fx-min-width: 400;
-}
 
-.photo-placeholder-text {
-    -fx-text-fill: #FEFCF9;
-    -fx-font-size: 13px;
-    -fx-padding: 20;
-    -fx-text-alignment: center;
+.photo-pane {
+    -fx-background-color: #FEFCF9;
+    -fx-background-image: url("../images/login-img.png");
+    -fx-background-size: contain;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
 }

@@ -10,7 +10,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(
-        getClass().getResource("/com/wildtrack/fxml/login.fxml"));
+                getClass().getResource("/com/wildtrack/fxml/login.fxml"));
         stage.setScene(new Scene(loader.load(), 900, 600));
         stage.setTitle("WildTrack");
         stage.show();
