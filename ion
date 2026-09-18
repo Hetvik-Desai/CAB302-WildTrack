@@ -1,0 +1,5 @@
+[33mde88887[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature/sighting-globe[m[33m, [m[1;31morigin/feature/sighting-globe[m[33m)[m Fixed looping of routes on the 2d map again as old commit broke
+[33mba68473[m Wirded up Hannah's sighting form with my globe
+[33m054cc0e[m Merge remote-tracking branch 'origin/feature/sighting-page' into feature/sighting-globe
+[33m530bf0c[m Markers now accumalate, seperate function clearMarkers() clears all marker instances
+[33m8419977[m Add 3d globe for sightings page

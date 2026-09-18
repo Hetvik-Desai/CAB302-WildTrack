@@ -49,8 +49,8 @@
                 <Button fx:id="migrationMapButton" text="&#128506;  Migration Map"
                         styleClass="side-button, btn-blue" onAction="#handleMigrationMap" maxWidth="Infinity"/>
 
-                <Button text="&#128205;  Sightings"
-                        styleClass="side-button, btn-disabled" disable="true" maxWidth="Infinity"/>
+                <Button fx:id="sightingsButton" text="&#128205;  Sightings"
+                        styleClass="side-button, btn-blue" onAction="#handleSightings" maxWidth="Infinity"/>
 
                 <Button fx:id="speciesProfileButton" text="&#129516;  Species Profile"
                         styleClass="side-button, btn-blue" onAction="#handleSpeciesProfile" maxWidth="Infinity"/>

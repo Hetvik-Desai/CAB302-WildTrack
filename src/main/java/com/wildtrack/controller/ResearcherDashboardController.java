@@ -3,6 +3,10 @@ package com.wildtrack.controller;
 import com.wildtrack.dao.SqliteSpeciesDAO;
 import com.wildtrack.database.DatabaseConnection;
 import com.wildtrack.model.User;
+
+import com.wildtrack.dao.SqliteSightingDAO;
+import com.wildtrack.service.SightingService;
+
 import com.wildtrack.service.SpeciesService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -91,6 +95,22 @@ public class ResearcherDashboardController {
 
         } catch (IOException e) {
             welcomeLabel.setText("Unable to open the timeline. Please try again later.");
+        }
+    }
+    /** Runs when "Sightings" is clicked - opens the sightings page. */
+    @FXML
+    private void handleSightings(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/Sightings.fxml"));
+            Parent root = loader.load();
+
+            SightingsController controller = loader.getController();
+            SightingService sightingService = new SightingService(new SqliteSightingDAO(DatabaseConnection.getInstance()));
+            controller.init(sightingService, currentUser);
+
+            navigateTo(event, root, "WildTrack - Sightings");
+        } catch (IOException e) {
+            welcomeLabel.setText("Unable to open sightings. Please try again later.");
         }
     }
 

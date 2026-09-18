@@ -10,12 +10,14 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
 import com.wildtrack.dao.MigrationRecordDAO;
 import javafx.scene.control.ComboBox;
 import java.io.IOException;
+import java.util.List;
 
 public class MapController {
 
@@ -24,6 +26,9 @@ public class MapController {
 
     @FXML
     private ComboBox<MigrationRecordDAO.SpeciesOption> speciesSelector;
+
+    @FXML
+    private Label errorLabel;
 
     private final MapService mapService = new MapService();
 
@@ -56,12 +61,18 @@ public class MapController {
                 speciesSelector.setOnAction(e -> {
                     MigrationRecordDAO.SpeciesOption selected = speciesSelector.getValue();
                     if (selected != null) {
-                        engine.executeScript("clearRoute();");
-                        showRoute(selected.getSpeciesId());
+                        List<MigrationRecord> route = mapService.getRouteForSpecies(selected.getSpeciesId());
+                        String error = errorMessage(route);
+                        if (error != null) {
+                            errorLabel.setText(error);
+                        } else {
+                            errorLabel.setText("");
+                            engine.executeScript("clearRoute();");
+                            showRoute(selected.getSpeciesId());
+                        }
                     }
                 });
-            }
-        });
+            }});
         //HTML connector, triggers the above listener
         engine.load(getClass()
                 .getResource("/com/wildtrack/html/map.html")
@@ -70,10 +81,29 @@ public class MapController {
 
     private void showRoute(int speciesId) {
         WebEngine engine = webView.getEngine();
-        //Loop through MigrationRecord, compile coords into an array
+        int currentYear = -1;
+
+        //Loops through MigrationRecord, compile coords into an array
         for (MigrationRecord r : mapService.getRouteForSpecies(speciesId)) {
+            java.time.LocalDate parsed = r.getParsedDate();
+            if (parsed == null) {
+                continue;   //skip records with an unreadable date
+            }
+            int year = r.getParsedDate().getYear();
+
+            //A new year is a separate journey, so draw the previous one first
+            if(currentYear != -1 && year != currentYear) {
+                engine.executeScript("drawRoute();");
+            }
+
+            currentYear = year;
+
+            //Adds routes and markers
             engine.executeScript(String.format("addRoutePoint(%f, %f);",
                     r.getLatitude(), r.getLongitude()));
+            engine.executeScript(String.format("addMarker(%d, %f, %f, '%s');",
+                    r.getSpeciesId(), r.getLatitude(), r.getLongitude(),
+                    "Species " + r.getSpeciesId()));
         }
 
         //draw line
@@ -118,5 +148,12 @@ public class MapController {
             // No error label available on this screen to show a message in -
             // safest fallback is to just not navigate, rather than crash.
         }
+    }
+
+    static String errorMessage(List<MigrationRecord> route) {
+        if (route.isEmpty()) {
+            return "No migration data available for this species.";
+        }
+        return null;
     }
 }

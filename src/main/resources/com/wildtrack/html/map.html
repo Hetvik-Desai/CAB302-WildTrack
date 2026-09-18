@@ -18,9 +18,20 @@
         {maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'})
         .addTo(window.map);
 
+    var markers = [];
+
     //Marker function, used in MapController
     function addMarker(id, lat, lon, label){
-        L.marker([lat, lon]).addTo(window.map).bindPopup(label);
+        var m = L.marker([lat, lon]).addTo(window.map).bindPopup(label);
+        markers.push(m);
+    }
+
+    //Clears markers array
+    function clearMarkers() {
+        for (var i = 0; i < markers.length; i++) {
+            window.map.removeLayer(markers[i]);
+        }
+        markers = [];
     }
 
     //Holds route coordinates
@@ -34,17 +45,20 @@
 
     //Draws route
     function drawRoute() {
-        routeLine = L.polyline(routePoints,{color: "red", weight: 2 }).addTo(window.map);
+        if (routePoints.length > 0) {
+            var line = L.polyline(routePoints, { color: 'red', weight: 2 }).addTo(window.map);
+            routeLine.push(line);
+        }
+        routePoints = [];
     }
 
     //Clears all lines and empties arrays
     function clearRoute(){
-        if (routeLine !== null){
-            window.map.removeLayer(routeLine);
-            routeLine = null;
+        for (var i = 0; i < routeLine.length; i++) {
+            window.map.removeLayer(routeLine[i]);
         }
+        routeLine = [];
         routePoints = [];
-
     }
 </script>
 </body>
