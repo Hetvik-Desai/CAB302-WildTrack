@@ -53,6 +53,9 @@
                 <Button fx:id="viewTimelineButton" text="&#8986;  Migration Timeline"
                         styleClass="side-button, btn-blue" onAction="#handleViewTimeline" maxWidth="Infinity"/>
 
+                <Button fx:id="researcherToolsButton" text="&#128296;  Researcher Tools"
+                        styleClass="side-button, btn-blue" onAction="#handleResearcherTools" maxWidth="Infinity"/>
+
                 <Button fx:id="sightingsButton" text="&#128205;  Sightings"
                         styleClass="side-button, btn-blue" onAction="#handleSightings" maxWidth="Infinity"/>
 
