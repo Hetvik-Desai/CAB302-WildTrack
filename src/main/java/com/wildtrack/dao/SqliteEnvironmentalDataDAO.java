@@ -49,4 +49,5 @@ public class SqliteEnvironmentalDataDAO implements EnvironmentalDataDAO {
             throw new DataAccessException("Failed to load environmental data for regions: " + regions, e);
         }
     }
+
 }
