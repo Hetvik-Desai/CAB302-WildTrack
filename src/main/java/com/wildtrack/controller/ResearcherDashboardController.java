@@ -29,6 +29,7 @@ public class ResearcherDashboardController {
 
     @FXML private Label welcomeLabel;
     @FXML private Button viewTimelineButton;
+    @FXML private Button researcherToolsButton;
 
     private User currentUser;
 
@@ -97,6 +98,29 @@ public class ResearcherDashboardController {
             welcomeLabel.setText("Unable to open the timeline. Please try again later.");
         }
     }
+
+    /** Runs when "Migration Timeline" is clicked - changes to the timeline screen (US-R09). */
+
+    @FXML
+    private void handleResearcherTools() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/researcher-tools.fxml"));
+            Parent root = loader.load();
+
+            ResearcherToolsController controller = loader.getController();
+            if (currentUser != null) {
+                controller.setCurrentUser(currentUser);
+            }
+
+            Stage stage = (Stage) researcherToolsButton.getScene().getWindow();
+            stage.setScene(new Scene(root, 900, 600));
+            stage.setTitle("WildTrack - Researcher Tools");
+
+        } catch (IOException e) {
+            welcomeLabel.setText("Unable to open researcher tools. Please try again later.");
+        }
+    }
+
     /** Runs when "Sightings" is clicked - opens the sightings page. */
     @FXML
     private void handleSightings(ActionEvent event) {
