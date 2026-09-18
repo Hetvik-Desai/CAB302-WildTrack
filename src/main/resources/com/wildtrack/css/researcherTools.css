@@ -5,12 +5,12 @@
 
 /* Navigation Bar Section*/
 .root-pane {
-    -fx-background-color: #FEFCF9;
+    -fx-background-color: #fefcf9;
 }
 
 .nav-bar {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: transparent transparent #E5E5E5 transparent;
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #e5e5e5 transparent;
     -fx-border-width: 0 0 1 0;
 }
 
@@ -30,28 +30,36 @@
     -fx-cursor: hand;
 }
 
-.btn-outline {
-    -fx-background-color: transparent;
-    -fx-border-color: #BDBDBD;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
+.nav-link-active {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2f86c8;
+    -fx-cursor: hand;
+}
+
+.user-avatar-placeholder {
+    -fx-background-color: #bdbdbd;
+    -fx-background-radius: 50%;
+    -fx-min-width: 28;
+    -fx-min-height: 28;
+    -fx-max-width: 28;
+    -fx-max-height: 28;
+}
+
+.user-role-text {
+    -fx-font-size: 13px;
     -fx-text-fill: #111111;
-    -fx-padding: 6 16 6 16;
-    -fx-cursor:hand;
 }
-
-.btn-solid {
-    -fx-background-color: #111111;
-    -fx-text-fill: #FFFFFF;
-    -fx-background-radius: 6;
-    -fx-padding: 6 16 6 16;
-    -fx-cursor:hand;
-}
-
 
 /* Remaining Page CSS */
+
 .form-pane {
-    -fx-background-color: #FEFCF9;
+    -fx-background-color: #fefcf9;
+}
+
+.back-link {
+    -fx-font-size: 12px;
+    -fx-text-fill: #111111;
 }
 
 .text-title {
@@ -62,7 +70,7 @@
 
 .text-description {
     fx-font-size: 13px;
-    -fx-font-weight: light;
+    -fx-font-weight: lighter;
     -fx-text-fill: #111111;
 }
 
@@ -72,11 +80,13 @@
     -fx-padding: 10px;
 }
 
-.dropdown-box{
+.dropdown-box {
     -fx-font-size: 14px;
 }
 
-.text-subtitle{
-    -fx-font-size: 13px;
-    -fx-text-fill: #111111;
+.page-section {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0ded9;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
 }

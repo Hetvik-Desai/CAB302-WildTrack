@@ -6,20 +6,24 @@
 -->
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.image.ImageView?>
-<BorderPane fx:id="rootPane" styleClass="root-pane" stylesheets="@../css/researcherTools.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.wildtrack.controller.ResearcherToolsController">
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:id="rootPane" styleClass="root-pane"
+            stylesheets="@../css/researcherTools.css"
+            fx:controller="com.wildtrack.controller.ResearcherToolsController">
 
-    <!-- Top nav bar - visually made to match the rest of the app: function currently is nonexistent  -->
+    <!-- Top nav bar - visually made to match the rest of the app -->
 
     <top>
         <HBox alignment="CENTER_LEFT" spacing="24" styleClass="nav-bar">
@@ -32,45 +36,68 @@
             <Label styleClass="nav-link" text="Home" />
             <Label styleClass="nav-link" text="Map" />
             <Label styleClass="nav-link" text="Migration History"/>
+            <Label styleClass="nav-link-active" text="Researcher Tools"/>
 
             <Region HBox.hgrow="ALWAYS" />
 
-            <Button styleClass="btn-solid" text="Sign Out" />
+            <StackPane styleClass="user-avatar-placeholder"/>
+            <Label fx:id="userRoleLabel" styleClass="user-role-text"/>
         </HBox>
     </top>
 
     <!-- Remaining page divided into Title, Upper and Lower Section-->
     <center>
-        <HBox>
+        <ScrollPane fitToWidth="true" styleClass="form-pane">
             <!-- Migration History Title Section -->
-            <VBox alignment="CENTER" maxWidth="1000.0" spacing="18" styleClass="form-pane" HBox.hgrow="ALWAYS">
-                <padding><Insets bottom="60" left="70" right="70" top="60" /></padding>
+            <VBox spacing="20" styleClass="form-pane">
+                <padding>
+                    <Insets bottom="32" left="40" right="40" top="20" />
+                </padding>
+
+                <!-- Back Button navigation, separate from the decorative Home/Map links above -->
+                <Hyperlink fx:id="backButton" text="← Back to Dashboard" styleClass="back-link"/>
+
+
+                <!-- Header: Title & Description (left), species & environmental dropdown (right)-->
                 <HBox>
-                        <VBox>
-                                <Label styleClass="text-title" text="Migration History"/>
-                                <Label styleClass="text-description" text="Track past movement patterns for individual species"/>
-                        </VBox>
+                    <VBox>
+                        <Label styleClass="text-title" text="Researcher Tools"/>
+                        <Label styleClass="text-description" text="Find correlating data between species and environmental data"/>
+                    </VBox>
 
-                        <Region HBox.hgrow="ALWAYS" />
+                    <Region HBox.hgrow="ALWAYS" />
 
-                        <Label alignment="CENTER_RIGHT" styleClass="field-label" text="species" textAlignment="RIGHT" />
-                    <ComboBox fx:id="speciesDropdown" styleClass="dropdown-box" promptText="Select Species" />
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Environmental Data:" styleClass="field-label"/>
+                        <ComboBox fx:id="environmentalTypeDropdown" prefWidth="220" promptText="Select Data Type" />
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Species:" styleClass="field-label"/>
+                        <ComboBox fx:id="speciesDropdown" prefWidth="220" promptText="Select Species" />
+                    </HBox>
                 </HBox>
 
-                <!-- Upper Section (Map/Graph) -->
-                <VBox spacing="6">
-                    <StackPane fx:id="mapContainer">
-                        <ImageView fx:id="worldMapImage" fitWidth="1008" fitHeight="504"/>
-                        <Pane fx:id="dotOverlay" prefWidth="1008" prefHeight="504" />
-                    </StackPane>
-                </VBox>
-
-                <!-- Lower Section (Pattern Alerts) -->
-                <VBox spacing="6">
-                    <Label styleClass="text-subtitle" text="Pattern Alerts" />
-                    <VBox fx:id="alertsList" spacing="4" />
+                <!-- Upper Section (Table) -->
+                <VBox spacing="16" styleClass="page-section">
+                    <padding>
+                        <Insets top="20" right="24" bottom="20" left="24"/>
+                    </padding>
+                    <TableView fx:id="correlatedTable">
+                        <placeholder>
+                                <Label text="Select from both dropdown menus to see results!"/>
+                        </placeholder>
+                        <columns>
+                            <TableColumn fx:id="regionColumn" text="Region" prefWidth="110" />
+                            <TableColumn fx:id="migrationDateColumn" text="Migration Date" prefWidth="120" />
+                            <TableColumn fx:id="environmentalDateColumn" text="Environmental Data Date" prefWidth="170" />
+                            <TableColumn fx:id="valueColumn" text="Value" />
+                            <TableColumn fx:id="unitColumn" text="Unit" />
+                        </columns>
+                    </TableView>
                 </VBox>
             </VBox>
-        </HBox>
+        </ScrollPane>
     </center>
 </BorderPane>
+
+
