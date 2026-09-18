@@ -1,14 +1,32 @@
 package com.wildtrack.controller;
 
+import com.wildtrack.dao.EnvironmentalDataDAO;
+import com.wildtrack.dao.MigrationRecordDAO;
+import com.wildtrack.dao.SqliteEnvironmentalDataDAO;
+import com.wildtrack.dao.SqliteMigrationRecordDAO;
+import com.wildtrack.database.ConnectionProvider;
+import com.wildtrack.database.DatabaseConnection;
+import com.wildtrack.model.CorrelatedRow;
+import com.wildtrack.model.EnvironmentalData;
+import com.wildtrack.model.MigrationRecord;
 import com.wildtrack.model.User;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *  Controller for the Researcher Tools Screen.
@@ -30,12 +48,114 @@ public class ResearcherToolsController {
     //Sends explorer back to dashboard if they incorrectly access page
     private void denyEntry(){
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/explorer-dashboard.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/login.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) rootPane.getScene().getWindow();
             stage.setScene(new Scene(root, 900, 600));
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    //Populate combobox dropdown with possible species from database
+    @FXML private ComboBox<MigrationRecordDAO.SpeciesOption> speciesDropdown;
+    @FXML private ComboBox<String> environmentalTypeDropdown;
+    private MigrationRecordDAO migrationRecordDAO;
+    private EnvironmentalDataDAO environmentalDataDAO;
+
+
+    @FXML private TableView<CorrelatedRow> correlatedTable;
+    @FXML private TableColumn<CorrelatedRow, String> regionColumn;
+    @FXML private TableColumn<CorrelatedRow, String> migrationDateColumn;
+    @FXML private TableColumn<CorrelatedRow, String> environmentalDateColumn;
+    @FXML private TableColumn<CorrelatedRow, Double> valueColumn;
+    @FXML private TableColumn<CorrelatedRow, String> unitColumn;
+
+
+    @FXML
+    public void initialize() {
+
+
+        //Adds connections to database
+        ConnectionProvider connectionProvider = DatabaseConnection.getInstance();
+        migrationRecordDAO = new SqliteMigrationRecordDAO(connectionProvider);
+        environmentalDataDAO = new SqliteEnvironmentalDataDAO(connectionProvider);
+
+        //Add dropdown options from database --> event check for dropdown selection
+        List<MigrationRecordDAO.SpeciesOption> options = migrationRecordDAO.findActiveSpeciesOptions();
+        speciesDropdown.getItems().addAll(options);
+        environmentalTypeDropdown.getItems().addAll("rainfall", "temperature");
+
+        environmentalTypeDropdown.setOnAction(event -> checkUpdateTable());
+        speciesDropdown.setOnAction(event -> checkUpdateTable());
+
+        regionColumn.setCellValueFactory(new PropertyValueFactory<>("region"));
+        migrationDateColumn.setCellValueFactory(new PropertyValueFactory<>("migrationDate"));
+        environmentalDateColumn.setCellValueFactory(new PropertyValueFactory<>("environmentalDataDate"));
+        valueColumn.setCellValueFactory(new PropertyValueFactory<>("value"));
+        unitColumn.setCellValueFactory(new PropertyValueFactory<>("unit"));
+    }
+
+    //Check that both dropdowns are selected to trigger table updating
+    private void checkUpdateTable(){
+        MigrationRecordDAO.SpeciesOption selectedSpecies = speciesDropdown.getValue();
+        String selectedType = environmentalTypeDropdown.getValue();
+
+        if (selectedSpecies == null || selectedType == null) {
+            return;
+        }
+
+        updateTable(selectedSpecies, selectedType);
+    }
+
+    //Actual function to implement changes to table
+    private void updateTable(MigrationRecordDAO.SpeciesOption selectedSpecies, String selectedType){
+        List<MigrationRecord> records = migrationRecordDAO.findBySpeciesId(selectedSpecies.getSpeciesId());
+        List<String> regions = records.stream().map(MigrationRecord::getRegion).distinct().toList();
+
+        List<EnvironmentalData> allEnvData = environmentalDataDAO.findByRegions(regions);
+        List<EnvironmentalData> filteredByType = allEnvData.stream().filter(e -> e.getVariableType().equalsIgnoreCase(selectedType)).toList();
+
+        List<CorrelatedRow> relevantData = findRelevantEnvironmentalData(records, filteredByType);
+
+        //Once relevant data is found, it can be posted to table
+        if (relevantData.isEmpty()) {
+            showNoRelevantInformation();
+        } else {
+            displayCorrelationTable(relevantData);
+        }
+    }
+
+    //Input for current time scope on days either side of migration movement compared to environmental data
+    private static final int TIME_SCOPE = 30;
+
+    private List<CorrelatedRow> findRelevantEnvironmentalData(List<MigrationRecord> migrationRecords, List<EnvironmentalData> allEnvData) {
+
+        List<CorrelatedRow> relevant = new ArrayList<>();
+
+        for (EnvironmentalData env : allEnvData) {
+            for (MigrationRecord record : migrationRecords) {
+                boolean sameRegion = env.getRegion().equalsIgnoreCase(record.getRegion());
+                boolean datesClose = env.getParsedDate() != null && record.getParsedDate() != null
+                        && Math.abs(ChronoUnit.DAYS.between(env.getParsedDate(), record.getParsedDate())) <= TIME_SCOPE;
+
+                if (sameRegion && datesClose) {
+                    relevant.add(new CorrelatedRow(
+                            env.getRegion(), record.getRecordDate(), env.getRecordedDate(),env.getValue(), env.getUnit()
+                    ));
+                    break;
+                }
+            }
+        }
+        return relevant;
+    }
+
+    private void showNoRelevantInformation(){
+        correlatedTable.setItems(FXCollections.emptyObservableList());
+        correlatedTable.setPlaceholder(new Label("No relevant information found for this selection."));
+    }
+
+    private void displayCorrelationTable(List<CorrelatedRow> rows) {
+        correlatedTable.setItems(FXCollections.observableArrayList(rows));
     }
 }
