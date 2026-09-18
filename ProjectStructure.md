@@ -86,7 +86,7 @@ Based on our [Sprint Plan](WildTrack_SprintPlan.md), each person primarily works
 ### Hetvik (M5) - Admin: Auth/RBAC + Dashboard
 - **Primary:** Auth, RBAC & user management (`US-S01`-`US-S03`, `US-A06`, `US-A07`) - also leads Sprint 1 database setup
 - **Secondary:** Admin dashboard + content/report moderation (`US-A01`, `US-A08`-`US-A10`)
-- **Owns:** `controller/AuthController.java`, `service/UserService.java`, `dao/UserDAO.java`, `config/`
+- **Owns:** `controller/LoginController.java`, `service/UserService.java`, `dao/UserDAO.java`, `config/`
 - **Secondary files:** `controller/AdminDashboardController.java`, `service/ReportService.java`, `dao/ReportDAO.java`
 
 ---
