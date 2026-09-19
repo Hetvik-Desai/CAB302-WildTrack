@@ -10,7 +10,7 @@ import java.util.List;
 public class MapService {
     private final MigrationRecordDAO dao = new SqliteMigrationRecordDAO(DatabaseConnection.getInstance());
 
-    //Retrieves all records, currently loops but Aditi can provide a findAll sql script and replace this to be efficient
+    //Retrieves all records
     public List<MigrationRecord> getAllRecords() {
         List<MigrationRecord> list = new ArrayList<>();
         for (MigrationRecordDAO.SpeciesOption s : dao.findActiveSpeciesOptions()) {
