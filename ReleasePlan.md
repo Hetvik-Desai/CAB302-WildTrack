@@ -1,36 +1,24 @@
-# WildTrack - Release Plan (Simple Version)
+# WildTrack - Release Plan 
 
 **CAB302 Agile Software Engineering - QUT**
 **Team size:** 5 · **Total releases:** 3
 
 ---
 
-## What is a Release Plan? (And how it's different from a Sprint Plan)
-
-A **sprint plan** tells you *who does what, week by week*.
-
-A **release plan** tells you *what the user actually gets to see or use, and when*. It's not important that, all sprint will end with something that is ready to release.
-Sometimes, a sprint is mainly about working on the background stuff, fixing things, or building the foundation for future features.
-
-For WildTrack, we're planning **3 releases** across our 6 sprints.
-
----
-
 ## Release 1 - Internal Build
 **When:** End of Sprint 1 (Week 7)
-**Who sees it:** Just the team (not for demo yet)
 
 ### Goal in one sentence:
 The app opens, you can log in, and each type of user (Explorer, Researcher, Admin) lands on their own basic screen.
 
 ### What's included:
 - Login screen that actually works and checks the database (`US-S01`).
-- The app knows if you're an Explorer, Researcher, or Admin, and sends you to the right screen (`US-S02`, `US-S03`).
+- The app knows if you are an Explorer, Researcher, or Admin, and sends you to the right screen (`US-S02`, `US-S03`).
 - A basic (mostly empty/placeholder) screen for each user type: explorer, researcher, admin.
 - Database is set up and connected.
 
 ### Why we scoped it this way:
-We deliberately left out *every* real feature here - no working map, no real species data, no admin tools. That's on purpose.
+We deliberately left out *every* real feature here - no working map, no real species data, no admin tools. That is on purpose.
 Login and role-routing are **blocking dependencies**: nobody can build a "Researcher-only" screen until roles exist, and nobody can show real data until the database connection exists.
 Anything else in Sprint 1 would have been built on a foundation that might still change. So the scope is intentionally the *smallest possible thing that unblocks everyone else*.
 
@@ -45,7 +33,6 @@ Anything else in Sprint 1 would have been built on a foundation that might still
 
 ## Release 2 - MVP (Minimum Viable Product)
 **When:** End of Sprint 3 (Week 9) - this is also our 50% checkpoint
-**Who sees it:** Can be demoed to the tutor
 
 ### Goal in one sentence:
 All three user types can log in and use **one core feature each**, fully working, with curated data and no crashes on empty data.
@@ -61,8 +48,8 @@ All three user types can log in and use **one core feature each**, fully working
 
 ### Why we scoped it this way:
 We picked **exactly one feature per persona** instead of many half-finished ones. This matters because it means we always have *something complete to show*, rather than three personas each 60% done and nothing demoable.
-We deliberately pushed search/filter, sighting logging, comparison tools, and species/content management to Release 3 - they're all real features, but they're **enhancements on top of the core feature** for their persona, not things a persona needs to be minimally useful.
-For example: Explorers can already see the map and species info without search/filter; that filter just makes it faster to use, so it can be pushed back.
+We deliberately pushed search/filter, sighting logging, comparison tools, and species/content management to Release 3 - they are all real features, but they are **enhancements on top of the core feature** for their persona, not things a persona needs to be minimally useful.
+For example: Explorers can already see the map and species info without search/filter, that filter just makes it faster to use, so it can be pushed back.
 
 ### What changed to get here (Sprints 2-3):
 **After Sprint 2:**
@@ -85,7 +72,6 @@ For example: Explorers can already see the map and species info without search/f
 
 ## Release 3 - Final Release
 **When:** End of Sprint 6 (Week 12)
-**Who sees it:** Final demo, submitted for marking
 
 ### Goal in one sentence:
 All 10 features are complete, connected to each other, and the whole app feels like one product instead of five separate parts stuck together.
@@ -101,7 +87,7 @@ All 10 features are complete, connected to each other, and the whole app feels l
 | Whole app | Friendly error messages and "no data" messages everywhere (`US-S04`, `US-S05`) |
 
 ### Why we scoped it this way:
-Everything left for Release 3 falls into two groups: **(1) features that depend on the MVP already existing** (you can't filter sightings before you can log them, you can't moderate reports before users can submit them)
+Everything left for Release 3 falls into two groups: **(1) features that depend on the MVP already existing** (you cannot filter sightings before you can log them, you cannot moderate reports before users can submit them)
 and **(2) polish that only makes sense once the app is feature-complete** (consistent error handling and empty-states are hard to get right while features are still changing shape).
 Doing them last helps to avoid redoing them once the underlying features changed. `US-S04`/`US-S05` were kept for Sprint 6
 so they could be worked on together instead of being added bit by bit. This helped keep the app consistent, so all the screens use the same error style.
@@ -147,9 +133,3 @@ and it can be demoed start-to-finish for all 3 user types without anyone needing
 | Release 3 (Final) | Sprint 6 | The full app works together, polished and demo-ready |
 
 ---
-
-## A Simple Way to Explain This to Tutor or Team
-
-> “We’re not just building 10 features and putting them together at the end. We’ve planned 3 main checkpoints.
-> By Week 9, we should already have a basic working version of the app. By Week 12, we aim to have the full version ready.
-> This way, even if we run into problems later, we’ll still have a working version to show from Week 9.”
