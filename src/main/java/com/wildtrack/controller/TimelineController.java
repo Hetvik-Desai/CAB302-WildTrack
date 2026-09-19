@@ -116,15 +116,17 @@ public class TimelineController {
             selectWaypoint(index);
         });
 
-        loadSpeciesOptions();
-
+        // Listener must be attached BEFORE loadSpeciesOptions() runs - it calls selectFirst()
+        // internally, and if nothing is listening yet, that first auto-selection is silently
+        // ignored: the dropdown shows a species selected, but nothing ever gets drawn for it.
         speciesComboBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal != null) {
                 loadTimelineFor(newVal);
             }
         });
-    }
 
+        loadSpeciesOptions();
+    }
     // =====================================================================
     // Data loading
     // =====================================================================
