@@ -56,7 +56,7 @@ Controllers never talk to the database directly - they always go through a servi
 
 ## 3. Feature Ownership by Folder
 
-Based on our [Sprint Plan](WildTrack_SprintPlan.md), each person primarily works within their own controller/service/dao files. Shared folders (`model/`, `database/`, `sql/`) require a quick heads-up in chat before editing.
+Based on our [Sprint Plan](SprintPlan.md), each person primarily works within their own controller/service/dao files. Shared folders (`model/`, `database/`, `sql/`) require a quick heads-up in chat before editing.
 
 ### Corban (M1) - Explorer: Map
 - **Primary:** Interactive migration map (`US-E01`)
@@ -79,7 +79,7 @@ Based on our [Sprint Plan](WildTrack_SprintPlan.md), each person primarily works
 ### Aditi (M4) - Researcher: Timeline/Alerts + Admin: Species Data
 - **Primary:** Migration timeline/history + pattern alerts (`US-R01`, `US-R09`-`US-R11`)
 - **Secondary:** Species data management, Admin (`US-A02`-`US-A04`, `US-A11`)
-- **Owns:** `controller/TimelineController.java`, `service/AlertService.java`, `dao/MigrationRecordDAO.java`
+- **Owns:** `controller/TimelineController.java`, `service/MigrationPatternAnalyzer.java`, `dao/MigrationRecordDAO.java`
 - **Secondary files:** `controller/AdminSpeciesController.java`
 - ⚠️ **Note:** This secondary feature touches `dao/SpeciesDAO.java`, which Hannah also owns. Sync on method signatures before Sprint 4.
 
