@@ -136,7 +136,7 @@ public class SpeciesListController {
             Parent root = loader.load();
 
             SpeciesProfileController controller = loader.getController();
-            controller.init(speciesService, speciesId);
+            controller.init(speciesService, currentUser, speciesId);
 
             Stage stage = (Stage) speciesFlowPane.getScene().getWindow();
             stage.setScene(new Scene(root, 900, 600));
