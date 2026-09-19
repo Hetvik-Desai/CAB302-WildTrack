@@ -1,10 +1,18 @@
 package com.wildtrack.controller;
 
 import com.wildtrack.model.Species;
+import com.wildtrack.model.User;
 import com.wildtrack.service.SpeciesService;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.Optional;
 
 public class SpeciesProfileController {
@@ -30,11 +38,33 @@ public class SpeciesProfileController {
     @FXML
     private Label noDataLabel;
 
-    private SpeciesService speciesService;
+    @FXML
+    private Button backToSpeciesButton;
 
-    public void init(SpeciesService speciesService, int speciesId) {
+    private SpeciesService speciesService;
+    private User currentUser;
+
+    public void init(SpeciesService speciesService, User currentUser, int speciesId) {
         this.speciesService = speciesService;
+        this.currentUser = currentUser;
         loadSpecies(speciesId);
+    }
+
+    @FXML
+    private void handleBackToSpecies(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/species-list-view.fxml"));
+            Parent root = loader.load();
+
+            SpeciesListController controller = loader.getController();
+            controller.init(speciesService, currentUser);
+
+            Stage stage = (Stage) backToSpeciesButton.getScene().getWindow();
+            stage.setScene(new Scene(root, 900, 600));
+            stage.setTitle("WildTrack - Species Selection");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     private void loadSpecies(int speciesId) {
