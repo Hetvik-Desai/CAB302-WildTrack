@@ -82,7 +82,7 @@ public class ResearcherDashboardController {
     @FXML
     private void handleViewTimeline() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/timeline.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/Timeline.fxml"));
             Parent root = loader.load();
 
             TimelineController controller = loader.getController();
