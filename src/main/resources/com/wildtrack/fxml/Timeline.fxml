@@ -13,6 +13,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Slider?>
 
 <!--
   Migration Timeline screen (US-R09) + Pattern Alerts panel (US-R10/US-R11).
@@ -83,20 +84,17 @@
                     </StackPane>
 
                     <!-- Scrub bar row - visual placeholder only, not wired to any playback logic yet -->
+                    <!-- Scrub bar row - wired to WaypointNavigator via TimelineController -->
                     <HBox spacing="14" alignment="CENTER_LEFT">
-                        <Button text="▶" style="-fx-background-radius: 50%; -fx-min-width: 34; -fx-min-height: 34;
-                                -fx-max-width: 34; -fx-max-height: 34; -fx-border-color: #444444; -fx-border-radius: 50%;
-                                -fx-background-color: transparent;"/>
-                        <StackPane HBox.hgrow="ALWAYS">
-                            <Region style="-fx-background-color: #E0DED9; -fx-background-radius: 4;" prefHeight="6"/>
-                            <HBox alignment="CENTER_LEFT">
-                                <Region style="-fx-background-color: #4FA8D8; -fx-background-radius: 4;"
-                                        prefHeight="6" prefWidth="240" HBox.hgrow="NEVER"/>
-                                <Region HBox.hgrow="ALWAYS"/>
-                            </HBox>
-                        </StackPane>
+                        <Button fx:id="playButton" text="▶" onAction="#handlePlayPause"
+                                style="-fx-background-radius: 50%; -fx-min-width: 34; -fx-min-height: 34;
+            -fx-max-width: 34; -fx-max-height: 34; -fx-border-color: #444444; -fx-border-radius: 50%;
+            -fx-background-color: transparent;"/>
+                        <Slider fx:id="waypointSlider" HBox.hgrow="ALWAYS" min="0" max="0" value="0"
+                                majorTickUnit="1" minorTickCount="0" snapToTicks="true"/>
                         <CheckBox text="Compare to last year" styleClass="muted-text"/>
                     </HBox>
+                    <Label fx:id="selectedWaypointLabel" styleClass="helper-text"/>
                     <Label text="Scrub the timeline or press play to replay past movement" styleClass="helper-text"/>
                 </VBox>
 
