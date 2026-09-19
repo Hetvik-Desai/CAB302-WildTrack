@@ -1,0 +1,111 @@
+    24	aditi-2223
+    21	Hetvik-Desai
+    13	Corban Thomas
+     7	Ryan Parsons
+     4	Corban_Thomas
+     4	Hannah
+     3	eunhye kim
+     1	Hetvik Desai
+e7c578a was Hetvik Desai (hetvikdesai04@gmail.com), 1789800609, 8 minutes ago, message: Merge pull request #21 from Hetvik-Desai/setup/scrub-bar
+470d43e was aditi-2223 (aditivansjaliya22@gmail.com), 1789800309, 13 minutes ago, message: Comments added to the files.
+70bb23e was aditi-2223 (aditivansjaliya22@gmail.com), 1789799367, 28 minutes ago, message: Fixed bug in TimelineController file.
+d4deac2 was aditi-2223 (aditivansjaliya22@gmail.com), 1789794507, 2 hours ago, message: Added scrub bar feature functionality and TTD file for it.
+5706b37 was Ryan-Parsons-Uni (n10806989@qut.edu.au), 1789728792, 20 hours ago, message: Merge pull request #20 from Hetvik-Desai/feature/researcher-navigation
+2ae7cfb was Ryan Parsons (n10806989@qut.edu.au), 1789726857, 21 hours ago, message: Navigation added to researcher tools page for to/from dashboard, still missing navbar function
+095f433 was Ryan Parsons (n10806989@qut.edu.au), 1789726686, 21 hours ago, message: Navigation button added to the researcher dashboard that routes to the researcher tools page
+884ee23 was Ryan-Parsons-Uni (n10806989@qut.edu.au), 1789724691, 21 hours ago, message: Merge pull request #14 from Hetvik-Desai/feature/researcher-tools
+bba47c9 was Ryan Parsons (n10806989@qut.edu.au), 1789724238, 21 hours ago, message: Build a screen where a Researcher can choose a species/data set and an environmental variable, then see the two sets of information together.
+43749a6 was Ryan Parsons (n10806989@qut.edu.au), 1789724147, 21 hours ago, message: Build a screen where a Researcher can choose a species/data set and an environmental variable, then see the two sets of information together.
+575372e was Hetvik Desai (hetvikdesai04@gmail.com), 1789718651, 23 hours ago, message: Change owned files in Admin: Auth/RBAC section
+d83f090 was Hetvik Desai (hetvikdesai04@gmail.com), 1789714915, 24 hours ago, message: Merge pull request #16 from Hetvik-Desai/feature/sighting-globe
+8231ade was Corban_Thomas (cthom647@gmail.com), 1789684931, 32 hours ago, message: Fix brace error in ExplorerDashboardController after merge
+c4c7ffb was Hannah (e40.kim@connect.qut.edu.au), 1789683332, 33 hours ago, message: Merge branch 'main' into feature/sighting-globe
+cbbc21d was Corban_Thomas (cthom647@gmail.com), 1789651004, 2 days ago, message: Wired errorMessage into species selector and FXML label
+b5130c9 was Corban_Thomas (cthom647@gmail.com), 1789650237, 2 days ago, message: Added errorMessage to MapController
+07bf8ea was Corban_Thomas (cthom647@gmail.com), 1789650125, 2 days ago, message: Added failing test for empty route error message
+3ed91b1 was Hetvik Desai (hetvikdesai04@gmail.com), 1789620680, 2 days ago, message: Merge pull request #19 from Hetvik-Desai/setup/alert-panel
+275fe3d was Aditi Vansjaliya (aditiprabhulal.vansjaliya@connect.qut.edu.au), 1789620397, 2 days ago, message: Merge pull request #18 from Hetvik-Desai/feature/admin-dashboard
+f7278f2 was aditi-2223 (aditivansjaliya22@gmail.com), 1789620167, 2 days ago, message: Test file created & added for pattern change feature.
+5feb1ad was Hetvik-Desai (n12077097@qut.edu.au), 1789620134, 2 days ago, message: add user management screen with role assignment
+4b6bee0 was aditi-2223 (aditivansjaliya22@gmail.com), 1789619996, 2 days ago, message: Comments added in recent researcher files.
+e3353fe was aditi-2223 (aditivansjaliya22@gmail.com), 1789619873, 2 days ago, message: Image added on the login-screen.
+ee30be8 was Hetvik Desai (hetvikdesai04@gmail.com), 1789618704, 2 days ago, message: Merge pull request #17 from Hetvik-Desai/feature/species-selection-screen
+25679ad was aditi-2223 (aditivansjaliya22@gmail.com), 1789618046, 2 days ago, message: Functionality of alerts-panel added.
+c37fc94 was Hannah (e40.kim@connect.qut.edu.au), 1789605834, 2 days ago, message: - Build species selection screen showing all species as image cards - Connect Species Profile button on Explorer and Researcher dashboards - Add SpeciesServiceTest covering profile lookup and missing conservation status
+de88887 was Corban Thomas (n11607319@qut.edu.au), 1789593581, 2 days ago, message: Fixed looping of routes on the 2d map again as old commit broke
+ba68473 was Corban Thomas (n11607319@qut.edu.au), 1789592227, 2 days ago, message: Wirded up Hannah's sighting form with my globe
+054cc0e was Corban Thomas (n11607319@qut.edu.au), 1789591482, 2 days ago, message: Merge remote-tracking branch 'origin/feature/sighting-page' into feature/sighting-globe
+530bf0c was Corban Thomas (n11607319@qut.edu.au), 1789539243, 3 days ago, message: Markers now accumalate, seperate function clearMarkers() clears all marker instances
+8419977 was Corban Thomas (n11607319@qut.edu.au), 1789538572, 3 days ago, message: Add 3d globe for sightings page
+6dbe11b was Hannah (e40.kim@connect.qut.edu.au), 1789477850, 4 days ago, message: Add sighting list UI: tabs, filters, and styled list cells
+6c7909f was Hannah (e40.kim@connect.qut.edu.au), 1789476279, 4 days ago, message:    Add back button to sightings page and pass current user through
+a0e30fc was Aditi Vansjaliya (aditiprabhulal.vansjaliya@connect.qut.edu.au), 1789475706, 4 days ago, message: Merge pull request #15 from Hetvik-Desai/feature/UserService
+f440aa0 was Hetvik-Desai (n12077097@qut.edu.au), 1789475431, 4 days ago, message: Add UserService with role assignment logic
+b01f51f was Hannah (e40.kim@connect.qut.edu.au), 1789475040, 4 days ago, message: Set up the sighting feature structure: model, database access, service layer, and a split-view screen for the sighting list and map.
+6efaf29 was Corban Thomas (n11607319@qut.edu.au), 1789391713, 5 days ago, message: Add species selector to the map
+9d13a76 was Ryan Parsons (n10806989@qut.edu.au), 1789361945, 5 days ago, message: Build a screen where a Researcher can choose a species/data set and an environmental variable, then see the two sets of information together.
+87b86f3 was Ryan Parsons (n10806989@qut.edu.au), 1789361874, 5 days ago, message: Build a screen where a Researcher can choose a species/data set and an environmental variable, then see the two sets of information together.
+7af4c66 was Hannah (e40.kim@connect.qut.edu.au), 1789350343, 5 days ago, message: Merge pull request #11 from Hetvik-Desai/feature/species-db-connection
+4b5c4f9 was Aditi Vansjaliya (aditiprabhulal.vansjaliya@connect.qut.edu.au), 1789312124, 6 days ago, message: Merge pull request #13 from Hetvik-Desai/setup/dashboard-screen
+40137e0 was aditi-2223 (aditivansjaliya22@gmail.com), 1789311935, 6 days ago, message: Merge remote-tracking branch 'origin/main' into setup/dashboard-screen
+6aae2d4 was Aditi Vansjaliya (aditiprabhulal.vansjaliya@connect.qut.edu.au), 1789306062, 6 days ago, message: Merge pull request #12 from Hetvik-Desai/feature/map-sqlite-data
+d3ae3fb was Corban Thomas (n11607319@qut.edu.au), 1789300180, 6 days ago, message: Connect MapService to MigrationRecordDAO for SQLite data
+06e8840 was aditi-2223 (aditivansjaliya22@gmail.com), 1789289406, 6 days ago, message: Comments added & styling provided & dashboards created for explorers and researchers.
+dc2f7b8 was aditi-2223 (aditivansjaliya22@gmail.com), 1789288958, 6 days ago, message: Removing extra imports from research and explorer dashboard fxml files.
+68b0729 was aditi-2223 (aditivansjaliya22@gmail.com), 1789288676, 6 days ago, message: Modified map.fxml & mapController.java a bit by adding 2 functions to create back button & providing researcher access to map.
+148eeae was Corban Thomas (n11607319@qut.edu.au), 1789286939, 6 days ago, message: Merge Aditi's MigrationRecord and MigrationRecordDAO
+2cbf3b4 was eunhye kim (e40.kim@connect.qut.edu.au), 1789275035, 6 days ago, message: Remove temporary test files
+b4464de was eunhye kim (e40.kim@connect.qut.edu.au), 1789273841, 6 days ago, message: Merge branch 'main' into feature/species-db-connection
+5a34ead was eunhye kim (e40.kim@connect.qut.edu.au), 1789221821, 7 days ago, message: Connect Species Profile to database and remove hardcoded species data
+f55b05c was Hetvik-Desai (n12077097@qut.edu.au), 1789209147, 7 days ago, message: updated documentation
+a7005b9 was Hetvik Desai (hetvikdesai04@gmail.com), 1789208777, 7 days ago, message: Merge pull request #10 from Hetvik-Desai/setup/DAOextension
+00e80e5 was aditi-2223 (aditivansjaliya22@gmail.com), 1789208475, 7 days ago, message: Comments added to all files.
+cc06864 was aditi-2223 (aditivansjaliya22@gmail.com), 1789208394, 7 days ago, message: Styling & dashed route added to the timeline.
+17b8a7f was Hetvik-Desai (n12077097@qut.edu.au), 1789208291, 7 days ago, message: Add boolean return to updateRole() so callers can detect failed updates
+03c1d16 was Hetvik Desai (hetvikdesai04@gmail.com), 1789203527, 7 days ago, message: Merge pull request #8 from Hetvik-Desai/feature/migration-record-model
+ad9b496 was Ryan-Parsons-Uni (n10806989@qut.edu.au), 1789187711, 7 days ago, message: Merge pull request #9 from Hetvik-Desai/setup/researcher-dashboard
+2f03c6a was Corban Thomas (n11607319@qut.edu.au), 1789169745, 7 days ago, message: Add route polyline rendering for a species
+4e511d9 was Ryan Parsons (n10806989@qut.edu.au), 1789026436, 9 days ago, message: Build a basic researcher-tools screen and make sure only Researchers can open it.
+3ce0a1e was Corban Thomas (n11607319@qut.edu.au), 1788995605, 9 days ago, message: Replace Sighting with MigrationRecord to fix schema
+a560456 was aditi-2223 (aditivansjaliya22@gmail.com), 1788937971, 10 days ago, message: Basic comments added.  professional comments yet to be added.
+3dca987 was aditi-2223 (aditivansjaliya22@gmail.com), 1788937837, 10 days ago, message: Basic version is working with main focu on functionality.
+6a9fcda was Hetvik-Desai (n12077097@qut.edu.au), 1788935439, 10 days ago, message: Update the SprintPlan and ReleasePlan
+53ad475 was aditi-2223 (aditivansjaliya22@gmail.com), 1788935266, 10 days ago, message: First try to make timeline feature work in setup/basic-species-timeline branch.
+2cb8620 was Hetvik-Desai (n12077097@qut.edu.au), 1788935167, 10 days ago, message: Merge branch 'main' of https://github.com/Hetvik-Desai/CAB302-Agile-Software-Engineering
+344e59e was Hetvik-Desai (n12077097@qut.edu.au), 1788935132, 10 days ago, message: Update SprintPlan and ReleasePlan
+92a44fc was eunhye kim (e40.kim@connect.qut.edu.au), 1788690180, 13 days ago, message: Add basic Species Profile screen
+78366c8 was Aditi Vansjaliya (aditiprabhulal.vansjaliya@connect.qut.edu.au), 1788526636, 2 weeks ago, message: Merge pull request #7 from Hetvik-Desai/setup/login-screen
+295614e was aditi-2223 (aditivansjaliya22@gmail.com), 1788526423, 2 weeks ago, message: Final version of LoginController with comments are added.
+96a24bb was aditi-2223 (aditivansjaliya22@gmail.com), 1788526185, 2 weeks ago, message: Modified the LoginController file to separate the authentication logic from UI for testing.
+594b773 was aditi-2223 (aditivansjaliya22@gmail.com), 1788526120, 2 weeks ago, message: Added unit tests for login authentication logic.
+7ed9b7f was Aditi Vansjaliya (aditiprabhulal.vansjaliya@connect.qut.edu.au), 1788495306, 2 weeks ago, message: Merge pull request #6 from Hetvik-Desai/setup/login-screen
+e4b2632 was aditi-2223 (aditivansjaliya22@gmail.com), 1788494891, 2 weeks ago, message: Comments added to setup/login-screen branch files.
+abe6d72 was aditi-2223 (aditivansjaliya22@gmail.com), 1788490750, 2 weeks ago, message: Added styling to our login-page
+db20045 was Aditi Vansjaliya (aditiprabhulal.vansjaliya@connect.qut.edu.au), 1788442591, 2 weeks ago, message: Merge pull request for setup/login-screen
+ec1fc9a was aditi-2223 (aditivansjaliya22@gmail.com), 1788442263, 2 weeks ago, message: Basic login-screen and placeholder dashboard screens as per the user roles.
+48c58cf was aditi-2223 (aditivansjaliya22@gmail.com), 1788440125, 2 weeks ago, message: Add login screen and controller (US-S01)
+8ac51ab was aditi-2223 (aditivansjaliya22@gmail.com), 1788435671, 2 weeks ago, message: Added findbyEmail to UserDAO for email-based login
+920ee36 was Hetvik Desai (hetvikdesai04@gmail.com), 1788407757, 2 weeks ago, message: Merge pull request #1 from Hetvik-Desai/feature/map-controller
+9819781 was Corban Thomas (n11607319@qut.edu.au), 1788390236, 2 weeks ago, message: Comments added
+97f2d81 was Aditi Vansjaliya (aditiprabhulal.vansjaliya@connect.qut.edu.au), 1788326369, 2 weeks ago, message: Merge pull request #4 from Hetvik-Desai/Setup/DatabaseConnectionUserDao
+a1c8bc6 was Hetvik-Desai (n12077097@qut.edu.au), 1788325941, 2 weeks ago, message: Add DatabaseConnection and UserDao
+229812d was Hetvik Desai (hetvikdesai04@gmail.com), 1788182994, 3 weeks ago, message: Merge pull request #3 from Hetvik-Desai/setup/seed-data
+4f3d27d was aditi-2223 (aditivansjaliya22@gmail.com), 1788182750, 3 weeks ago, message: Add seed_data.sql and sql-setup-notes.md files
+f5b617a was Hetvik Desai (hetvikdesai04@gmail.com), 1788099139, 3 weeks ago, message: Merge pull request #2 from Hetvik-Desai/setup/db-schema
+d3eaae4 was Hetvik-Desai (n12077097@qut.edu.au), 1788098905, 3 weeks ago, message: Add initial SQLite schema for six shared tables
+aa91f81 was Corban Thomas (n11607319@qut.edu.au), 1788091687, 3 weeks ago, message: Move Launcher to com.wildtrack package
+d4d1548 was Corban Thomas (n11607319@qut.edu.au), 1788091608, 3 weeks ago, message: Add Launcher class so the app can be run from the IDE
+e328103 was Corban Thomas (n11607319@qut.edu.au), 1788090978, 3 weeks ago, message: Add Sighting model, MapService, Leaflet map view and App launcher
+77187d4 was Hetvik-Desai (n12077097@qut.edu.au), 1788070473, 3 weeks ago, message: Update XML File
+7606d55 was Hetvik-Desai (n12077097@qut.edu.au), 1788069152, 3 weeks ago, message: Add XML File
+cbd63dd was Hetvik-Desai (n12077097@qut.edu.au), 1788066801, 3 weeks ago, message: Add Project Structure
+b13b909 was Hetvik-Desai (n12077097@qut.edu.au), 1788065405, 3 weeks ago, message: Add project folder structure
+8e89b45 was Hetvik-Desai (n12077097@qut.edu.au), 1788064911, 3 weeks ago, message: Add .gitignore
+20a0536 was Hetvik-Desai (n12077097@qut.edu.au), 1787810181, 3 weeks ago, message: Release Plan
+637e329 was Hetvik-Desai (n12077097@qut.edu.au), 1787669487, 4 weeks ago, message: WildTrack SprintPlan
+4e76d54 was Hetvik-Desai (n12077097@qut.edu.au), 1787669439, 4 weeks ago, message: WildTrack SprintPlan
+3b34a37 was Hetvik-Desai (n12077097@qut.edu.au), 1787667027, 4 weeks ago, message: WildTrack SprintPlan
+4e3df77 was Hetvik-Desai (n12077097@qut.edu.au), 1786514830, 5 weeks ago, message: Updated the README
+58667af was Hetvik-Desai (n12077097@qut.edu.au), 1786345341, 6 weeks ago, message: Added Group Name & Member Info
+71cfcdf was Hetvik-Desai (n12077097@qut.edu.au), 1786345107, 6 weeks ago, message: Added Group Name & Member Names
+ca63907 was Hetvik-Desai (n12077097@qut.edu.au), 1786343933, 6 weeks ago, message: First Commit
