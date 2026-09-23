@@ -49,13 +49,6 @@ public class MapController {
         //addMarker does not exist until leaflet has run
         engine.getLoadWorker().stateProperty().addListener((obs, old, state) -> {
             if (state == Worker.State.SUCCEEDED) {
-                for (MigrationRecord r : mapService.getAllRecords()) {
-                    engine.executeScript(String.format(
-                            "addMarker(%d, %f, %f, '%s');",
-                            r.getSpeciesId(), r.getLatitude(), r.getLongitude(),
-                            "Species " + r.getSpeciesId()));
-                }
-
                 //Fill dropdown, then redraw the route when the selection updates
                 speciesSelector.getItems().addAll(mapService.getSpecies());
                 speciesSelector.setOnAction(e -> {
@@ -65,8 +58,11 @@ public class MapController {
                         String error = errorMessage(route);
                         if (error != null) {
                             errorLabel.setText(error);
+                            engine.executeScript("clearRoute();");
+                            engine.executeScript("clearMarkers();");
                         } else {
                             errorLabel.setText("");
+                            engine.executeScript("clearMarkers();");
                             engine.executeScript("clearRoute();");
                             showRoute(selected.getSpeciesId());
                         }
