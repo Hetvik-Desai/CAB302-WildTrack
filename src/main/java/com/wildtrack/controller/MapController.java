@@ -11,12 +11,14 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
 import com.wildtrack.dao.MigrationRecordDAO;
 import javafx.scene.control.ComboBox;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class MapController {
@@ -29,6 +31,10 @@ public class MapController {
 
     @FXML
     private Label errorLabel;
+
+    @FXML private TextField searchField;
+
+    private final List<MigrationRecordDAO.SpeciesOption> allSpecies = new ArrayList<>();
 
     private final MapService mapService = new MapService();
 
@@ -49,8 +55,21 @@ public class MapController {
         //addMarker does not exist until leaflet has run
         engine.getLoadWorker().stateProperty().addListener((obs, old, state) -> {
             if (state == Worker.State.SUCCEEDED) {
-                //Fill dropdown, then redraw the route when the selection updates
-                speciesSelector.getItems().addAll(mapService.getSpecies());
+                //Fill the dropdown
+                allSpecies.addAll(mapService.getSpecies());
+                speciesSelector.getItems().addAll(allSpecies);
+                //Search bar for species listener
+                searchField.textProperty().addListener((observed, oldV, text) -> {
+                    String search = text.toLowerCase().trim();
+                    speciesSelector.getItems().clear();
+                    for (MigrationRecordDAO.SpeciesOption s : allSpecies) {
+                        if (s.getCommonName().toLowerCase().contains(search)) {
+                            speciesSelector.getItems().add(s);
+                        }
+                    }
+                    speciesSelector.show();
+                });
+                //Listener
                 speciesSelector.setOnAction(e -> {
                     MigrationRecordDAO.SpeciesOption selected = speciesSelector.getValue();
                     if (selected != null) {

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
+import com.wildtrack.dao.MigrationRecordDAO;
 
 class MapServiceTest {
 
@@ -38,6 +39,36 @@ class MapServiceTest {
         List<MigrationRecord> route = new MapService().getRouteForSpecies(1);
         for (MigrationRecord record : route) {
             assertEquals(1, record.getSpeciesId());
+        }
+    }
+
+    @Test
+    void regionsAreUnique() {
+        List<String> regions = new MapService().getRegions();
+        assertFalse(regions.isEmpty());
+        //No duplicate regions
+        for (int i = 0; i < regions.size(); i++) {
+            for (int j = i + 1; j < regions.size(); j++) {
+                assertNotEquals(regions.get(i), regions.get(j));
+            }
+        }
+    }
+    @Test
+    void speciesInRegionAllHaveSameRegion() {
+        MapService service = new MapService();
+        String region = service.getRegions().get(0);
+        List<MigrationRecordDAO.SpeciesOption> matching = service.getSpeciesInRegion(region);
+        assertFalse(matching.isEmpty());
+
+        //Every specie must have a record in the selected region
+        for (MigrationRecordDAO.SpeciesOption s : matching) {
+            boolean found = false;
+            for (MigrationRecord r : service.getRouteForSpecies(s.getSpeciesId())) {
+                if (region.equals(r.getRegion())) {
+                    found = true;
+                }
+            }
+            assertTrue(found);
         }
     }
 }
