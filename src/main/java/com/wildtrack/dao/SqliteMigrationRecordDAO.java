@@ -64,6 +64,68 @@ public class SqliteMigrationRecordDAO implements MigrationRecordDAO {
     }
 
     @Override
+    public List<MigrationRecord> findAll() {
+        String sql = "SELECT * FROM migration_records ORDER BY migration_id";
+        List<MigrationRecord> records = new ArrayList<>();
+        try (Connection conn = connectionProvider.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) records.add(mapRowToRecord(rs));
+            return records;
+        } catch (SQLException e) {
+            throw new DataAccessException("Failed to load migration records", e);
+        }
+    }
+
+    @Override
+    public void insert(MigrationRecord record) {
+        String sql = "INSERT INTO migration_records (species_id, region, latitude, longitude, record_date, sequence_order, notes) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        try (Connection conn = connectionProvider.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            bindRecord(stmt, record);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new DataAccessException("Failed to add migration record", e);
+        }
+    }
+
+    @Override
+    public void update(MigrationRecord record) {
+        String sql = "UPDATE migration_records SET species_id = ?, region = ?, latitude = ?, longitude = ?, record_date = ?, sequence_order = ?, notes = ? WHERE migration_id = ?";
+        try (Connection conn = connectionProvider.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            bindRecord(stmt, record);
+            stmt.setInt(8, record.getMigrationId());
+            if (stmt.executeUpdate() == 0) throw new DataAccessException("Migration record no longer exists");
+        } catch (SQLException e) {
+            throw new DataAccessException("Failed to update migration record", e);
+        }
+    }
+
+    @Override
+    public void delete(int migrationId) {
+        String sql = "DELETE FROM migration_records WHERE migration_id = ?";
+        try (Connection conn = connectionProvider.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, migrationId);
+            if (stmt.executeUpdate() == 0) throw new DataAccessException("Migration record no longer exists");
+        } catch (SQLException e) {
+            throw new DataAccessException("Failed to delete migration record", e);
+        }
+    }
+
+    private void bindRecord(PreparedStatement stmt, MigrationRecord record) throws SQLException {
+        stmt.setInt(1, record.getSpeciesId());
+        stmt.setString(2, record.getRegion());
+        stmt.setDouble(3, record.getLatitude());
+        stmt.setDouble(4, record.getLongitude());
+        stmt.setString(5, record.getRecordDate());
+        if (record.getSequenceOrder() == null) stmt.setNull(6, java.sql.Types.INTEGER);
+        else stmt.setInt(6, record.getSequenceOrder());
+        stmt.setString(7, record.getNotes());
+    }
+
+    @Override
     public List<SpeciesOption> findActiveSpeciesOptions() {
         String sql = "SELECT species_id, common_name FROM species WHERE is_active = 1 ORDER BY common_name";
         List<SpeciesOption> options = new ArrayList<>();

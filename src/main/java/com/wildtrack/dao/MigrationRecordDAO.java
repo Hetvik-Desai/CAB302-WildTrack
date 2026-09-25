@@ -11,6 +11,15 @@ public interface MigrationRecordDAO {
     /** Returns every migration record for a species, sorted in date order. */
     List<MigrationRecord> findBySpeciesId(int speciesId);
 
+    /** Returns all migration records for administrative maintenance. */
+    List<MigrationRecord> findAll();
+
+    void insert(MigrationRecord record);
+
+    void update(MigrationRecord record);
+
+    void delete(int migrationId);
+
     /** Returns every active species, for populating the timeline's species selector. */
     List<SpeciesOption> findActiveSpeciesOptions();
 

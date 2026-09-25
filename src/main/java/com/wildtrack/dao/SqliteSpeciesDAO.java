@@ -87,10 +87,26 @@ public class SqliteSpeciesDAO implements SpeciesDAO {
 
             bindSpeciesFields(stmt, species);
             stmt.setInt(8, species.getSpeciesId());
-            stmt.executeUpdate();
+            if (stmt.executeUpdate() == 0) {
+                throw new DataAccessException("Species record no longer exists");
+            }
 
         } catch (SQLException e) {
             throw new DataAccessException("Failed to update species with id: " + species.getSpeciesId(), e);
+        }
+    }
+
+    @Override
+    public void deactivate(int speciesId) {
+        String sql = "UPDATE species SET is_active = 0 WHERE species_id = ? AND is_active = 1";
+        try (Connection conn = connectionProvider.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, speciesId);
+            if (stmt.executeUpdate() == 0) {
+                throw new DataAccessException("Species record no longer exists or is already inactive");
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("Failed to deactivate species with id: " + speciesId, e);
         }
     }
 

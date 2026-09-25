@@ -14,4 +14,7 @@ public interface SpeciesDAO {
     void insert(Species species);
 
     void update(Species species);
+
+    /** Hides a species from active user-facing lists while retaining linked data. */
+    void deactivate(int speciesId);
 }
