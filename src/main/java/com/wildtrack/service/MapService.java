@@ -17,15 +17,14 @@ public class MapService {
         this.dao = new SqliteMigrationRecordDAO(DatabaseConnection.getInstance());
     }
 
-    // DI constructor used by tests: lets a fake/mock DAO be passed in so
+    // constructor used by tests: lets a fake/mock DAO be passed in so
     // tests don't touch the real database.
     public MapService(MigrationRecordDAO dao) {
         this.dao = dao;
     }
 
     // Builds the full record list by first fetching every active species, then
-    // pulling that species migration records - there's no single
-    // "get all records" DAO method, so this composes two calls.
+    // pulling that species migration records
     public List<MigrationRecord> getAllRecords() {
         List<MigrationRecord> list = new ArrayList<>();
         for (MigrationRecordDAO.SpeciesOption s : dao.findActiveSpeciesOptions()) {

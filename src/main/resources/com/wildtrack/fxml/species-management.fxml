@@ -3,19 +3,35 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.control.cell.PropertyValueFactory?>
 <?import javafx.scene.layout.*?>
+
+<!--
+  Admin screen for managing species records and their migration data
+  (US-A02, US-A03, US-A04, US-A05).
+-->
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.wildtrack.controller.SpeciesManagementController">
+
+    <!-- Header bar: title, status message (updated by the controller after
+     every action), and navigation back to the admin dashboard. -->
     <top><VBox spacing="8" style="-fx-background-color: #10182b;">
         <padding><Insets top="14" right="20" bottom="14" left="20"/></padding>
         <Label text="Species and migration data" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
         <Label fx:id="statusLabel" text="Select a species or migration record to edit." wrapText="true" style="-fx-text-fill: #d7e5f5;"/>
         <Button text="Back to Admin dashboard" onAction="#handleBack"/>
     </VBox></top>
+
+    <!-- Two tabs share one controller: Species (create/edit/deactivate species)
+     and Migration records (create/edit/delete points shown on the map and timeline). -->
     <center><TabPane tabClosingPolicy="UNAVAILABLE">
         <tabs>
+
+            <!-- Species tab: table of existing species above, a form below for creating a new one or editing the row selected in the table. -->
             <Tab text="Species">
                 <ScrollPane fitToWidth="true"><VBox spacing="10">
                     <padding><Insets top="14" right="18" bottom="14" left="18"/></padding>
+
+                    <!-- Columns bound via PropertyValueFactory to Species getters (getCommonName, getScientificName, getConservationStatus).
+                    Selecting a row calls showSpecies() in the controller, which fills the form fields below. -->
                     <TableView fx:id="speciesTable" prefHeight="175">
                         <columns>
                             <TableColumn text="Common name" prefWidth="180"><cellValueFactory><PropertyValueFactory property="commonName"/></cellValueFactory></TableColumn>
@@ -32,9 +48,15 @@
                         <Label text="Conservation status" GridPane.rowIndex="4"/><TextField fx:id="conservationStatusField" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
                         <Label text="Conservation notes" GridPane.rowIndex="5"/><TextArea fx:id="conservationNotesField" prefRowCount="2" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
                     </GridPane>
+
+                    <!-- New species clears the form (handleNewSpecies); Save creates or updates depending on whether a row is selected (handleSaveSpecies);
+                    Deactivate soft-deletes the selected row after a confirmation dialog (handleDeactivateSpecies) - there is no hard-delete for species. -->
                     <HBox spacing="8"><Button text="New species" onAction="#handleNewSpecies"/><Button text="Save species" onAction="#handleSaveSpecies" defaultButton="true"/><Button text="Deactivate selected species" onAction="#handleDeactivateSpecies"/></HBox>
                 </VBox></ScrollPane>
             </Tab>
+
+            <!-- Migration records tab: same list-above/form-below pattern as Species, but this one supports a real delete,
+            since migration points don't need the "retain linked data" guarantee species do. -->
             <Tab text="Migration records">
                 <ScrollPane fitToWidth="true"><VBox spacing="10">
                     <padding><Insets top="14" right="18" bottom="14" left="18"/></padding>

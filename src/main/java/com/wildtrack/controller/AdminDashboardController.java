@@ -19,6 +19,7 @@ import java.io.IOException;
 public class AdminDashboardController {
     @FXML private Label welcomeLabel;
     @FXML private Button userManagementButton;
+    @FXML private Button speciesManagementButton;
 
     private User currentUser;
 
@@ -30,6 +31,7 @@ public class AdminDashboardController {
         // handler below is still required because a disabled button alone
         // does not stop code from calling the handler directly.
         userManagementButton.setDisable(!isAdmin());
+        speciesManagementButton.setDisable(!isAdmin());
     }
 
     @FXML
@@ -57,6 +59,23 @@ public class AdminDashboardController {
     /** Returns true only when the current session belongs to an Admin. */
     private boolean isAdmin() {
         return currentUser != null && currentUser.getRole() == User.Role.ADMIN;
+    }
+
+    @FXML
+    private void handleSpeciesManagement(ActionEvent event) {
+        if (!isAdmin()) {
+            welcomeLabel.setText("Access denied. Species and migration management is for Admins only.");
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/species-management.fxml"));
+            Parent root = loader.load();
+            SpeciesManagementController controller = loader.getController();
+            controller.setCurrentUser(currentUser);
+            navigateTo(event, root, "WildTrack - Species and Migration Management");
+        } catch (IOException | SecurityException e) {
+            welcomeLabel.setText("Unable to open species management. Please try again later.");
+        }
     }
 
     @FXML

@@ -14,9 +14,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Sprint 4 M4 tests for US-A02, US-A03, and US-A05.
- * DAO fakes make these tests deterministic and prevent test data being written to SQLite.
+ * DAO fakes make these tests and prevent test data being written to SQLite.
  * Services under test are constructed via their DAO-accepting constructors (constructor injection),
- * not the no-arg/production ones.
  */
 class AdminDataManagementServiceTest {
 

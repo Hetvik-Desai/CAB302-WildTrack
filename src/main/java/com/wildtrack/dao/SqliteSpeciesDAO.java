@@ -11,6 +11,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * SQLite implementation of SpeciesDAO. Each method opens and closes its own
+ * connection so resources are released even if a query fails.
+ * findById() and findAll() only ever return active species - deactivated
+ * ones are excluded at the SQL level (is_active = 1)
+ */
 public class SqliteSpeciesDAO implements SpeciesDAO {
 
     private final ConnectionProvider connectionProvider;
@@ -21,6 +27,7 @@ public class SqliteSpeciesDAO implements SpeciesDAO {
 
     @Override
     public Optional<Species> findById(int id) {
+        // AND is_active = 1: a deactivated species is treated as "not found"
         String sql = "SELECT species_id, common_name, scientific_name, description, "
                 + "fun_facts, conservation_status, conservation_notes, is_active "
                 + "FROM species WHERE species_id = ? AND is_active = 1";
@@ -41,6 +48,9 @@ public class SqliteSpeciesDAO implements SpeciesDAO {
 
     @Override
     public List<Species> findAll() {
+        // WHERE is_active = 1: only active species are returned. Admin screens that
+        // need deactivated species too would need a separate
+        // method - this one intentionally mirrors user-facing visibility.
         String sql = "SELECT species_id, common_name, scientific_name, description, "
                 + "fun_facts, conservation_status, conservation_notes, is_active "
                 + "FROM species WHERE is_active = 1 ORDER BY common_name";
@@ -79,6 +89,7 @@ public class SqliteSpeciesDAO implements SpeciesDAO {
 
     @Override
     public void update(Species species) {
+        // executeUpdate() == 0 means speciesId didn't match any row
         String sql = "UPDATE species SET common_name = ?, scientific_name = ?, description = ?, "
                 + "fun_facts = ?, conservation_status = ?, conservation_notes = ?, is_active = ? WHERE species_id = ?";
 
@@ -98,6 +109,7 @@ public class SqliteSpeciesDAO implements SpeciesDAO {
 
     @Override
     public void deactivate(int speciesId) {
+        // AND is_active = 1 in the WHERE clause: guards against deactivating an already-inactive row
         String sql = "UPDATE species SET is_active = 0 WHERE species_id = ? AND is_active = 1";
         try (Connection conn = connectionProvider.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -110,6 +122,9 @@ public class SqliteSpeciesDAO implements SpeciesDAO {
         }
     }
 
+    // Shared column binding for insert() and update() - keeps parameter
+    // order in sync between the two SQL statements. isActive() (boolean) is
+    // stored as an INTEGER column, so it's converted to 1/0 here.
     private void bindSpeciesFields(PreparedStatement stmt, Species species) throws SQLException {
         stmt.setString(1, species.getCommonName());
         stmt.setString(2, species.getScientificName());
@@ -120,6 +135,8 @@ public class SqliteSpeciesDAO implements SpeciesDAO {
         stmt.setInt(7, species.isActive() ? 1 : 0);
     }
 
+    // Converts one result row into a Species object. is_active is read back
+    // as an int and converted to boolean via == 1
     private Species mapRowToSpecies(ResultSet rs) throws SQLException {
         Species species = new Species();
         species.setSpeciesId(rs.getInt("species_id"));

@@ -36,7 +36,7 @@ public class SqliteMigrationRecordDAO implements MigrationRecordDAO {
     public List<MigrationRecord> findBySpeciesId(int speciesId) {
         // No ORDER BY here on purpose: record_date is stored as dd-MM-yyyy
         // text, so a SQL string sort would put "05-10-2023" before
-        // "15-06-2023". Sorting happens in Java against the parsed date.
+        // "15-06-2023"
         String sql = "SELECT * FROM migration_records WHERE species_id = ?";
         List<MigrationRecord> records = new ArrayList<>();
 
@@ -90,6 +90,8 @@ public class SqliteMigrationRecordDAO implements MigrationRecordDAO {
     }
 
     @Override
+    // If executeUpdate() reports 0 rows changed, the migrationId didn't
+    // match any row: most likely it was deleted
     public void update(MigrationRecord record) {
         String sql = "UPDATE migration_records SET species_id = ?, region = ?, latitude = ?, longitude = ?, record_date = ?, sequence_order = ?, notes = ? WHERE migration_id = ?";
         try (Connection conn = connectionProvider.getConnection();
@@ -104,6 +106,7 @@ public class SqliteMigrationRecordDAO implements MigrationRecordDAO {
 
     @Override
     public void delete(int migrationId) {
+        // "0 rows affected" check as update()
         String sql = "DELETE FROM migration_records WHERE migration_id = ?";
         try (Connection conn = connectionProvider.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -114,6 +117,8 @@ public class SqliteMigrationRecordDAO implements MigrationRecordDAO {
         }
     }
 
+    // Shared column binding for insert() and update() - keeps parameter order in sync between the two SQL statements.
+    // sequence_order is nullable in the schema, so it needs explicit setNull()
     private void bindRecord(PreparedStatement stmt, MigrationRecord record) throws SQLException {
         stmt.setInt(1, record.getSpeciesId());
         stmt.setString(2, record.getRegion());
@@ -127,6 +132,7 @@ public class SqliteMigrationRecordDAO implements MigrationRecordDAO {
 
     @Override
     public List<SpeciesOption> findActiveSpeciesOptions() {
+        // is_active = 1 is what makes this "active only"
         String sql = "SELECT species_id, common_name FROM species WHERE is_active = 1 ORDER BY common_name";
         List<SpeciesOption> options = new ArrayList<>();
 
@@ -148,6 +154,8 @@ public class SqliteMigrationRecordDAO implements MigrationRecordDAO {
     // Private Helpers
     // =====================================================================
 
+    // Converts one result row into a MigrationRecord. sequence_order needs rs.wasNull() after getInt()
+    // because getInt() returns 0 for SQL NULL
     private MigrationRecord mapRowToRecord(ResultSet rs) throws SQLException {
         MigrationRecord record = new MigrationRecord();
         record.setMigrationId(rs.getInt("migration_id"));

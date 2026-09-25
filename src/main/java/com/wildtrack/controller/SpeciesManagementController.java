@@ -25,7 +25,11 @@ import java.io.IOException;
 
 import java.util.List;
 
-/** Admin-only editing for species and the migration records shown by the map and research tools. */
+/**
+ * Admin-only editing for species and the migration records shown by the map and research tools.
+ * Every handler calls isAdmin() first as a defence-in-depth check, on top of the
+ * role check already done in setCurrentUser().
+ */
 public class SpeciesManagementController {
     @FXML private Label statusLabel;
     @FXML private TableView<Species> speciesTable;
@@ -44,6 +48,7 @@ public class SpeciesManagementController {
     @FXML private TextField sequenceField;
     @FXML private TextArea notesField;
 
+    // migrationDAO is kept directly (not just wrapped in migrationService)
     private final SpeciesService speciesService = new SpeciesService(new SqliteSpeciesDAO(DatabaseConnection.getInstance()));
     private final MigrationRecordDAO migrationDAO = new SqliteMigrationRecordDAO(DatabaseConnection.getInstance());
     private final MigrationRecordService migrationService = new MigrationRecordService(migrationDAO);
@@ -58,6 +63,7 @@ public class SpeciesManagementController {
         configureMigrationColumns();
     }
 
+    // Entry point called by the dashboard when navigating here. Throws rather than silently failing if a non-admin somehow reaches this screen
     public void setCurrentUser(User user) {
         if (user == null || user.getRole() != User.Role.ADMIN) {
             throw new SecurityException("Only administrators can manage species and migration data.");
@@ -66,6 +72,8 @@ public class SpeciesManagementController {
         refreshAll();
     }
 
+    // Clears the form and selection so the admin can enter a brand new species.
+    // Nothing is saved until handleSaveSpecies() runs.
     @FXML private void handleNewSpecies() {
         if (!isAdmin()) return;
         selectedSpecies = null;
@@ -75,6 +83,8 @@ public class SpeciesManagementController {
         statusLabel.setText("Enter the required common and scientific names, then save.");
     }
 
+    // Reuses one form for both create and edit: if selectedSpecies is null we are creating a new record,
+    // otherwise we are updating the one that was loaded into the form by showSpecies().
     @FXML private void handleSaveSpecies() {
         if (!isAdmin()) return;
         Species species = selectedSpecies == null ? new Species() : selectedSpecies;
@@ -98,6 +108,8 @@ public class SpeciesManagementController {
         }
     }
 
+    // delete only (US-A04): confirms with the admin, then deactivates
+    // rather than removing the row, so linked migration/sighting records stay intact.
     @FXML private void handleDeactivateSpecies() {
         if (!isAdmin()) return;
         if (selectedSpecies == null) {
@@ -128,6 +140,9 @@ public class SpeciesManagementController {
         statusLabel.setText("Add or select a migration record. Date format: dd-MM-yyyy.");
     }
 
+    // Parses and validates raw text field input (numbers, optional sequence)
+    // before building the record - NumberFormatException here means bad user input,
+    // separate from IllegalArgumentException thrown by the service for business-rule violations (e.g. invalid coordinates/date).
     @FXML private void handleSaveMigration() {
         if (!isAdmin()) return;
         MigrationRecordDAO.SpeciesOption species = migrationSpeciesBox.getValue();
@@ -154,6 +169,8 @@ public class SpeciesManagementController {
         }
     }
 
+    // Unlike species, migration records are hard-deleted after confirmation - there's no "deactivate"
+    // concept for individual migration points.
     @FXML private void handleDeleteMigration() {
         if (!isAdmin()) return;
         if (selectedMigration == null) {
@@ -175,6 +192,8 @@ public class SpeciesManagementController {
         }
     }
 
+    // Reloads all three data sources (species table, migration species dropdown, migration table) from the DB.
+    // Called after every create/update/delete so the UI reflects the latest saved state.
     private void refreshAll() {
         try {
             List<Species> species = speciesService.getAllSpecies();
@@ -186,6 +205,7 @@ public class SpeciesManagementController {
         }
     }
 
+    // One-time setup of the migration table's columns, binding each column to a MigrationRecord property
     private void configureMigrationColumns() {
         TableColumn<MigrationRecord, Integer> id = new TableColumn<>("ID");
         id.setCellValueFactory(new PropertyValueFactory<>("migrationId"));
@@ -202,6 +222,8 @@ public class SpeciesManagementController {
         migrationTable.getColumns().setAll(List.of(id, species, region, latitude, longitude, date));
     }
 
+    // Populates the form fields when a row is selected in speciesTable.
+    // Triggered by the listener registered in initialize().
     private void showSpecies(Species value) {
         selectedSpecies = value;
         if (value == null) return;
@@ -210,6 +232,8 @@ public class SpeciesManagementController {
         conservationStatusField.setText(value.getConservationStatus()); conservationNotesField.setText(value.getConservationNotes());
     }
 
+    // Populates the form fields when a row is selected in migrationTable,
+    // including re-selecting the matching species in the dropdown.
     private void showMigration(MigrationRecord value) {
         selectedMigration = value;
         if (value == null) return;
