@@ -26,5 +26,32 @@ public class MapService {
     //Species list for the dropdown in the map
     public List<MigrationRecordDAO.SpeciesOption> getSpecies() {return dao.findActiveSpeciesOptions();
     }
+
+    //Unique regions across species
+    public List<String> getRegions() {
+        List<String> regions = new ArrayList<>();
+        for (MigrationRecordDAO.SpeciesOption s : dao.findActiveSpeciesOptions()) {
+            for (MigrationRecord r : dao.findBySpeciesId(s.getSpeciesId())) {
+                if (r.getRegion() != null && !regions.contains(r.getRegion())) {
+                    regions.add(r.getRegion());
+                }
+            }
+        }
+        return regions;
+    }
+
+    //Retrieves species with at least 1 record in the selected region
+    public List<MigrationRecordDAO.SpeciesOption> getSpeciesInRegion(String region) {
+        List<MigrationRecordDAO.SpeciesOption> matches = new ArrayList<>();
+        for (MigrationRecordDAO.SpeciesOption s : dao.findActiveSpeciesOptions()) {
+            for (MigrationRecord r : dao.findBySpeciesId(s.getSpeciesId())) {
+                if (region.equals(r.getRegion())) {
+                    matches.add(s);
+                    break;
+                }
+            }
+        }
+        return matches;
+    }
 }
 

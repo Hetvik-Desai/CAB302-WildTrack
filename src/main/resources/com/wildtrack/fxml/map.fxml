@@ -6,18 +6,27 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 
+<?import javafx.scene.control.TextField?>
 <StackPane xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"
            fx:controller="com.wildtrack.controller.MapController">
 
     <WebView fx:id="webView"/>
+    <TextField fx:id="searchField" promptText="Search species"
+               StackPane.alignment="TOP_RIGHT"
+               maxWidth = "200"
+               style="-fx-background-color: #ffffff; -fx-background-radius: 6; -fx-padding: 8 14 8 14;">
+                <StackPane.margin>
+                    <Insets top="56" right="16"/>
+                </StackPane.margin>
+    </TextField>
 
     <!-- Species selector overlay -->
     <ComboBox fx:id="speciesSelector" promptText="Select a species"
               StackPane.alignment="TOP_RIGHT"
             style="-fx-background-color: #ffffff; -fx-background-radius: 6; -fx-padding: 8 14 8 14;">
         <StackPane.margin>
-            <Insets top="56" left="60"/>
+            <Insets top="96" right="16"/>
         </StackPane.margin>
     </ComboBox>
 
