@@ -30,6 +30,14 @@
         </StackPane.margin>
     </ComboBox>
 
+    <ComboBox fx:id="regionSelector" promptText="Filter by region"
+              StackPane.alignment="TOP_RIGHT" maxWidth="200"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 6; -fx-padding: 8 14 8 14;">
+        <StackPane.margin>
+            <Insets top="150" right="16"/>
+        </StackPane.margin>
+    </ComboBox>
+
     <Label fx:id="errorLabel" text="" />
 
     <!-- Back button overlaid top-right, on top of the map -->
