@@ -34,6 +34,8 @@ public class MapController {
 
     @FXML private TextField searchField;
 
+    @FXML private ComboBox<String> regionSelector;
+
     private final List<MigrationRecordDAO.SpeciesOption> allSpecies = new ArrayList<>();
 
     private final MapService mapService = new MapService();
@@ -85,6 +87,18 @@ public class MapController {
                             engine.executeScript("clearRoute();");
                             showRoute(selected.getSpeciesId());
                         }
+                    }
+                });
+
+                //Region selector
+                regionSelector.getItems().addAll(mapService.getRegions());
+                regionSelector.setOnAction(e -> {
+                    String region = regionSelector.getValue();
+                    speciesSelector.getItems().clear();
+                    if (region == null) {
+                        speciesSelector.getItems().addAll(allSpecies);
+                    } else {
+                        speciesSelector.getItems().addAll(mapService.getSpeciesInRegion(region));
                     }
                 });
             }});
