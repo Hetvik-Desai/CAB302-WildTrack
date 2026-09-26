@@ -28,6 +28,7 @@
             <Label fx:id="welcomeLabel" text="Welcome, Admin!" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
             <Label text="Administration" style="-fx-font-size: 15px;"/>
             <Button fx:id="userManagementButton" text="Manage users and roles" onAction="#handleUserManagement" prefWidth="240"/>
+            <Button fx:id="speciesManagementButton" text="Manage species and migration data" onAction="#handleSpeciesManagement" prefWidth="240"/>
         </VBox>
     </center>
 </BorderPane>
