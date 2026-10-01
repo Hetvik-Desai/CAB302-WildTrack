@@ -44,13 +44,6 @@ public class SpeciesService {
         speciesDAO.update(species);
     }
 
-    // Soft-delete: the DAO flips is_active rather than removing
-    // the row, so linked migration/sighting records stay valid.
-    public void deactivateSpecies(int speciesId) {
-        if (speciesId <= 0) throw new IllegalArgumentException("Select a species record to deactivate.");
-        speciesDAO.deactivate(speciesId);
-    }
-
     // Only an active Admin may deactivate a species (US-A04). The check lives in
 // the service so it can be unit tested, not just in the controller.
     public void deactivateSpecies(User actingUser, int speciesId) {

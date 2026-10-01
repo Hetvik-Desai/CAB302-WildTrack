@@ -5,6 +5,7 @@ import com.wildtrack.dao.SpeciesDAO;
 import com.wildtrack.model.MigrationRecord;
 import com.wildtrack.model.Species;
 import org.junit.jupiter.api.Test;
+import com.wildtrack.model.User;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -72,7 +73,11 @@ class AdminDataManagementServiceTest {
         FakeSpeciesDAO dao = new FakeSpeciesDAO();
         SpeciesService service = new SpeciesService(dao);
 
-        service.deactivateSpecies(12);
+        User admin = new User();
+        admin.setRole(User.Role.ADMIN);
+        admin.setActive(true);
+
+        service.deactivateSpecies(admin, 12);
 
         assertEquals(12, dao.deactivatedId);
     }
