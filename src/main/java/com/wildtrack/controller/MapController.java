@@ -10,8 +10,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
@@ -35,6 +37,9 @@ public class MapController {
     @FXML private TextField searchField;
 
     @FXML private ComboBox<String> regionSelector;
+
+    @FXML private CheckBox hideFilterBox;
+    @FXML private VBox filterPanel;
 
     private final List<MigrationRecordDAO.SpeciesOption> allSpecies = new ArrayList<>();
 
@@ -106,6 +111,12 @@ public class MapController {
         engine.load(getClass()
                 .getResource("/com/wildtrack/html/map.html")
                 .toExternalForm());
+    }
+
+    //Filter visibility toggle
+    @FXML
+    private void toggleFilterVis() {
+        filterPanel.setVisible(!hideFilterBox.isSelected());
     }
 
     private void showRoute(int speciesId) {
