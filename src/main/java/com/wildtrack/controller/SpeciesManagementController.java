@@ -122,10 +122,12 @@ public class SpeciesManagementController {
         confirmation.setContentText("The species will no longer appear in active lists. Its migration and sighting records will be kept.");
         if (confirmation.showAndWait().filter(ButtonType.OK::equals).isEmpty()) return;
         try {
-            speciesService.deactivateSpecies(selectedSpecies.getSpeciesId());
+            speciesService.deactivateSpecies(currentUser, selectedSpecies.getSpeciesId());   // changed: passes currentUser
             handleNewSpecies();
             refreshAll();
             statusLabel.setText("Species deactivated. Related data has been retained.");
+        } catch (SecurityException e) {                                                      // new catch
+            statusLabel.setText("You are not authorised to deactivate species.");
         } catch (DataAccessException | IllegalArgumentException e) {
             statusLabel.setText("Unable to deactivate this species. Please refresh and try again.");
         }

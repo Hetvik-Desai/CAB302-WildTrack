@@ -2,6 +2,7 @@ package com.wildtrack.service;
 
 import com.wildtrack.dao.SpeciesDAO;
 import com.wildtrack.model.Species;
+import com.wildtrack.model.User;
 
 import java.util.List;
 import java.util.Optional;
@@ -48,6 +49,20 @@ public class SpeciesService {
     public void deactivateSpecies(int speciesId) {
         if (speciesId <= 0) throw new IllegalArgumentException("Select a species record to deactivate.");
         speciesDAO.deactivate(speciesId);
+    }
+
+    // Only an active Admin may deactivate a species (US-A04). The check lives in
+// the service so it can be unit tested, not just in the controller.
+    public void deactivateSpecies(User actingUser, int speciesId) {
+        requireActiveAdmin(actingUser);
+        if (speciesId <= 0) throw new IllegalArgumentException("Select a species record to deactivate.");
+        speciesDAO.deactivate(speciesId);
+    }
+
+    private void requireActiveAdmin(User user) {
+        if (user == null || user.getRole() != User.Role.ADMIN || !user.isActive()) {
+            throw new SecurityException("Only active administrators can manage species.");
+        }
     }
 
     // Runs required-field checks, then a case-insensitive duplicate check
