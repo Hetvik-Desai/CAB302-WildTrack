@@ -9,7 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
-
+import com.wildtrack.service.AdminDashboardService;
 import java.io.IOException;
 
 /**
@@ -18,20 +18,25 @@ import java.io.IOException;
 
 public class AdminDashboardController {
     @FXML private Label welcomeLabel;
+    @FXML private Label statusLabel;
     @FXML private Button userManagementButton;
     @FXML private Button speciesManagementButton;
+    @FXML private Button contentManagementButton;
 
     private User currentUser;
+    private final AdminDashboardService dashboardService = new AdminDashboardService();
 
     public void setUser(User user) {
         this.currentUser = user;
         welcomeLabel.setText("Welcome, " + user.getUsername() + "!");
-
+        statusLabel.setText("");
         // The button should only be usable by an Admin. The check in the
         // handler below is still required because a disabled button alone
         // does not stop code from calling the handler directly.
-        userManagementButton.setDisable(!isAdmin());
-        speciesManagementButton.setDisable(!isAdmin());
+        boolean admin = isAdmin();
+        userManagementButton.setDisable(!admin);
+        speciesManagementButton.setDisable(!admin);
+        contentManagementButton.setDisable(!admin);
     }
 
     @FXML
@@ -39,7 +44,7 @@ public class AdminDashboardController {
         // Check the logged-in user's role before the FXML is loaded. This
         // prevents Explorer and Researcher accounts from opening this screen.
         if (!isAdmin()) {
-            welcomeLabel.setText("Access denied. User management is for Admins only.");
+            statusLabel.setText(dashboardService.checkAccess(currentUser).message);
             return;
         }
 
@@ -58,13 +63,13 @@ public class AdminDashboardController {
 
     /** Returns true only when the current session belongs to an Admin. */
     private boolean isAdmin() {
-        return currentUser != null && currentUser.getRole() == User.Role.ADMIN;
+        return dashboardService.canAccess(currentUser);
     }
 
     @FXML
     private void handleSpeciesManagement(ActionEvent event) {
         if (!isAdmin()) {
-            welcomeLabel.setText("Access denied. Species and migration management is for Admins only.");
+            statusLabel.setText(dashboardService.checkAccess(currentUser).message);
             return;
         }
         try {
@@ -76,6 +81,16 @@ public class AdminDashboardController {
         } catch (IOException | SecurityException e) {
             welcomeLabel.setText("Unable to open species management. Please try again later.");
         }
+    }
+
+    @FXML
+    private void handleContentManagement() {
+        if (!isAdmin()) {
+            statusLabel.setText(dashboardService.checkAccess(currentUser).message);
+            return;
+        }
+
+        statusLabel.setText("Content management is coming soon.");
     }
 
     @FXML
