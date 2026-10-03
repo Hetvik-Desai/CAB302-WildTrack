@@ -7,11 +7,16 @@
 <?import javafx.scene.control.Label?>
 
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.layout.VBox?>
 <StackPane xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"
            fx:controller="com.wildtrack.controller.MapController">
 
     <WebView fx:id="webView"/>
+    <VBox fx:id="filterPanel" spacing="10" maxWidth="200" StackPane.alignment="TOP_RIGHT">
+
+    <!-- Species selector overlay -->
     <TextField fx:id="searchField" promptText="Search species"
                StackPane.alignment="TOP_RIGHT"
                maxWidth = "200"
@@ -24,12 +29,13 @@
     <!-- Species selector overlay -->
     <ComboBox fx:id="speciesSelector" promptText="Select a species"
               StackPane.alignment="TOP_RIGHT"
-            style="-fx-background-color: #ffffff; -fx-background-radius: 6; -fx-padding: 8 14 8 14;">
+              style="-fx-background-color: #ffffff; -fx-background-radius: 6; -fx-padding: 8 14 8 14;">
         <StackPane.margin>
             <Insets top="96" right="16"/>
         </StackPane.margin>
     </ComboBox>
 
+    <!--Region filter-->
     <ComboBox fx:id="regionSelector" promptText="Filter by region"
               StackPane.alignment="TOP_RIGHT" maxWidth="200"
               style="-fx-background-color: #ffffff; -fx-background-radius: 6; -fx-padding: 8 14 8 14;">
@@ -38,11 +44,20 @@
         </StackPane.margin>
     </ComboBox>
 
+    </VBox>
+    <!--Filter hider box-->
+    <CheckBox fx:id="hideFilterBox" text="Hide filters"
+              onAction="#toggleFilterVis"
+              StackPane.alignment="BOTTOM_RIGHT">
+        <StackPane.margin><Insets bottom="12" right="12"/></StackPane.margin>
+
+    </CheckBox>
+
     <Label fx:id="errorLabel" text="" />
 
-    <!-- Back button overlaid top-right, on top of the map -->
+    <!-- Back button overlaid bottom_left, on top of the map -->
     <Hyperlink text="&#8592; Back to Dashboard" onAction="#handleBack"
-               StackPane.alignment="TOP_RIGHT"
+               StackPane.alignment="BOTTOM_LEFT"
                style="-fx-background-color: #ffffff; -fx-background-radius: 6; -fx-padding: 8 14 8 14;">
         <StackPane.margin>
             <Insets top="16" left="16"/>
