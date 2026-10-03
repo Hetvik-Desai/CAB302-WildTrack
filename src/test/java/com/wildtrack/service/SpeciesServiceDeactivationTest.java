@@ -90,6 +90,7 @@ class SpeciesServiceDeactivationTest {
 
         @Override public Optional<Species> findById(int id) { return Optional.empty(); }
         @Override public List<Species> findAll() { return new ArrayList<>(); }
+        @Override public List<Species> findAllIncludingInactive() { return findAll(); }   // NEW
         @Override public void insert(Species species) { }
         @Override public void update(Species species) { }
         @Override public void deactivate(int speciesId) { deactivatedIds.add(speciesId); }

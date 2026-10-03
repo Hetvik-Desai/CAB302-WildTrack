@@ -71,6 +71,12 @@ public class SqliteSpeciesDAO implements SpeciesDAO {
         }
     }
 
+    // Not implemented yet - added so the tests can run and fail (red step).
+    @Override
+    public List<Species> findAllIncludingInactive() {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
     @Override
     public void insert(Species species) {
         String sql = "INSERT INTO species (common_name, scientific_name, description, "

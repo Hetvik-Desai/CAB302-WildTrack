@@ -176,6 +176,7 @@ class AdminDataManagementServiceTest {
     }
 
     // lets tests run without a real database and lets us inspect what was inserted/updated.
+    // lets tests run without a real database and lets us inspect what was inserted/updated.
     private static final class FakeSpeciesDAO implements SpeciesDAO {
         final List<Species> active = new ArrayList<>();
         final List<Species> inserted = new ArrayList<>();
@@ -186,6 +187,7 @@ class AdminDataManagementServiceTest {
             return active.stream().filter(species -> species.getSpeciesId() == id).findFirst();
         }
         @Override public List<Species> findAll() { return active; }
+        @Override public List<Species> findAllIncludingInactive() { return findAll(); }   // NEW
         @Override public void insert(Species species) {
             species.setSpeciesId(active.size() + 1);
             active.add(species);
@@ -222,7 +224,8 @@ class AdminDataManagementServiceTest {
             deletedId = migrationId;
         }
         @Override public List<SpeciesOption> findActiveSpeciesOptions() {
-            if (speciesDAO == null) return List.of();
+            // With no species DAO, pretend species 3 (used by these tests) is active   // NEW
+            if (speciesDAO == null) return List.of(new SpeciesOption(3, "Test species")); // NEW (replaces "return List.of();")
             return speciesDAO.active.stream()
                     .filter(Species::isActive)
                     .map(species -> new SpeciesOption(species.getSpeciesId(), species.getCommonName()))

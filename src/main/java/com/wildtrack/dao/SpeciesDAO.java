@@ -20,6 +20,9 @@ public interface SpeciesDAO {
      */
     List<Species> findAll();
 
+    /** Returns every species, including deactivated ones. Used for duplicate-name checks. */
+    List<Species> findAllIncludingInactive();
+
     /** Persists a new species record; the DAO assigns its generated id. */
     void insert(Species species);
 
