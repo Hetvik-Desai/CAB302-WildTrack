@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!--
-  Temporary placeholder dashboard for the Admin role.
-  Stands in until M5 builds the real admin dashboard (species/user/content
-  management).
--->
+<!-- Admin dashboard (US-A01) -->
 
 <?import javafx.geometry.Insets ?>
 <?import javafx.scene.control.Button ?>
@@ -26,9 +22,11 @@
         <VBox alignment="CENTER" spacing="16">
             <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
             <Label fx:id="welcomeLabel" text="Welcome, Admin!" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Label fx:id="statusLabel" wrapText="true" />
             <Label text="Administration" style="-fx-font-size: 15px;"/>
             <Button fx:id="userManagementButton" text="Manage users and roles" onAction="#handleUserManagement" prefWidth="240"/>
             <Button fx:id="speciesManagementButton" text="Manage species and migration data" onAction="#handleSpeciesManagement" prefWidth="240"/>
+            <Button fx:id="contentManagementButton" text="Review sightings and reports" onAction="#handleContentManagement" prefWidth="240" />
         </VBox>
     </center>
 </BorderPane>

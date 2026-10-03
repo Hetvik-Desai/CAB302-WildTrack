@@ -2,6 +2,8 @@ package com.wildtrack.service;
 
 import com.wildtrack.model.User;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -53,16 +55,44 @@ public class AdminDashboardService {
 
     /** Full access check with an outcome and a user-facing message. */
     public AccessResult checkAccess(User user) {
-        return new AccessResult(AccessOutcome.NOT_ADMIN, "");
+        if (user == null) {
+            return new AccessResult(
+                    AccessOutcome.NOT_LOGGED_IN,
+                    "Access denied. The administration dashboard is for Admins only."
+            );
+        }
+
+        if (!user.isActive()) {
+            return new AccessResult(
+                    AccessOutcome.INACTIVE,
+                    "Access denied. The administration dashboard is for active Admins only."
+            );
+        }
+
+        if (user.getRole() != User.Role.ADMIN) {
+            return new AccessResult(
+                    AccessOutcome.NOT_ADMIN,
+                    "Access denied. The administration dashboard is for Admins only."
+            );
+        }
+
+        return new AccessResult(
+                AccessOutcome.GRANTED,
+                "Access granted."
+        );
     }
 
     /** Convenience wrapper: true only if checkAccess would grant access. */
     public boolean canAccess(User user) {
-        return false;
+        return checkAccess(user).outcome == AccessOutcome.GRANTED;
     }
 
     /** Sections the given user may see on the dashboard (empty if access is denied). */
     public List<AdminSection> getNavigationSections(User user) {
-        return List.of();
+        if (!canAccess(user)) {
+            return Collections.emptyList();
+        }
+
+        return Arrays.asList(AdminSection.values());
     }
 }
