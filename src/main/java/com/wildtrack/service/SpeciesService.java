@@ -2,6 +2,7 @@ package com.wildtrack.service;
 
 import com.wildtrack.dao.SpeciesDAO;
 import com.wildtrack.model.Species;
+import com.wildtrack.model.User;
 
 import java.util.List;
 import java.util.Optional;
@@ -43,9 +44,10 @@ public class SpeciesService {
         speciesDAO.update(species);
     }
 
-    // Soft-delete: the DAO flips is_active rather than removing
-    // the row, so linked migration/sighting records stay valid.
-    public void deactivateSpecies(int speciesId) {
+    // Only an active Admin may deactivate a species (US-A04). The check lives in
+    // the service so it can be unit tested, not just in the controller.
+    public void deactivateSpecies(User actingUser, int speciesId) {
+        AdminGuard.requireActiveAdmin(actingUser);
         if (speciesId <= 0) throw new IllegalArgumentException("Select a species record to deactivate.");
         speciesDAO.deactivate(speciesId);
     }
@@ -63,17 +65,18 @@ public class SpeciesService {
         species.setCommonName(species.getCommonName().trim());
         species.setScientificName(species.getScientificName().trim());
 
-        // Case-insensitive check against every other species for a
-        // matching common or scientific name. existing.getSpeciesId() !=
+        // Case-insensitive check against every other species, including deactivated
+        // ones, for a matching common or scientific name. existing.getSpeciesId() !=
         // species.getSpeciesId() excludes the record being edited from
         // matching itself.
-        for (Species existing : speciesDAO.findAll()) {
+        for (Species existing : speciesDAO.findAllIncludingInactive()) {   // CHANGED: was findAll()
             boolean sameCommonName = existing.getCommonName() != null
                     && existing.getCommonName().equalsIgnoreCase(species.getCommonName());
             boolean sameScientificName = existing.getScientificName() != null
                     && existing.getScientificName().equalsIgnoreCase(species.getScientificName());
             if (existing.getSpeciesId() != species.getSpeciesId() && (sameCommonName || sameScientificName)) {
-                throw new IllegalArgumentException("A species with that common or scientific name already exists.");
+                throw new IllegalArgumentException(   // CHANGED: message
+                        "A species with that common or scientific name already exists (it may be deactivated).");
             }
         }
         species.setDescription(blankToNull(species.getDescription()));

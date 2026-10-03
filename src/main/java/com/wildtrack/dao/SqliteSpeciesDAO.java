@@ -72,6 +72,29 @@ public class SqliteSpeciesDAO implements SpeciesDAO {
     }
 
     @Override
+    public List<Species> findAllIncludingInactive() {
+        // No is_active filter on purpose: the duplicate-name check must also see deactivated species
+        String sql = "SELECT species_id, common_name, scientific_name, description, "
+                + "fun_facts, conservation_status, conservation_notes, is_active "
+                + "FROM species ORDER BY common_name";
+
+        List<Species> speciesList = new ArrayList<>();
+
+        try (Connection conn = connectionProvider.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                speciesList.add(mapRowToSpecies(rs));
+            }
+            return speciesList;
+
+        } catch (SQLException e) {
+            throw new DataAccessException("Failed to load all species including inactive", e);
+        }
+    }
+
+    @Override
     public void insert(Species species) {
         String sql = "INSERT INTO species (common_name, scientific_name, description, "
                 + "fun_facts, conservation_status, conservation_notes, is_active) VALUES (?, ?, ?, ?, ?, ?, ?)";
