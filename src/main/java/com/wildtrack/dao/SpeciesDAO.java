@@ -15,9 +15,7 @@ public interface SpeciesDAO {
     /** Looks up a single species by id; empty if no species exists with that id. */
     Optional<Species> findById(int id);
 
-    /**
-     * Returns species records. Confirm with the implementation whether this includes deactivated species or active-only
-     */
+    /** Returns active species only. Use findAllIncludingInactive() to include deactivated ones. */
     List<Species> findAll();
 
     /** Returns every species, including deactivated ones. Used for duplicate-name checks. */
