@@ -19,6 +19,12 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
+import com.wildtrack.dao.SqliteSpeciesDAO;
+import com.wildtrack.database.DatabaseConnection;
+import com.wildtrack.service.SpeciesService;
+import javafx.scene.Node;
+import java.util.ArrayList;
+import com.wildtrack.model.Species;
 
 public class SightingsController {
 
@@ -34,10 +40,14 @@ public class SightingsController {
 
     private SightingService sightingService;
     private User currentUser;
+    private List<Node> originalListContent;
+    private SpeciesService speciesService;
 
     public void init(SightingService sightingService, User currentUser) {
         this.sightingService = sightingService;
         this.currentUser = currentUser;
+        this.speciesService = new SpeciesService(new SqliteSpeciesDAO(DatabaseConnection.getInstance()));
+        setupFilters();
         loadSightings();
     }
 
@@ -48,16 +58,47 @@ public class SightingsController {
                 ? sightingService.getSightingsByUser(currentUser.getUserId())
                 : sightingService.getAllSightings();
 
+        String selectedSpecies = speciesFilterBox.getValue();
+        if (selectedSpecies != null && !selectedSpecies.equals("All species")) {
+            sightings = sightings.stream()
+                    .filter(s -> speciesService.getSpeciesProfile(s.getSpeciesId())
+                            .map(sp -> sp.getCommonName().equals(selectedSpecies))
+                            .orElse(false))
+                    .collect(Collectors.toList());
+        }
+
+        String selectedStatus = statusFilterBox.getValue();
+        if (selectedStatus != null && !selectedStatus.equals("All statuses")) {
+            sightings = sightings.stream()
+                    .filter(s -> selectedStatus.equals(s.getStatus()))
+                    .collect(Collectors.toList());
+        }
+
         ObservableList<Sighting> items = FXCollections.observableArrayList(sightings);
         sightingListView.setItems(items);
     }
 
     @FXML
     public void initialize() {
+        originalListContent = new ArrayList<>(sightingListPane.getChildren());
+
         sightingTabPane.getSelectionModel().selectedIndexProperty()
                 .addListener((obs, oldVal, newVal) -> loadSightings());
 
-        sightingListView.setCellFactory(list -> new ListCell<>() {
+        sightingListView.setCellFactory(list -> createSightingCell());
+
+        sightingListView.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((obs, old, selected) -> {
+                    if (selected != null) {
+                        sightingMapController.showSighting(
+                                selected.getLatitude(), selected.getLongitude());
+                    }
+                });
+    }
+
+    private ListCell<Sighting> createSightingCell() {
+        return new ListCell<>() {
             @Override
             protected void updateItem(Sighting sighting, boolean empty) {
                 super.updateItem(sighting, empty);
@@ -68,33 +109,39 @@ public class SightingsController {
                     return;
                 }
 
-                Label nameLabel = new Label("Species #" + sighting.getSpeciesId());
-                nameLabel.setStyle("-fx-font-weight: bold;");
-
-                Label statusLabel = new Label(sighting.getStatus());
-                statusLabel.setStyle(statusStyle(sighting.getStatus()));
-
-                Label dateLabel = new Label(sighting.getSightedAt());
-                dateLabel.setStyle("-fx-text-fill: gray; -fx-font-size: 11px;");
-
-                HBox topRow = new HBox(10, nameLabel, statusLabel);
-                VBox card = new VBox(4, topRow, dateLabel);
-                card.setStyle("-fx-padding: 8; -fx-border-color: lightgray; -fx-border-radius: 6; -fx-background-radius: 6;");
-
-                setGraphic(card);
+                setGraphic(buildSightingCard(sighting));
                 setText(null);
             }
-        });
+        };
+    }
 
-        //Listener for sightingListView to call showSighting()
-        sightingListView.getSelectionModel()
-                .selectedItemProperty()
-                .addListener((obs, old, selected) -> {
-                    if (selected != null) {
-                        sightingMapController.showSighting(
-                                selected.getLatitude(), selected.getLongitude());
-                    }
-                });
+    private VBox buildSightingCard(Sighting sighting) {
+        String speciesName = speciesService.getSpeciesProfile(sighting.getSpeciesId())
+                .map(Species::getCommonName)
+                .orElse("Unknown species");
+
+        Label nameLabel = new Label(speciesName);
+        nameLabel.setStyle("-fx-font-weight: bold;");
+
+        Label statusLabel = new Label(sighting.getStatus());
+        statusLabel.setStyle(statusStyle(sighting.getStatus()));
+
+        Label dateLabel = new Label(sighting.getSightedAt());
+        dateLabel.setStyle("-fx-text-fill: gray; -fx-font-size: 11px;");
+
+        HBox topRow = new HBox(10, nameLabel, statusLabel);
+        HBox headerRow = new HBox(10, topRow);
+
+        if (sighting.getUserId() == currentUser.getUserId()) {
+            Button deleteButton = new Button("Delete");
+            deleteButton.setStyle("-fx-font-size: 11px; -fx-text-fill: #cc0000;");
+            deleteButton.setOnAction(e -> handleDelete(sighting));
+            headerRow.getChildren().add(deleteButton);
+        }
+
+        VBox card = new VBox(4, headerRow, dateLabel);
+        card.setStyle("-fx-padding: 8; -fx-border-color: lightgray; -fx-border-radius: 6; -fx-background-radius: 6;");
+        return card;
     }
 
     private String statusStyle(String status) {
@@ -106,9 +153,54 @@ public class SightingsController {
         };
     }
 
+    private void setupFilters() {
+        statusFilterBox.getItems().setAll("All statuses", "VERIFIED", "PENDING", "FLAGGED", "REJECTED");
+        statusFilterBox.setValue("All statuses");
+        statusFilterBox.setOnAction(e -> loadSightings());
+
+        speciesFilterBox.getItems().add("All species");
+        for (Species species : speciesService.getAllSpecies()) {
+            speciesFilterBox.getItems().add(species.getCommonName());
+        }
+        speciesFilterBox.setValue("All species");
+        speciesFilterBox.setOnAction(e -> loadSightings());
+    }
+
+    private void handleDelete(Sighting sighting) {
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
+                "Delete this sighting record?", ButtonType.YES, ButtonType.NO);
+        confirm.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.YES) {
+                sightingService.deleteSighting(sighting.getSightingId());
+                loadSightings();
+            }
+        });
+    }
+
     @FXML
     private void handleLogSighting(ActionEvent event) {
-        // TODO: open the log-sighting form
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/log-sighting.fxml"));
+            Parent formRoot = loader.load();
+
+            LogSightingController controller = loader.getController();
+            controller.init(speciesService, sightingService, currentUser.getUserId(), this::showSightingList);
+
+            AnchorPane.setTopAnchor(formRoot, 0.0);
+            AnchorPane.setBottomAnchor(formRoot, 0.0);
+            AnchorPane.setLeftAnchor(formRoot, 0.0);
+            AnchorPane.setRightAnchor(formRoot, 0.0);
+
+            sightingListPane.getChildren().setAll(formRoot);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void showSightingList() {
+        sightingListPane.getChildren().setAll(originalListContent);
+        loadSightings();
     }
 
     @FXML

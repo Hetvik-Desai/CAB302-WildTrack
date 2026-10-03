@@ -11,4 +11,5 @@ public interface SightingDAO {
     List<Sighting> findByUserId(int userId);
     void insert(Sighting sighting);
     void update(Sighting sighting);
+    void delete(int sightingId);
 }

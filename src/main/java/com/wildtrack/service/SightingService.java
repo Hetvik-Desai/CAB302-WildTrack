@@ -46,4 +46,8 @@ public class SightingService {
             throw new IllegalArgumentException("A sighting date must be provided.");
         }
     }
+
+    public void deleteSighting(int sightingId) {
+        sightingDAO.delete(sightingId);
+    }
 }
