@@ -71,10 +71,27 @@ public class SqliteSpeciesDAO implements SpeciesDAO {
         }
     }
 
-    // Not implemented yet - added so the tests can run and fail (red step).
     @Override
     public List<Species> findAllIncludingInactive() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        // No is_active filter on purpose: the duplicate-name check must also see deactivated species
+        String sql = "SELECT species_id, common_name, scientific_name, description, "
+                + "fun_facts, conservation_status, conservation_notes, is_active "
+                + "FROM species ORDER BY common_name";
+
+        List<Species> speciesList = new ArrayList<>();
+
+        try (Connection conn = connectionProvider.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                speciesList.add(mapRowToSpecies(rs));
+            }
+            return speciesList;
+
+        } catch (SQLException e) {
+            throw new DataAccessException("Failed to load all species including inactive", e);
+        }
     }
 
     @Override

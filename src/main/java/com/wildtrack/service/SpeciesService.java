@@ -59,9 +59,9 @@ public class SpeciesService {
     }
 
     // Runs required-field checks, then a case-insensitive duplicate check
-    // against every other existing species, then normalises free-text
-    // fields (trim required names, blank-to-null optional fields)
-    // once validation passes
+// against every other existing species, then normalises free-text
+// fields (trim required names, blank-to-null optional fields)
+// once validation passes
     private void validateSpecies(Species species) {
         if (species == null) throw new IllegalArgumentException("Enter the species details.");
         if (species.getCommonName() == null || species.getCommonName().isBlank())
@@ -71,17 +71,18 @@ public class SpeciesService {
         species.setCommonName(species.getCommonName().trim());
         species.setScientificName(species.getScientificName().trim());
 
-        // Case-insensitive check against every other species for a
-        // matching common or scientific name. existing.getSpeciesId() !=
+        // Case-insensitive check against every other species, including deactivated
+        // ones, for a matching common or scientific name. existing.getSpeciesId() !=
         // species.getSpeciesId() excludes the record being edited from
         // matching itself.
-        for (Species existing : speciesDAO.findAll()) {
+        for (Species existing : speciesDAO.findAllIncludingInactive()) {   // CHANGED: was findAll()
             boolean sameCommonName = existing.getCommonName() != null
                     && existing.getCommonName().equalsIgnoreCase(species.getCommonName());
             boolean sameScientificName = existing.getScientificName() != null
                     && existing.getScientificName().equalsIgnoreCase(species.getScientificName());
             if (existing.getSpeciesId() != species.getSpeciesId() && (sameCommonName || sameScientificName)) {
-                throw new IllegalArgumentException("A species with that common or scientific name already exists.");
+                throw new IllegalArgumentException(   // CHANGED: message
+                        "A species with that common or scientific name already exists (it may be deactivated).");
             }
         }
         species.setDescription(blankToNull(species.getDescription()));
