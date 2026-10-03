@@ -42,7 +42,7 @@ public class MigrationRecordService {
         migrationDAO.delete(migrationId);
     }
 
-    // Runs all business-rule checks in order (null/id checks, latitude/longitude range, date format, sequence order)
+    // Runs all business-rule checks in order (null/id checks, latitude/longitude range, date format, sequence order, active species)
     // (trim date, blank-to-null region/notes) as a side effect once validation passes.
     private void validate(MigrationRecord record, boolean requiresId) {
         if (record == null) throw new IllegalArgumentException("Enter the migration record details.");
@@ -68,6 +68,12 @@ public class MigrationRecordService {
         }
         if (record.getSequenceOrder() != null && record.getSequenceOrder() < 0)
             throw new IllegalArgumentException("Sequence order must be zero or greater.");
+
+        // NEW (US-A11): a migration record must belong to a species that exists and is still active
+        boolean speciesIsActive = migrationDAO.findActiveSpeciesOptions().stream()
+                .anyMatch(option -> option.getSpeciesId() == record.getSpeciesId());
+        if (!speciesIsActive)
+            throw new IllegalArgumentException("That species is inactive or no longer exists. Choose an active species.");
 
         // Reached only if every check above passed: normalise the record
         // in place so the DAO always receives clean data (trimmed date, blank optional fields stored as null rather than "").
