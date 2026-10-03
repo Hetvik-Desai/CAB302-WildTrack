@@ -1,6 +1,7 @@
 package com.wildtrack.service.integrity;
 
 import com.wildtrack.model.User;
+import com.wildtrack.service.AdminGuard;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +21,7 @@ public class DataIntegrityService {
 
     /** Runs every rule in order and returns all problems found. Only an active Admin may run it. */
     public List<IntegrityIssue> runAll(User actingUser) {
-        requireActiveAdmin(actingUser);
+        AdminGuard.requireActiveAdmin(actingUser);
 
         List<IntegrityIssue> issues = new ArrayList<>();
         for (IntegrityRule rule : rules) {
@@ -34,11 +35,5 @@ public class DataIntegrityService {
             }
         }
         return issues;
-    }
-
-    private void requireActiveAdmin(User user) {
-        if (user == null || user.getRole() != User.Role.ADMIN || !user.isActive()) {
-            throw new SecurityException("Only active administrators can run data integrity checks.");
-        }
     }
 }

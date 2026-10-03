@@ -45,23 +45,17 @@ public class SpeciesService {
     }
 
     // Only an active Admin may deactivate a species (US-A04). The check lives in
-// the service so it can be unit tested, not just in the controller.
+    // the service so it can be unit tested, not just in the controller.
     public void deactivateSpecies(User actingUser, int speciesId) {
-        requireActiveAdmin(actingUser);
+        AdminGuard.requireActiveAdmin(actingUser);
         if (speciesId <= 0) throw new IllegalArgumentException("Select a species record to deactivate.");
         speciesDAO.deactivate(speciesId);
     }
 
-    private void requireActiveAdmin(User user) {
-        if (user == null || user.getRole() != User.Role.ADMIN || !user.isActive()) {
-            throw new SecurityException("Only active administrators can manage species.");
-        }
-    }
-
     // Runs required-field checks, then a case-insensitive duplicate check
-// against every other existing species, then normalises free-text
-// fields (trim required names, blank-to-null optional fields)
-// once validation passes
+    // against every other existing species, then normalises free-text
+    // fields (trim required names, blank-to-null optional fields)
+    // once validation passes
     private void validateSpecies(Species species) {
         if (species == null) throw new IllegalArgumentException("Enter the species details.");
         if (species.getCommonName() == null || species.getCommonName().isBlank())
