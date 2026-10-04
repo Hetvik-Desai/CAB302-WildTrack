@@ -119,6 +119,20 @@ public class SqliteSightingDAO implements SightingDAO {
         }
     }
 
+    @Override
+    public void delete(int sightingId) {
+        String sql = "DELETE FROM sightings WHERE sighting_id = ?";
+        try (Connection conn = connectionProvider.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, sightingId);
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new DataAccessException("Failed to delete sighting: " + sightingId, e);
+        }
+    }
+
     private void bindSightingFields(PreparedStatement stmt, Sighting sighting) throws SQLException {
         stmt.setInt(1, sighting.getUserId());
         stmt.setInt(2, sighting.getSpeciesId());

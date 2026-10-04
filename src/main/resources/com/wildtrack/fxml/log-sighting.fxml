@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
+<!--
+  Log a Sighting form (US-E06). Species dropdown is filled from
+  SpeciesService.getAllSpecies() in the controller's init(). New sightings
+  are always saved as PENDING - that's set in SightingService, not here.
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.wildtrack.controller.LogSightingController"
+      spacing="14" style="-fx-background-color: #FEFCF9;">
+    <padding><Insets top="24" right="32" bottom="24" left="32"/></padding>
+
+    <Label text="Log a Sighting" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <VBox spacing="4">
+        <Label text="Species"/>
+        <ComboBox fx:id="speciesComboBox" prefWidth="320"/>
+    </VBox>
+
+    <HBox spacing="16">
+        <VBox spacing="4">
+            <Label text="Latitude"/>
+            <TextField fx:id="latitudeField" promptText="-27.4698" prefWidth="150"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Longitude"/>
+            <TextField fx:id="longitudeField" promptText="153.0251" prefWidth="150"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="4">
+        <Label text="Date sighted"/>
+        <DatePicker fx:id="sightedDatePicker" prefWidth="320"/>
+    </VBox>
+
+    <VBox spacing="4">
+        <Label text="Description"/>
+        <TextArea fx:id="descriptionArea" prefRowCount="4" wrapText="true" prefWidth="420"/>
+    </VBox>
+
+    <HBox spacing="12">
+        <Button text="Submit" onAction="#onSubmit" style="-fx-background-color: #30A7D7; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Cancel" onAction="#onCancel"/>
+    </HBox>
+
+    <Label fx:id="errorLabel" visible="false" wrapText="true" style="-fx-font-size: 13px;"/>
+</VBox>
