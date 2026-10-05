@@ -1,26 +1,174 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!--
-  Placeholder User Profile screen. Design/build-out is a later task -
-  this only exists so the "User Profile" button on explorer/researcher dashboards has
-  somewhere real to go and the Back button returns to the right dashboard.
--->
-
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
 
-<VBox alignment="CENTER" spacing="14"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.wildtrack.controller.UserProfileController"
-      style="-fx-background-color: #0b0d1e;">
-    <padding>
-        <Insets top="40" right="40" bottom="40" left="40"/>
-    </padding>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.wildtrack.controller.UserProfileController"
+            stylesheets="@../css/user-profile.css" styleClass="profile-root">
 
-    <Label fx:id="welcomeLabel" style="-fx-text-fill: #ffffff; -fx-font-size: 18px;"/>
-    <Label text="User Profile - full design coming later." style="-fx-text-fill: #cfd3e6;"/>
+    <top>
+        <BorderPane styleClass="profile-nav">
+            <padding><Insets top="18" right="34" bottom="18" left="34"/></padding>
+            <left>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="&#127758;" styleClass="profile-logo-icon"/>
+                    <Label text="WILDTRACK" styleClass="profile-logo-text"/>
+                    <Label text="Home" styleClass="nav-link-active"/>
+                    <Label text="Map" styleClass="nav-link"/>
+                    <Label text="Migration History" styleClass="nav-link"/>
+                </HBox>
+            </left>
+            <right>
+                <HBox alignment="CENTER_RIGHT" spacing="12">
+                    <StackPane>
+                        <Circle radius="22" styleClass="avatar-circle"/>
+                        <ImageView fitWidth="44" fitHeight="44" preserveRatio="true">
+                            <image><Image url="@../images/earth-img.jpg"/></image>
+                            <clip><Circle radius="22" centerX="22" centerY="22"/></clip>
+                        </ImageView>
+                    </StackPane>
+                    <Label fx:id="roleBadgeLabel" text="Explorer" styleClass="nav-role"/>
+                </HBox>
+            </right>
+        </BorderPane>
+    </top>
 
-    <Hyperlink text="&#8592; Back to Dashboard" onAction="#handleBack"/>
-</VBox>
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="22">
+            <padding><Insets top="44" right="54" bottom="42" left="54"/></padding>
+
+            <VBox maxWidth="930" spacing="8">
+                <Label text="User Profile" styleClass="page-title"/>
+                <Label text="Manage your account information and preferences." styleClass="page-subtitle"/>
+            </VBox>
+
+            <HBox maxWidth="930" alignment="CENTER_LEFT" spacing="28" styleClass="hero-card">
+                <StackPane>
+                    <Circle radius="48" styleClass="large-avatar-circle"/>
+                    <ImageView fitWidth="96" fitHeight="96" preserveRatio="true">
+                        <image><Image url="@../images/earth-img.jpg"/></image>
+                        <clip><Circle radius="48" centerX="48" centerY="48"/></clip>
+                    </ImageView>
+                </StackPane>
+
+                <VBox alignment="CENTER_LEFT" spacing="12">
+                    <Label fx:id="roleNameLabel" text="Explorer" styleClass="role-pill"/>
+                    <Label fx:id="nameLabel" text="Alex Thompson" styleClass="profile-name"/>
+                    <Label fx:id="statusLabel" text="Active account" styleClass="status-text"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+                <Separator orientation="VERTICAL"/>
+
+                <GridPane hgap="48" vgap="14">
+                    <Label text="Member Since" styleClass="detail-title" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label fx:id="memberSinceLabel" text="12 Aug 2024" styleClass="detail-value" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label text="Based in" styleClass="detail-title" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label fx:id="basedInLabel" text="Australia" styleClass="detail-value" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                </GridPane>
+            </HBox>
+
+            <HBox maxWidth="930" spacing="20" alignment="TOP_CENTER">
+                <VBox spacing="18" styleClass="panel-card" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="&#128100;" styleClass="panel-icon"/>
+                        <Label text="Personal Information" styleClass="panel-title"/>
+                    </HBox>
+
+                    <GridPane hgap="18" vgap="12">
+                        <Label text="Full name" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label fx:id="fullNameValueLabel" text="Alex Thompson" styleClass="field-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Email" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="emailLabel" text="email@gmail.com" styleClass="field-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Password" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label fx:id="passwordLabel" text="************" styleClass="field-value" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="Phone" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <Label fx:id="phoneLabel" text="+61 431 123 123" styleClass="field-value" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <Button text="Edit" styleClass="secondary-button"/>
+                </VBox>
+
+                <VBox spacing="18" styleClass="panel-card" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="&#128737;" styleClass="panel-icon"/>
+                        <Label text="Your Role" styleClass="panel-title"/>
+                    </HBox>
+
+                    <HBox spacing="14">
+                        <VBox alignment="CENTER" spacing="10" styleClass="role-card-selected">
+                            <Label text="&#129517;" styleClass="role-card-icon"/>
+                            <Label fx:id="roleCardNameLabel" text="Explorer" styleClass="role-card-title"/>
+                            <Label fx:id="roleDescriptionLabel" text="Explore species, log sightings" wrapText="true" textAlignment="CENTER" styleClass="role-card-copy"/>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10" styleClass="role-card">
+                            <Label text="&#128300;" styleClass="role-card-icon-green"/>
+                            <Label text="Researcher" styleClass="role-card-title"/>
+                            <Label text="Analyse data, compare migration" wrapText="true" textAlignment="CENTER" styleClass="role-card-copy"/>
+                        </VBox>
+                    </HBox>
+
+                    <Button text="Edit" styleClass="secondary-button"/>
+                </VBox>
+            </HBox>
+
+            <VBox maxWidth="930" spacing="16" styleClass="panel-card">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="&#128247;" styleClass="panel-icon"/>
+                    <Label text="Recent Sightings" styleClass="panel-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="View All >" styleClass="view-all"/>
+                </HBox>
+
+                <HBox spacing="18">
+                    <HBox styleClass="sighting-card" spacing="12">
+                        <ImageView fitWidth="92" fitHeight="82" preserveRatio="false">
+                            <image><Image url="@../images/species/humpback-whale.jpg"/></image>
+                        </ImageView>
+                        <VBox alignment="CENTER_LEFT" spacing="6">
+                            <Label text="Humpback Whale" styleClass="sighting-title"/>
+                            <Label text="12 Aug 2026" styleClass="sighting-meta"/>
+                            <Label text="Moreton Bay" styleClass="sighting-meta"/>
+                        </VBox>
+                    </HBox>
+                    <HBox styleClass="sighting-card" spacing="12">
+                        <ImageView fitWidth="92" fitHeight="82" preserveRatio="false">
+                            <image><Image url="@../images/species/loggerhead-turtle.jpg"/></image>
+                        </ImageView>
+                        <VBox alignment="CENTER_LEFT" spacing="6">
+                            <Label text="Loggerhead Turtle" styleClass="sighting-title"/>
+                            <Label text="08 Aug 2026" styleClass="sighting-meta"/>
+                            <Label text="Heron Island" styleClass="sighting-meta"/>
+                        </VBox>
+                    </HBox>
+                    <HBox styleClass="sighting-card" spacing="12">
+                        <ImageView fitWidth="92" fitHeight="82" preserveRatio="false">
+                            <image><Image url="@../images/species/monarch-butterfly.jpg"/></image>
+                        </ImageView>
+                        <VBox alignment="CENTER_LEFT" spacing="6">
+                            <Label text="Monarch Butterfly" styleClass="sighting-title"/>
+                            <Label text="02 Aug 2026" styleClass="sighting-meta"/>
+                            <Label text="Brisbane" styleClass="sighting-meta"/>
+                        </VBox>
+                    </HBox>
+                </HBox>
+            </VBox>
+
+            <HBox maxWidth="930" alignment="CENTER_LEFT">
+                <Button text="Back to Dashboard" onAction="#handleBack" styleClass="primary-button"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
