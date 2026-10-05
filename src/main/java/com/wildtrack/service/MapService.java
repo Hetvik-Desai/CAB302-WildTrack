@@ -57,7 +57,7 @@ public class MapService {
         return regions;
     }
 
-    // Returns species that have at least one record in the given region.
+    // Returns species that have at least one record in the region.
     // `break` stops checking a species remaining records once one match is found,
     // since we only need to know it qualifies, not how many times.
     public List<MigrationRecordDAO.SpeciesOption> getSpeciesInRegion(String region) {

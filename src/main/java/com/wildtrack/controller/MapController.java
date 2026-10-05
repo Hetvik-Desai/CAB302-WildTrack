@@ -7,6 +7,7 @@ import javafx.concurrent.Worker;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -22,24 +23,27 @@ import javafx.scene.control.ComboBox;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.TreeSet;
+
+import javafx.scene.control.Button;
+import javafx.scene.control.ScrollPane;
 
 public class MapController {
 
-    @FXML
-    private WebView webView;
-
-    @FXML
-    private ComboBox<MigrationRecordDAO.SpeciesOption> speciesSelector;
-
-    @FXML
-    private Label errorLabel;
-
+    @FXML private WebView webView;
+    @FXML private ComboBox<MigrationRecordDAO.SpeciesOption> speciesSelector;
+    @FXML private Label errorLabel;
     @FXML private TextField searchField;
-
     @FXML private ComboBox<String> regionSelector;
-
     @FXML private CheckBox hideFilterBox;
+
+    //Right panel
     @FXML private VBox filterPanel;
+
+    //left panel
+    @FXML private VBox routePanel;
+    //Box inside left panel
+    @FXML private VBox routeList;
 
     private final List<MigrationRecordDAO.SpeciesOption> allSpecies = new ArrayList<>();
 
@@ -88,9 +92,8 @@ public class MapController {
                             engine.executeScript("clearMarkers();");
                         } else {
                             errorLabel.setText("");
-                            engine.executeScript("clearMarkers();");
-                            engine.executeScript("clearRoute();");
                             showRoute(selected.getSpeciesId());
+                            addRouteToList(selected);
                         }
                     }
                 });
@@ -105,6 +108,7 @@ public class MapController {
                     } else {
                         speciesSelector.getItems().addAll(mapService.getSpeciesInRegion(region));
                     }
+
                 });
             }});
         //HTML connector, triggers the above listener
@@ -117,6 +121,7 @@ public class MapController {
     @FXML
     private void toggleFilterVis() {
         filterPanel.setVisible(!hideFilterBox.isSelected());
+        updateRoutePanelVis();
     }
 
     private void showRoute(int speciesId) {
@@ -132,8 +137,8 @@ public class MapController {
             int year = r.getParsedDate().getYear();
 
             //A new year is a separate journey, so draw the previous one first
-            if(currentYear != -1 && year != currentYear) {
-                engine.executeScript("drawRoute();");
+            if (currentYear != -1 && year != currentYear) {
+                engine.executeScript("drawRoute('" + speciesId + "-" + currentYear + "');");
             }
 
             currentYear = year;
@@ -141,13 +146,15 @@ public class MapController {
             //Adds routes and markers
             engine.executeScript(String.format("addRoutePoint(%f, %f);",
                     r.getLatitude(), r.getLongitude()));
-            engine.executeScript(String.format("addMarker(%d, %f, %f, '%s');",
-                    r.getSpeciesId(), r.getLatitude(), r.getLongitude(),
-                    "Species " + r.getSpeciesId()));
+            engine.executeScript(String.format("addMarker('%d-%d', %f, %f, '%s');",
+                    speciesId, year, r.getLatitude(), r.getLongitude(),
+                    "Species " + speciesId));
         }
 
         //draw line
-        engine.executeScript("drawRoute();");
+        if (currentYear != -1) {
+            engine.executeScript("drawRoute('" + speciesId + "-" + currentYear + "');");
+        }
     }
 
     /** Routes back to whichever dashboard the user came from - both Explorer and Researcher can reach the map now. */
@@ -196,4 +203,80 @@ public class MapController {
         }
         return null;
     }
+
+    @FXML
+    private void clearAllRoutes() {
+        WebEngine engine = webView.getEngine();
+
+        engine.executeScript("clearMarkers();");
+        engine.executeScript("clearRoute();");
+        routeList.getChildren().clear();
+        errorLabel.setText("");
+        updateRoutePanelVis();
+    }
+
+    //Creates labels, guards duplicate records
+    //Button that calls removeYear
+    private void addRouteToList(MigrationRecordDAO.SpeciesOption species) {
+        for (Node node : routeList.getChildren()) {
+            if (species.getSpeciesId() == (int) node.getUserData()) {
+                return;
+            }
+        }
+
+        VBox speciesBox = new VBox(4);
+        speciesBox.setUserData(species.getSpeciesId());
+
+        Label header = new Label(species.getCommonName());
+        header.setStyle("-fx-font-weight: bold;");
+        speciesBox.getChildren().add(header);
+
+        for (Integer year : yearsFor(species.getSpeciesId())) {
+            Button yearEntry = new Button(year + " ✕");
+            yearEntry.setMaxWidth(Double.MAX_VALUE);
+            yearEntry.setAlignment(Pos.CENTER_LEFT);
+            yearEntry.setStyle("-fx-background-color: transparent; -fx-cursor: hand;");
+            yearEntry.setOnAction(e ->
+                removeYear(speciesBox, yearEntry, species.getSpeciesId(), year));
+            speciesBox.getChildren().add(yearEntry);
+        }
+
+        routeList.getChildren().add(speciesBox);
+        updateRoutePanelVis();
+    }
+
+    //Removes the years line, markers, and button
+    private void removeYear(VBox speciesBox, Button entry, int speciesId, int year) {
+        speciesBox.getChildren().remove(entry);
+        String key = speciesId + "-" + year;
+        webView.getEngine().executeScript("removeRoute('" + key + "');");
+        webView.getEngine().executeScript("removeMarkers('" + key + "');");
+
+        // only the header label left means every year is gone
+        if (speciesBox.getChildren().size() == 1) {
+            routeList.getChildren().remove(speciesBox);
+        }
+        updateRoutePanelVis();
+    }
+
+
+    //Searches for records lying in each year and compiles
+    private List<Integer> yearsFor(int speciesId) {
+        TreeSet<Integer> years = new TreeSet<>();
+        for (MigrationRecord r : mapService.getRouteForSpecies(speciesId)) {
+            if (r.getParsedDate() != null) {
+                years.add(r.getParsedDate().getYear());
+            }
+        }
+        return new ArrayList<>(years);
+    }
+
+    //Panel is shown when there is something in it
+    private void updateRoutePanelVis() {
+        boolean hasRoutes = !routeList.getChildren().isEmpty();
+        routePanel.setVisible(hasRoutes && !hideFilterBox.isSelected());
+    }
+
 }
+
+
