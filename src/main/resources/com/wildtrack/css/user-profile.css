@@ -1,0 +1,206 @@
+.profile-root {
+    -fx-background-color: #f7f6f3;
+    -fx-font-family: "Inter", "Arial", sans-serif;
+}
+
+.profile-nav {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #e4e1dc transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.profile-logo-icon {
+    -fx-font-size: 26px;
+}
+
+.profile-logo-text {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #191919;
+}
+
+.nav-link-active,
+.nav-link {
+    -fx-font-size: 14px;
+    -fx-padding: 0 8 0 22;
+}
+
+.nav-link-active {
+    -fx-text-fill: #191919;
+}
+
+.nav-link {
+    -fx-text-fill: #8a8782;
+}
+
+.avatar-circle,
+.large-avatar-circle {
+    -fx-fill: #d7f1fb;
+}
+
+.nav-role {
+    -fx-font-size: 13px;
+    -fx-text-fill: #424752;
+}
+
+.page-title {
+    -fx-font-size: 29px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a1a1a;
+}
+
+.page-subtitle,
+.status-text,
+.detail-value,
+.field-value,
+.role-card-copy,
+.sighting-meta {
+    -fx-text-fill: #6d6a66;
+}
+
+.page-subtitle {
+    -fx-font-size: 16px;
+}
+
+.hero-card,
+.panel-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cfcac3;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.hero-card {
+    -fx-padding: 26 46 26 46;
+}
+
+.panel-card {
+    -fx-padding: 18;
+}
+
+.profile-name {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #171717;
+}
+
+.role-pill {
+    -fx-background-color: #bdefff;
+    -fx-background-radius: 18;
+    -fx-padding: 5 18 5 18;
+    -fx-text-fill: #31515c;
+    -fx-font-size: 14px;
+}
+
+.detail-title,
+.field-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #242424;
+}
+
+.detail-value,
+.field-value {
+    -fx-font-size: 14px;
+}
+
+.panel-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #171717;
+}
+
+.panel-icon {
+    -fx-font-size: 24px;
+}
+
+.secondary-button,
+.primary-button {
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+}
+
+.secondary-button {
+    -fx-background-color: #c4c4c4;
+    -fx-text-fill: #1d1d1d;
+    -fx-padding: 8 28 8 28;
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.primary-button {
+    -fx-background-color: #2e6da4;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 10 18 10 18;
+}
+
+.role-card-selected,
+.role-card {
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 18;
+    -fx-min-width: 160;
+    -fx-min-height: 132;
+}
+
+.role-card-selected {
+    -fx-background-color: #eefbff;
+    -fx-border-color: #20a7df;
+    -fx-border-width: 2;
+}
+
+.role-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #bfbfbf;
+    -fx-border-width: 2;
+}
+
+.role-card-icon,
+.role-card-icon-green {
+    -fx-font-size: 28px;
+    -fx-background-radius: 24;
+    -fx-padding: 10;
+}
+
+.role-card-icon {
+    -fx-background-color: #bdefff;
+}
+
+.role-card-icon-green {
+    -fx-background-color: #aef4b7;
+}
+
+.role-card-title,
+.sighting-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.role-card-title {
+    -fx-font-size: 15px;
+}
+
+.role-card-copy {
+    -fx-font-size: 14px;
+}
+
+.view-all {
+    -fx-font-size: 15px;
+    -fx-text-fill: #111111;
+}
+
+.sighting-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1ccc5;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 0 12 0 0;
+    -fx-min-width: 272;
+}
+
+.sighting-title {
+    -fx-font-size: 15px;
+}
+
+.sighting-meta {
+    -fx-font-size: 14px;
+}
