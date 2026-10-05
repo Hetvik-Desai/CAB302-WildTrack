@@ -172,7 +172,14 @@ INSERT INTO sightings (sighting_id, user_id, species_id, latitude, longitude, si
 (4,4,3,21.30,-157.85,'05-07-2024','Humpback breaching repeatedly close to shore.','VERIFIED'),
 (5,4,5,46.80,-100.78,'03-12-2024','Possible Snowy Owl sighting, distant and partially obscured.','FLAGGED'),
 (6,4,2,19.70,-100.20,'30-11-2024','Photo submitted of what looks like a moth, not a Monarch.','REJECTED'),
-(7,6,1,78.30,15.70,'25-06-2024','Old account, sighting logged before it was deactivated.','PENDING');
+(7,6,1,78.30,15.70,'25-06-2024','Old account, sighting logged before it was deactivated.','PENDING'),
+
+-- Sprint 5 moderation demo: five extra items for a fuller Admin queue.
+(8,3,1,77.95,16.10,'14-06-2025','Arctic Terns observed circling above a coastal survey station.','PENDING'),
+(9,4,2,34.95,-98.10,'18-09-2025','Monarch cluster reported beside a highway rest area.','PENDING'),
+(10,3,3,20.85,-156.75,'22-07-2025','Single Humpback whale seen travelling north offshore.','PENDING'),
+(11,4,4,45.10,-110.80,'02-10-2025','Grey Wolf tracks and a brief visual observation near a trail.','PENDING'),
+(12,3,5,47.20,-101.30,'12-12-2025','Snowy Owl observed on a fence line at dusk.','PENDING');
 
 -- ---------------------------------------------------------------------
 -- reports
@@ -187,6 +194,19 @@ INSERT INTO reports (sighting_id, reported_by_user_id, reason, status, resolutio
 (5,NULL,'Distance and image quality make species identification unreliable.','OPEN',NULL,
  NULL,NULL),
 (2,4,'Location seems inconsistent with known Monarch corridor for this date.','OPEN',NULL,
+ NULL,NULL),
+
+-- One open report per Sprint 5 demo sighting. These make it possible to
+-- demonstrate both dismissing a report and rejecting the reported content.
+(8,4,'Coordinates should be checked against the coastal survey log.','OPEN',NULL,
+ NULL,NULL),
+(9,3,'The report may be a different butterfly species.','OPEN',NULL,
+ NULL,NULL),
+(10,NULL,'The observation needs confirmation before being verified.','OPEN',NULL,
+ NULL,NULL),
+(11,3,'Reported location may be outside the usual pack range.','OPEN',NULL,
+ NULL,NULL),
+(12,4,'Photo quality is too low to confirm the species.','OPEN',NULL,
  NULL,NULL);
 
 
