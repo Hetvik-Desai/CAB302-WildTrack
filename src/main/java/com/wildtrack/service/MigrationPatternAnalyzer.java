@@ -3,6 +3,7 @@ package com.wildtrack.service;
 import com.wildtrack.model.MigrationAlert;
 import com.wildtrack.model.MigrationAlert.AlertType;
 import com.wildtrack.model.MigrationRecord;
+import com.wildtrack.model.Sighting;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -63,6 +64,23 @@ public class MigrationPatternAnalyzer {
         }
 
         return alerts;
+    }
+
+    /**
+     * Runs the normal migration-pattern analysis over citizen sighting data.
+     *
+     * US-A10 requires flagged/rejected sightings to be handled appropriately, so
+     * only VERIFIED sightings are converted into analysis records. The original
+     * sighting rows remain unchanged; this method just filters out unreliable
+     * data before it can create false timing or route alerts.
+     */
+    public List<MigrationAlert> analyzeSightings(int speciesId, String speciesName, List<Sighting> sightings) {
+        List<MigrationRecord> verifiedRecords = sightings.stream()
+                .filter(sighting -> "VERIFIED".equals(sighting.getStatus()))
+                .map(this::toMigrationRecord)
+                .toList();
+
+        return analyze(speciesId, speciesName, verifiedRecords);
     }
 
     // =====================================================================
@@ -171,5 +189,18 @@ public class MigrationPatternAnalyzer {
             byYear.computeIfAbsent(year, k -> new ArrayList<>()).add(record);
         }
         return byYear;
+    }
+
+    /**
+     * Adapts a verified sighting to the smaller migration-record shape that the
+     * existing analyzer already understands: date plus latitude/longitude.
+     */
+    private MigrationRecord toMigrationRecord(Sighting sighting) {
+        MigrationRecord record = new MigrationRecord();
+        record.setSpeciesId(sighting.getSpeciesId());
+        record.setLatitude(sighting.getLatitude());
+        record.setLongitude(sighting.getLongitude());
+        record.setRecordDate(sighting.getSightedAt());
+        return record;
     }
 }

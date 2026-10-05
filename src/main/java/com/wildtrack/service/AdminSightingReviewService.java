@@ -70,6 +70,23 @@ public class AdminSightingReviewService {
         sightingDAO.update(sighting);
     }
 
+    /**
+     * Marks one unreliable sighting as flagged while keeping the row available
+     * for later review. This story-level method keeps the controller readable
+     * and makes US-A10's "flag" action explicit in tests and UI code.
+     */
+    public void flagSighting(User adminUser, int sightingId) {
+        assignModerationStatus(adminUser, sightingId, "FLAGGED");
+    }
+
+    /**
+     * Marks one unreliable sighting as rejected. Rejected sightings stay stored
+     * for audit/history purposes, but analysis code can exclude them by status.
+     */
+    public void rejectSighting(User adminUser, int sightingId) {
+        assignModerationStatus(adminUser, sightingId, "REJECTED");
+    }
+
     private SightingReviewItem toReviewItem(Sighting sighting) {
         return new SightingReviewItem(
                 sighting.getSightingId(),
