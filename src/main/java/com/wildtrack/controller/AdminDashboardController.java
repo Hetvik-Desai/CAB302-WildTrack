@@ -84,13 +84,23 @@ public class AdminDashboardController {
     }
 
     @FXML
-    private void handleContentManagement() {
+    private void handleContentManagement(ActionEvent event) {
         if (!isAdmin()) {
             statusLabel.setText(dashboardService.checkAccess(currentUser).message);
             return;
         }
 
-        statusLabel.setText("Content management is coming soon.");
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/wildtrack/fxml/content-moderation.fxml"));
+            Parent root = loader.load();
+
+            ContentModerationController controller = loader.getController();
+            controller.setCurrentUser(currentUser);
+            navigateTo(event, root, "WildTrack - Content moderation");
+        } catch (IOException | SecurityException e) {
+            statusLabel.setText("Unable to open content moderation. Please try again later.");
+        }
     }
 
     @FXML
