@@ -1,8 +1,8 @@
 package com.wildtrack.controller;
+import com.wildtrack.model.MigrationRecord;
 import org.junit.jupiter.api.Test;
 import java.util.Collections;
 import static org.junit.jupiter.api.Assertions.*;
-
 class MapControllerTest {
 
     @Test
@@ -10,4 +10,5 @@ class MapControllerTest {
         String error = MapController.errorMessage(Collections.emptyList());
         assertNotNull(error);
     }
+
 }

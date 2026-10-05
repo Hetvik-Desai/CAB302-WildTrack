@@ -9,6 +9,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ScrollPane?>
 <StackPane xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"
            fx:controller="com.wildtrack.controller.MapController">
@@ -52,6 +53,21 @@
         <StackPane.margin><Insets bottom="12" right="12"/></StackPane.margin>
 
     </CheckBox>
+
+    <!-- Route panel for selecting individual routes by year -->
+    <VBox fx:id="routePanel"
+    maxWidth="100" maxHeight="300" visible="false"
+    StackPane.alignment="CENTER_LEFT"
+    >
+    <StackPane.margin><Insets left="16"/></StackPane.margin>
+    <ScrollPane fitToWidth="true" maxHeight="300"
+                style="-fx-background-color: #ffffff; -fx-background-radius: 6;">
+        <VBox fx:id="routeList" spacing="6">
+            <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+        </VBox>
+    </ScrollPane>
+
+    </VBox>
 
     <Label fx:id="errorLabel" text="" />
 
