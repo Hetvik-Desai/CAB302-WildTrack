@@ -18,6 +18,12 @@ public class GlobeView {
     private final Rotate rotateX = new Rotate(0, Rotate.X_AXIS);
     private final Rotate rotateY =new Rotate(0, Rotate.Y_AXIS);
 
+    /**
+     * A rotatable and zoomable 3D globe built from a textured JavaFX sphere.
+     * Markers are placed by converting latitude and longitude to a point on the
+     * sphere's surface, and are added to the same group as the globe so they
+     * rotate with it.
+     */
     public GlobeView() {
         Sphere sphere = prepGlobe();
 
@@ -62,11 +68,24 @@ public class GlobeView {
         });
     }
 
-    //Allows container to be accessed in SightingMapController
+    /**
+     * Exposes the globe's root node so it can be added to a screen.
+     *
+     * @return the container holding the 3D subscene
+     */
     public Parent getView() {
         return container;
     }
 
+    /**
+     * Places a marker on the globe at the given coordinates.
+     * The vertical position is derived linearly from latitude rather than
+     * using geometry. Using geometric positioning instead made markers
+     * drift.
+     *
+     * @param lat latitude in degrees, -90 to 90
+     * @param lon longitude in degrees, -180 to 180
+     */
     public void showSighting(double lat, double lon) {
         //Derives marker lat by linear
         double y = -RADIUS * (lat / 90.0);
@@ -93,7 +112,9 @@ public class GlobeView {
         return sphere;
     }
 
-    //Clears all markers
+    /**
+     * Removes every marker from the globe, leaving the sphere itself.
+     */
     public void clearMarkers() {
         globeGroup.getChildren().removeIf(n -> n instanceof Sphere s && s.getRadius() < RADIUS);
     }

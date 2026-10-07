@@ -24,10 +24,15 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeSet;
-
 import javafx.scene.control.Button;
-import javafx.scene.control.ScrollPane;
 
+
+/**
+ * Controller for the migration map screen.
+ * Loads a Leaflet map into a {@link javafx.scene.web.WebView} and drives it by
+ * running JavaScript from Java. Species can be searched, filtered by region,
+ * and their routes added to or removed from the map one year at a time.
+ */
 public class MapController {
 
     @FXML private WebView webView;
@@ -58,6 +63,10 @@ public class MapController {
         this.currentUser = user;
     }
 
+    /**
+     * Wires up the map when the Leaflet page has finished loading.
+     * The listener is needed because the JavaScript functions will not exist until the page has finished loading.
+     */
     @FXML
     public void initialize() {
         //WebEngine, used to load pages and run javascript against
