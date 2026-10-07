@@ -101,7 +101,7 @@ public class MapController {
                             engine.executeScript("clearMarkers();");
                         } else {
                             errorLabel.setText("");
-                            showRoute(selected.getSpeciesId());
+                            showRoute(selected);
                             addRouteToList(selected);
                         }
                     }
@@ -133,7 +133,8 @@ public class MapController {
         updateRoutePanelVis();
     }
 
-    private void showRoute(int speciesId) {
+    private void showRoute(MigrationRecordDAO.SpeciesOption species) {
+        int speciesId = species.getSpeciesId();
         WebEngine engine = webView.getEngine();
         int currentYear = -1;
 
@@ -155,9 +156,15 @@ public class MapController {
             //Adds routes and markers
             engine.executeScript(String.format("addRoutePoint(%f, %f);",
                     r.getLatitude(), r.getLongitude()));
-            engine.executeScript(String.format("addMarker('%d-%d', %f, %f, '%s');",
-                    speciesId, year, r.getLatitude(), r.getLongitude(),
-                    "Species " + speciesId));
+            engine.executeScript(String.format("addMarker('%d-%d', %f, %f, '%s', '%s');",
+                    speciesId,
+                    year,
+                    r.getLatitude(),
+                    r.getLongitude(),
+                    species.getCommonName(),
+                    r.getParsedDate()
+
+            ));
         }
 
         //draw line
