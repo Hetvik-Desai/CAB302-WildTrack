@@ -30,7 +30,7 @@
             "<br>Date: " + date +
             "<br>Lat:" + lat +
             "<br>Lon:" + lon;
-        var marker = L.marker([lat, lon]).bindPopup(content).addTo(window.map);
+        var marker = L.marker([lat, lon]).bindTooltip(content).addTo(window.map);
         if (!routeMarkers[key]) routeMarkers[key] = [];
         routeMarkers[key].push(marker);
     }
