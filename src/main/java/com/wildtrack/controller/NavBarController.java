@@ -1,0 +1,107 @@
+package com.wildtrack.controller;
+
+import com.wildtrack.model.User;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import com.wildtrack.dao.SqliteSightingDAO;
+import com.wildtrack.dao.SqliteSpeciesDAO;
+import com.wildtrack.database.DatabaseConnection;
+import com.wildtrack.service.SightingService;
+import com.wildtrack.service.SpeciesService;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import java.io.IOException;
+
+/**
+ * Controller for the shared top navigation bar (nav-bar.fxml).
+ * Shows the menu items that match the logged-in user's role and highlights
+ * the page the user is currently on.
+ */
+public class NavBarController {
+
+    @FXML
+    private HBox navBox;
+    @FXML
+    private Label roleLabel;
+
+    private User currentUser;
+
+    /**
+     * Fills in the role name and the role's menu, highlighting activePage.
+     */
+    public void setUser(User user, String activePage) {
+        this.currentUser = user;
+        String role = user.getRole().name();
+        roleLabel.setText(role.charAt(0) + role.substring(1).toLowerCase());
+        roleLabel.setOnMouseClicked(event -> open("Profile"));
+
+        navBox.getChildren().clear();
+        switch (user.getRole()) {
+            case EXPLORER -> addLinks(activePage, "Map", "Species", "Sightings");
+            case RESEARCHER -> addLinks(activePage, "Map", "Migration History", "Tools", "Sightings", "Species");
+            default -> addLinks(activePage, "Home");
+        }
+    }
+
+    private void addLinks(String activePage, String... names) {
+        for (String name : names) {
+            Label link = new Label(name);
+            link.getStyleClass().add("app-nav-link");
+            if (name.equals(activePage)) {
+                link.getStyleClass().add("app-nav-link-active");
+            } else {
+                link.setOnMouseClicked(event -> open(name));
+            }
+            navBox.getChildren().add(link);
+        }
+    }
+
+    /**
+     * Opens the screen that matches a nav link.
+     */
+    private void open(String page) {
+        String fxml = switch (page) {
+            case "Map" -> "map.fxml";
+            case "Migration History" -> "Timeline.fxml";
+            case "Tools" -> "researcher-tools.fxml";
+            case "Sightings" -> "Sightings.fxml";
+            case "Species" -> "species-list-view.fxml";
+            case "Profile" -> "user-profile.fxml";
+            default -> null;
+        };
+        if (fxml == null) {
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/" + fxml));
+            Parent root = loader.load();
+
+            Object controller = loader.getController();
+            if (controller instanceof MapController c) {
+                c.setUser(currentUser);
+            } else if (controller instanceof TimelineController c) {
+                c.setUser(currentUser);
+            } else if (controller instanceof ResearcherToolsController c) {
+                c.setCurrentUser(currentUser);
+            } else if (controller instanceof SightingsController c) {
+                c.init(new SightingService(new SqliteSightingDAO(DatabaseConnection.getInstance())), currentUser);
+            } else if (controller instanceof SpeciesListController c) {
+                c.init(new SpeciesService(new SqliteSpeciesDAO(DatabaseConnection.getInstance())), currentUser);
+            } else if (controller instanceof UserProfileController c) {
+                c.setUser(currentUser);
+            }
+
+            Stage stage = (Stage) navBox.getScene().getWindow();
+            stage.setScene(new Scene(root, 900, 600));
+            stage.setTitle("WildTrack - " + page);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+}

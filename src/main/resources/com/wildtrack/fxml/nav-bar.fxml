@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.shape.Circle?>
+
+<!-- Shared top navigation bar. Menu items and role label are filled in by NavBarController. -->
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.wildtrack.controller.NavBarController"
+      stylesheets="@../css/nav-bar.css"
+      alignment="CENTER_LEFT" spacing="24" styleClass="app-nav-bar">
+    <padding><Insets top="16" right="32" bottom="16" left="32"/></padding>
+
+    <Label text="&#127758;" styleClass="app-nav-logo-icon"/>
+    <Label text="WILDTRACK" styleClass="app-nav-logo-text"/>
+    <HBox fx:id="navBox" alignment="CENTER_LEFT" spacing="24"/>
+
+    <Region HBox.hgrow="ALWAYS"/>
+
+    <!-- Same earth image for every user (there is no per-user photo in the database). -->
+    <ImageView fitWidth="28" fitHeight="28" preserveRatio="true">
+        <image>
+            <Image url="@../images/earth-img.jpg"/>
+        </image>
+        <clip>
+            <Circle centerX="14" centerY="14" radius="14"/>
+        </clip>
+    </ImageView>
+    <Label fx:id="roleLabel" styleClass="app-nav-role"/>
+</HBox>

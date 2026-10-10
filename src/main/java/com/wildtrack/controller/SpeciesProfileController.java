@@ -18,6 +18,9 @@ import java.util.Optional;
 public class SpeciesProfileController {
 
     @FXML
+    private NavBarController navBarController;
+
+    @FXML
     private Label commonNameLabel;
 
     @FXML
@@ -47,6 +50,7 @@ public class SpeciesProfileController {
     public void init(SpeciesService speciesService, User currentUser, int speciesId) {
         this.speciesService = speciesService;
         this.currentUser = currentUser;
+        navBarController.setUser(currentUser, "Species");
         loadSpecies(speciesId);
     }
 

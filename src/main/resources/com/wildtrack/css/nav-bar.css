@@ -1,0 +1,39 @@
+/*
+ * Stylesheet for nav-bar.fxml (shared top navigation bar).
+ * Values match the nav bar in login.css so every screen looks the same.
+ */
+.app-nav-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E5E5E5 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.app-nav-logo-icon {
+    -fx-font-size: 20px;
+}
+
+.app-nav-logo-text {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.app-nav-link {
+    -fx-font-size: 13px;
+    -fx-text-fill: #666666;
+    -fx-cursor: hand;
+}
+
+.app-nav-link-active {
+    -fx-text-fill: #1D6FA5;
+    -fx-font-weight: bold;
+}
+
+.app-nav-avatar {
+    -fx-font-size: 20px;
+}
+
+.app-nav-role {
+    -fx-font-size: 13px;
+    -fx-text-fill: #111111;
+}

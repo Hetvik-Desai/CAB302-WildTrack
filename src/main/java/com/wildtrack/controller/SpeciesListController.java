@@ -32,12 +32,16 @@ public class SpeciesListController {
     @FXML
     private Button backButton;
 
+    @FXML
+    private NavBarController navBarController;
+
     private SpeciesService speciesService;
     private User currentUser;
 
     public void init(SpeciesService speciesService, User currentUser) {
         this.speciesService = speciesService;
         this.currentUser = currentUser;
+        navBarController.setUser(currentUser, "Species");
         loadSpeciesCards();
     }
 
