@@ -15,6 +15,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;
+import javafx.scene.Node;
+import javafx.scene.image.ImageView;
 
 /**
  * Controller for the shared top navigation bar (nav-bar.fxml).
@@ -23,10 +25,10 @@ import java.io.IOException;
  */
 public class NavBarController {
 
-    @FXML
-    private HBox navBox;
-    @FXML
-    private Label roleLabel;
+    @FXML private HBox navBox;
+    @FXML private Label roleLabel;
+    @FXML private ImageView avatarView;
+    @FXML private HBox guestBox;
 
     private User currentUser;
 
@@ -35,6 +37,9 @@ public class NavBarController {
      */
     public void setUser(User user, String activePage) {
         this.currentUser = user;
+        show(avatarView, true);
+        show(roleLabel, true);
+        show(guestBox, false);
         String role = user.getRole().name();
         roleLabel.setText(role.charAt(0) + role.substring(1).toLowerCase());
         roleLabel.setOnMouseClicked(event -> open("Profile"));
@@ -102,6 +107,17 @@ public class NavBarController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
 
+    public void showGuest() {
+        navBox.getChildren().clear();
+        show(avatarView, false);
+        show(roleLabel, false);
+        show(guestBox, true);
+    }
+
+    private void show(Node node, boolean visible) {
+        node.setVisible(visible);
+        node.setManaged(visible);
     }
 }

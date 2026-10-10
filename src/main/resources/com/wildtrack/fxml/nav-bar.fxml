@@ -7,6 +7,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.control.Button?>
 
 <!-- Shared top navigation bar. Menu items and role label are filled in by NavBarController. -->
 <HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
@@ -22,7 +23,7 @@
     <Region HBox.hgrow="ALWAYS"/>
 
     <!-- Same earth image for every user (there is no per-user photo in the database). -->
-    <ImageView fitWidth="28" fitHeight="28" preserveRatio="true">
+    <ImageView fx:id="avatarView" fitWidth="28" fitHeight="28" preserveRatio="true">
         <image>
             <Image url="@../images/earth-img.jpg"/>
         </image>
@@ -31,4 +32,10 @@
         </clip>
     </ImageView>
     <Label fx:id="roleLabel" styleClass="app-nav-role"/>
+
+    <HBox fx:id="guestBox" spacing="8" visible="false" managed="false">
+        <Button text="Log in" styleClass="btn-outline"/>
+        <Button text="Sign up" styleClass="btn-solid"/>
+    </HBox>
+
 </HBox>
