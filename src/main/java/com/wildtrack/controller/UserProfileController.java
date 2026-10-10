@@ -28,7 +28,7 @@ public class UserProfileController {
     @FXML private Label emailLabel;
     @FXML private Label passwordLabel;
     @FXML private Label phoneLabel;
-    @FXML private Label roleBadgeLabel;
+    @FXML private NavBarController navBarController;
     @FXML private Label roleNameLabel;
     @FXML private Label roleCardNameLabel;
     @FXML private Label roleDescriptionLabel;
@@ -48,7 +48,7 @@ public class UserProfileController {
         emailLabel.setText(summary.email());
         passwordLabel.setText(summary.maskedPassword());
         phoneLabel.setText(summary.phone());
-        roleBadgeLabel.setText(summary.roleLabel());
+        navBarController.setUser(user, "Profile");
         roleNameLabel.setText(summary.roleLabel());
         roleCardNameLabel.setText(summary.roleLabel());
         roleDescriptionLabel.setText(summary.roleDescription());

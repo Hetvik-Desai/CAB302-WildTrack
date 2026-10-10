@@ -19,30 +19,7 @@
             stylesheets="@../css/user-profile.css" styleClass="profile-root">
 
     <top>
-        <BorderPane styleClass="profile-nav">
-            <padding><Insets top="18" right="34" bottom="18" left="34"/></padding>
-            <left>
-                <HBox alignment="CENTER_LEFT" spacing="10">
-                    <Label text="&#127758;" styleClass="profile-logo-icon"/>
-                    <Label text="WILDTRACK" styleClass="profile-logo-text"/>
-                    <Label text="Home" styleClass="nav-link-active"/>
-                    <Label text="Map" styleClass="nav-link"/>
-                    <Label text="Migration History" styleClass="nav-link"/>
-                </HBox>
-            </left>
-            <right>
-                <HBox alignment="CENTER_RIGHT" spacing="12">
-                    <StackPane>
-                        <Circle radius="22" styleClass="avatar-circle"/>
-                        <ImageView fitWidth="44" fitHeight="44" preserveRatio="true">
-                            <image><Image url="@../images/earth-img.jpg"/></image>
-                            <clip><Circle radius="22" centerX="22" centerY="22"/></clip>
-                        </ImageView>
-                    </StackPane>
-                    <Label fx:id="roleBadgeLabel" text="Explorer" styleClass="nav-role"/>
-                </HBox>
-            </right>
-        </BorderPane>
+        <fx:include fx:id="navBar" source="nav-bar.fxml"/>
     </top>
 
     <center>
