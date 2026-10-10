@@ -28,20 +28,7 @@
          aren't routed to anything since we're already on the login screen -->
 
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="24" styleClass="nav-bar">
-            <padding><Insets top="16" right="32" bottom="16" left="32"/></padding>
-
-            <Label text="&#127758;" styleClass="logo-icon"/>
-            <Label text="WILDTRACK" styleClass="logo-text"/>
-            <Label text="Home" styleClass="nav-link"/>
-            <Label text="Map" styleClass="nav-link"/>
-            <Label text="Migration History" styleClass="nav-link"/>
-
-            <Region HBox.hgrow="ALWAYS"/>
-
-            <Button text="Log in" styleClass="btn-outline"/>
-            <Button text="Sign up" styleClass="btn-solid"/>
-        </HBox>
+        <fx:include fx:id="navBar" source="nav-bar.fxml"/>
     </top>
 
     <center>
