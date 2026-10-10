@@ -16,7 +16,8 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.wildtrack.controller.UserProfileController"
-            stylesheets="@../css/user-profile.css" styleClass="profile-root">
+            stylesheets="@../css/user-profile.css" styleClass="profile-root"
+            minWidth="0">
 
     <top>
         <fx:include fx:id="navBar" source="nav-bar.fxml"/>
@@ -24,7 +25,7 @@
 
     <center>
         <VBox alignment="TOP_CENTER" spacing="22">
-            <padding><Insets top="44" right="54" bottom="42" left="54"/></padding>
+            <padding><Insets top="44" right="24" bottom="42" left="24"/></padding>
 
             <VBox maxWidth="930" spacing="8">
                 <Label text="User Profile" styleClass="page-title"/>
