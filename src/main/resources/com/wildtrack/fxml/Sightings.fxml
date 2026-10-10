@@ -17,17 +17,23 @@
             fx:controller="com.wildtrack.controller.SightingsController">
 
     <top>
-        <Button fx:id="backButton" text="Back to Dashboard" onAction="#handleBack" BorderPane.alignment="CENTER_RIGHT"/>
+        <VBox>
+            <fx:include fx:id="navBar" source="nav-bar.fxml"/>
+
+            <HBox alignment="CENTER_RIGHT">
+                <padding><Insets top="6" right="10" bottom="6" left="10"/></padding>
+                <Button fx:id="backButton" text="Back to Dashboard" onAction="#handleBack"/>
+            </HBox>
+        </VBox>
     </top>
 
     <center>
-        <SplitPane dividerPositions="0.5" prefHeight="700.0" prefWidth="900.0">
-
+        <SplitPane dividerPositions="0.5">
             <AnchorPane fx:id="sightingListPane">
                 <VBox spacing="10" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10"
                       AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
 
-                    <TabPane fx:id="sightingTabPane">
+                    <TabPane fx:id="sightingTabPane" minHeight="-Infinity">
                         <Tab text="My sightings" closable="false"/>
                         <Tab text="All sightings" closable="false"/>
                     </TabPane>
