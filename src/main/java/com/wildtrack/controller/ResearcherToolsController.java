@@ -33,13 +33,16 @@ public class ResearcherToolsController {
 
     private User currentUser;
     @FXML private BorderPane rootPane;
+    @FXML private NavBarController navBarController;
 
     public void setCurrentUser(User user){
         this.currentUser = user;
         if (user.getRole() != User.Role.RESEARCHER && user.getRole() != User.Role.ADMIN) {
             //Block Access to Page -- Acts as Guard Clause
             denyEntry();
+            return;
         }
+        navBarController.setUser(user, "Tools");
     }
 
     //Sends explorer back to dashboard if they incorrectly access page
@@ -70,7 +73,6 @@ public class ResearcherToolsController {
     @FXML private TableColumn<CorrelatedRow, String> environmentalDateColumn;
     @FXML private TableColumn<CorrelatedRow, Double> valueColumn;
     @FXML private TableColumn<CorrelatedRow, String> unitColumn;
-
 
     @FXML
     public void initialize() {
