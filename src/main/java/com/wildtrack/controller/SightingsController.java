@@ -37,6 +37,7 @@ public class SightingsController {
     @FXML private ComboBox<String> statusFilterBox;
     @FXML private ListView<Sighting> sightingListView;
     @FXML private SightingMapController sightingMapController;
+    @FXML private NavBarController navBarController;
 
     private SightingService sightingService;
     private User currentUser;
@@ -47,6 +48,7 @@ public class SightingsController {
         this.sightingService = sightingService;
         this.currentUser = currentUser;
         this.speciesService = new SpeciesService(new SqliteSpeciesDAO(DatabaseConnection.getInstance()));
+        navBarController.setUser(currentUser, "Sightings");
         setupFilters();
         loadSightings();
     }

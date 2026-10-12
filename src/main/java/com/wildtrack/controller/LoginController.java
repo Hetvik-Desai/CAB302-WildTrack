@@ -36,6 +36,7 @@ public class LoginController {
     @FXML private PasswordField passwordField;
     @FXML private Label errorLabel;
     @FXML private Button loginButton;
+    @FXML private NavBarController navBarController;
 
     // Not final - tests swap this out for a fake via setUserDAO()
     // so they don't have to hit the real SQLite database.
@@ -44,6 +45,12 @@ public class LoginController {
     /** Package-private on purpose - only LoginControllerTest needs this. */
     void setUserDAO(UserDAO userDAO) {
         this.userDAO = userDAO;
+    }
+
+    /** Runs once after login.fxml loads: the shared nav bar shows its guest (not logged in) state. */
+    @FXML
+    private void initialize() {
+        navBarController.showGuest();
     }
 
     // =====================================================================

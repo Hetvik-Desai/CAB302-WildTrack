@@ -26,23 +26,7 @@
     <!-- Top nav bar - visually made to match the rest of the app -->
 
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="24" styleClass="nav-bar">
-            <padding>
-                <Insets bottom="16" left="32" right="32" top="16" />
-            </padding>
-
-            <Label styleClass="logo-icon" text="🌎" />
-            <Label styleClass="logo-text" text="WILDTRACK" />
-            <Label styleClass="nav-link" text="Home" />
-            <Label styleClass="nav-link" text="Map" />
-            <Label styleClass="nav-link" text="Migration History"/>
-            <Label styleClass="nav-link-active" text="Researcher Tools"/>
-
-            <Region HBox.hgrow="ALWAYS" />
-
-            <StackPane styleClass="user-avatar-placeholder"/>
-            <Label fx:id="userRoleLabel" styleClass="user-role-text"/>
-        </HBox>
+        <fx:include fx:id="navBar" source="nav-bar.fxml"/>
     </top>
 
     <!-- Remaining page divided into Title, Upper and Lower Section-->

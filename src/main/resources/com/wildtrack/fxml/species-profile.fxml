@@ -9,6 +9,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.BorderPane?>
 
 <!--
   Species Profile screen (US-E04, US-E05).
@@ -21,46 +22,53 @@
   Migration section removed for now - that data belongs to
   migration_records, not species, and isn't wired up yet.
 -->
-<ScrollPane xmlns="http://javafx.com/javafx"
+
+<BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.wildtrack.controller.SpeciesProfileController"
-            fitToWidth="true" style="-fx-background-color: #FEFCF9;">
+            fx:controller="com.wildtrack.controller.SpeciesProfileController">
 
-    <VBox spacing="20" style="-fx-background-color: #FEFCF9;">
-        <padding>
-            <Insets top="24" right="32" bottom="24" left="32"/>
-        </padding>
+    <top>
+        <fx:include fx:id="navBar" source="nav-bar.fxml"/>
+    </top>
 
-        <!-- ===== Name + scientific name, with navigation back to the species chooser ===== -->
-        <HBox alignment="TOP_LEFT">
-            <VBox spacing="2">
-                <Label fx:id="commonNameLabel" text="Humpback Whale"
-                       style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
-                <Label fx:id="scientificNameLabel" text="Megaptera novaeangliae"
-                       style="-fx-font-style: italic; -fx-text-fill: #666666; -fx-font-size: 14px;"/>
-            </VBox>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Button fx:id="backToSpeciesButton" text="Back to Species" onAction="#handleBackToSpecies"
-                    style="-fx-background-color: #30A7D7; -fx-text-fill: white; -fx-font-weight: bold;"/>
-        </HBox>
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: #FEFCF9;">
 
-        <!-- ===== Overview (left) + photo (right) ===== -->
-        <HBox spacing="32">
+            <VBox spacing="20" style="-fx-background-color: #FEFCF9;">
+                <padding>
+                    <Insets top="24" right="32" bottom="24" left="32"/>
+                </padding>
 
-            <VBox spacing="6" prefWidth="380">
-                <Label fx:id="descriptionLabel" text="A large baleen whale known for long migrations."
-                       wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #444444;"/>
-                <Label fx:id="conservationStatusLabel" text="Conservation Status: Least Concern"
-                       style="-fx-font-size: 13px;"/>
-            </VBox>
+                <!-- ===== Name + scientific name, with navigation back to the species chooser ===== -->
+                <HBox alignment="TOP_LEFT">
+                    <VBox spacing="2">
+                        <Label fx:id="commonNameLabel" text="Humpback Whale"
+                               style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+                        <Label fx:id="scientificNameLabel" text="Megaptera novaeangliae"
+                               style="-fx-font-style: italic; -fx-text-fill: #666666; -fx-font-size: 14px;"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="backToSpeciesButton" text="Back to Species" onAction="#handleBackToSpecies"
+                            style="-fx-background-color: #30A7D7; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </HBox>
 
-            <StackPane prefWidth="320" prefHeight="220"
-                       style="-fx-background-color: #dddddd; -fx-background-radius: 6;">
-                <ImageView fx:id="speciesImageView" fitWidth="320" fitHeight="220" preserveRatio="true"/>
-                <Label text="[ photo ]" style="-fx-text-fill: #888888;"/>
-            </StackPane>
+                <!-- ===== Overview (left) + photo (right) ===== -->
+                <HBox spacing="32">
 
-        </HBox>
+                    <VBox spacing="6" prefWidth="380">
+                        <Label fx:id="descriptionLabel" text="A large baleen whale known for long migrations."
+                               wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #444444;"/>
+                        <Label fx:id="conservationStatusLabel" text="Conservation Status: Least Concern"
+                               style="-fx-font-size: 13px;"/>
+                    </VBox>
+
+                    <StackPane prefWidth="320" prefHeight="220"
+                               style="-fx-background-color: #dddddd; -fx-background-radius: 6;">
+                        <ImageView fx:id="speciesImageView" fitWidth="320" fitHeight="220" preserveRatio="true"/>
+                        <Label text="[ photo ]" style="-fx-text-fill: #888888;"/>
+                    </StackPane>
+
+                </HBox>
 
         <!-- ===== Fun Facts box ===== -->
         <VBox spacing="10" style="-fx-border-color: #cccccc; -fx-border-radius: 6; -fx-background-color: #ffffff; -fx-background-radius: 6;">
@@ -106,3 +114,5 @@
 
     </VBox>
 </ScrollPane>
+    </center>
+</BorderPane>

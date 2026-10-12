@@ -10,14 +10,18 @@
             fx:controller="com.wildtrack.controller.SpeciesListController">
 
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="10">
-            <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
-            <VBox HBox.hgrow="ALWAYS">
-                <Label text="Choose a species" style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
-                  <Label text="Select an animal to view its profile" style="-fx-text-fill: gray; -fx-font-size: 12px;"/>
-            </VBox>
-            <Button fx:id="backButton" text="Back to Dashboard" onAction="#handleBack"/>
-        </HBox>
+        <VBox>
+            <fx:include fx:id="navBar" source="nav-bar.fxml"/>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="Choose a species" style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
+                    <Label text="Select an animal to view its profile" style="-fx-text-fill: gray; -fx-font-size: 12px;"/>
+                </VBox>
+                <Button fx:id="backButton" text="Back to Dashboard" onAction="#handleBack"/>
+            </HBox>
+        </VBox>
     </top>
 
     <center>

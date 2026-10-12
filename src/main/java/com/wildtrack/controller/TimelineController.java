@@ -54,8 +54,7 @@ public class TimelineController {
     @FXML private Pane routePane;
     @FXML private Label noDataLabel;   // shown when a species has zero migration records
     @FXML private Label errorLabel;    // shown when a database call fails
-    @FXML private Label userRoleLabel;
-    @FXML private Hyperlink backButton;
+    @FXML private NavBarController navBarController;    @FXML private Hyperlink backButton;
     @FXML private ScrollPane scrollPane;
     @FXML private VBox alertsListContainer;
     @FXML private Label noAlertsLabel;
@@ -91,10 +90,11 @@ public class TimelineController {
         this.analyzer = analyzer;
     }
 
-    /** Called by whoever navigates here, so the Back button knows who to return to. */
+    /** Called by whoever navigates here, so the Back button knows who to return to.
+     *  Also tells the shared nav bar which user and page to show. */
     public void setUser(User user) {
         this.currentUser = user;
-        userRoleLabel.setText(user.getRole().name());
+        navBarController.setUser(user, "Migration History");
     }
 
     // =====================================================================
