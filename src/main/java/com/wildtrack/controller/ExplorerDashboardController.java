@@ -121,7 +121,7 @@ public class ExplorerDashboardController {
     /** Shared helper - swaps the current scene for a newly loaded one and updates the window title. */
     private void navigateTo(ActionEvent event, Parent root, String title) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.setScene(new Scene(root, 900, 600));
+        stage.getScene().setRoot(root);
         stage.setTitle(title);
     }
 }

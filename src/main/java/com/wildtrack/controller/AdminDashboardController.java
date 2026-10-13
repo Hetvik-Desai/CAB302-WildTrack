@@ -115,7 +115,7 @@ public class AdminDashboardController {
 
     private void navigateTo(ActionEvent event, Parent root, String title) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.setScene(new Scene(root, 900, 600));
+        stage.getScene().setRoot(root);
         stage.setTitle(title);
     }
 }

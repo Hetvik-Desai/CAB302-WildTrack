@@ -190,7 +190,7 @@ public class LoginController {
             }
 
             Stage stage = (Stage) loginButton.getScene().getWindow();
-            stage.setScene(new Scene(root, 900, 600));
+            stage.getScene().setRoot(root);
             stage.setTitle("WildTrack - " + user.getRole().name());
 
         } catch (IOException e) {

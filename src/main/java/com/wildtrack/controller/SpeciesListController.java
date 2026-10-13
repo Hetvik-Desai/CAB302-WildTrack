@@ -143,7 +143,7 @@ public class SpeciesListController {
             controller.init(speciesService, currentUser, speciesId);
 
             Stage stage = (Stage) speciesFlowPane.getScene().getWindow();
-            stage.setScene(new Scene(root, 900, 600));
+            stage.getScene().setRoot(root);
             stage.setTitle("WildTrack - Species Profile");
         } catch (IOException e) {
             e.printStackTrace();
@@ -169,7 +169,7 @@ public class SpeciesListController {
             }
 
             Stage stage = (Stage) backButton.getScene().getWindow();
-            stage.setScene(new Scene(root, 900, 600));
+            stage.getScene().setRoot(root);
             stage.setTitle("WildTrack");
 
         } catch (IOException e) {

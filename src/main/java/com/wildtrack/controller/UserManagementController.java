@@ -143,7 +143,7 @@ public class UserManagementController {
             controller.setUser(currentUser);
 
             Stage stage = (Stage) backButton.getScene().getWindow();
-            stage.setScene(new Scene(root, 900, 600));
+            stage.getScene().setRoot(root);
             stage.setTitle("WildTrack - ADMIN");
         } catch (IOException e) {
             // Keep the user on this screen if the dashboard cannot be reloaded.

@@ -91,7 +91,7 @@ public class ResearcherDashboardController {
             }
 
             Stage stage = (Stage) viewTimelineButton.getScene().getWindow();
-            stage.setScene(new Scene(root, 900, 600));
+            stage.getScene().setRoot(root);
             stage.setTitle("WildTrack - Migration Timeline");
 
         } catch (IOException e) {
@@ -113,7 +113,7 @@ public class ResearcherDashboardController {
             }
 
             Stage stage = (Stage) researcherToolsButton.getScene().getWindow();
-            stage.setScene(new Scene(root, 900, 600));
+            stage.getScene().setRoot(root);
             stage.setTitle("WildTrack - Researcher Tools");
 
         } catch (IOException e) {
@@ -171,7 +171,7 @@ public class ResearcherDashboardController {
     /** Shared helper - swaps the current scene for a newly loaded one and updates the window title. */
     private void navigateTo(ActionEvent event, Parent root, String title) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.setScene(new Scene(root, 900, 600));
+        stage.getScene().setRoot(root);
         stage.setTitle(title);
     }
 }
