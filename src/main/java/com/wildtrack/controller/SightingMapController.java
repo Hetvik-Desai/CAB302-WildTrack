@@ -19,7 +19,7 @@
          * Adds the globe to the container once FXML injection has finished.
          */
         @FXML public void initialize() {
-            globeContainer.getChildren().add(globe.getView());
+            globeContainer.getChildren().add(0, globe.getView());
         }
 
         /**
