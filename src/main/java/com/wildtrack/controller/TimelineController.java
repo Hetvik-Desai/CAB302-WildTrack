@@ -411,7 +411,7 @@ public class TimelineController {
             if (currentScene != null) {
                 currentScene.setRoot(root);
             } else {
-                stage.setScene(new Scene(root, 900, 600));
+                stage.getScene().setRoot(root);
             }
             stage.setTitle("WildTrack - RESEARCHER");
 

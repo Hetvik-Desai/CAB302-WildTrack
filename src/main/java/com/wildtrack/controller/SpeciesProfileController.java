@@ -64,7 +64,7 @@ public class SpeciesProfileController {
             controller.init(speciesService, currentUser);
 
             Stage stage = (Stage) backToSpeciesButton.getScene().getWindow();
-            stage.setScene(new Scene(root, 900, 600));
+            stage.getScene().setRoot(root);
             stage.setTitle("WildTrack - Species Selection");
         } catch (IOException e) {
             e.printStackTrace();

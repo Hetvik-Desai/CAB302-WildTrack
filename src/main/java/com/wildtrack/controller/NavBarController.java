@@ -102,7 +102,7 @@ public class NavBarController {
             }
 
             Stage stage = (Stage) navBox.getScene().getWindow();
-            stage.setScene(new Scene(root, 900, 600));
+            stage.getScene().setRoot(root);
             stage.setTitle("WildTrack - " + page);
         } catch (IOException e) {
             e.printStackTrace();

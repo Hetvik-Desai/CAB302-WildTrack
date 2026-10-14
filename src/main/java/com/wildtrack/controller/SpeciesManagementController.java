@@ -255,7 +255,7 @@ public class SpeciesManagementController {
             Parent root = loader.load();
             loader.<AdminDashboardController>getController().setUser(currentUser);
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root, 900, 600));
+            stage.getScene().setRoot(root);
             stage.setTitle("WildTrack - Admin Dashboard");
         } catch (IOException e) {
             statusLabel.setText("Unable to return to the Admin dashboard.");

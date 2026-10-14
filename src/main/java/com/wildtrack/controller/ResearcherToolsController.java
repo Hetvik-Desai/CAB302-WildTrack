@@ -51,7 +51,7 @@ public class ResearcherToolsController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/login.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) rootPane.getScene().getWindow();
-            stage.setScene(new Scene(root, 900, 600));
+            stage.getScene().setRoot(root);
         } catch (IOException e) {
             errorLabel.setText("Unauthorised access. Returning to login screen!");
         }
@@ -174,7 +174,7 @@ public class ResearcherToolsController {
             }
 
             Stage stage = (Stage) backButton.getScene().getWindow();
-            stage.setScene(new Scene(root, 900, 600));
+            stage.getScene().setRoot(root);
             stage.setTitle("WildTrack - RESEARCHER");
 
         } catch (IOException e) {

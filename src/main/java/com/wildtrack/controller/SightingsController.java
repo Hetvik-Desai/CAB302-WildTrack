@@ -224,7 +224,7 @@ public class SightingsController {
             }
 
             Stage stage = (Stage) backButton.getScene().getWindow();
-            stage.setScene(new Scene(root, 900, 600));
+            stage.getScene().setRoot(root);
             stage.setTitle("WildTrack");
 
         } catch (IOException e) {

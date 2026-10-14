@@ -11,8 +11,9 @@ public class App extends Application {
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/com/wildtrack/fxml/login.fxml"));
-        stage.setScene(new Scene(loader.load(), 900, 600));
+        stage.setScene(new Scene(loader.load()));
         stage.setTitle("WildTrack");
+        stage.setMaximized(true);
         stage.show();
     }
 
