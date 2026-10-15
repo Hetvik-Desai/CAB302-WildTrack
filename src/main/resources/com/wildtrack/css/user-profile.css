@@ -3,6 +3,11 @@
     -fx-font-family: "Inter", "Arial", sans-serif;
 }
 
+.profile-scroll,
+.profile-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
 .profile-nav {
     -fx-background-color: #ffffff;
     -fx-border-color: transparent transparent #e4e1dc transparent;
@@ -181,6 +186,12 @@
 
 .role-card-copy {
     -fx-font-size: 14px;
+}
+
+.role-card-details {
+    -fx-font-size: 13px;
+    -fx-text-fill: #414a50;
+    -fx-padding: 8 4 0 4;
 }
 
 .view-all {
