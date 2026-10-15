@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.layout.StackPane?>
 
 <StackPane fx:id="globeContainer"
            xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"
-           fx:controller="com.wildtrack.controller.SightingMapController"/>
+           fx:controller="com.wildtrack.controller.SightingMapController">
+    <Button text="Clear markers" onAction="#clearMarkers"
+            StackPane.alignment="BOTTOM_LEFT">
+        <StackPane.margin>
+            <Insets bottom="10" left="10"/>
+        </StackPane.margin>
+    </Button>
+</StackPane>

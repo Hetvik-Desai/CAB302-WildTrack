@@ -24,10 +24,15 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeSet;
-
 import javafx.scene.control.Button;
-import javafx.scene.control.ScrollPane;
 
+
+/**
+ * Controller for the migration map screen.
+ * Loads a Leaflet map into a {@link javafx.scene.web.WebView} and drives it by
+ * running JavaScript from Java. Species can be searched, filtered by region,
+ * and their routes added to or removed from the map one year at a time.
+ */
 public class MapController {
 
     @FXML private WebView webView;
@@ -58,6 +63,10 @@ public class MapController {
         this.currentUser = user;
     }
 
+    /**
+     * Wires up the map when the Leaflet page has finished loading.
+     * The listener is needed because the JavaScript functions will not exist until the page has finished loading.
+     */
     @FXML
     public void initialize() {
         //WebEngine, used to load pages and run javascript against
@@ -92,7 +101,7 @@ public class MapController {
                             engine.executeScript("clearMarkers();");
                         } else {
                             errorLabel.setText("");
-                            showRoute(selected.getSpeciesId());
+                            showRoute(selected);
                             addRouteToList(selected);
                         }
                     }
@@ -124,7 +133,8 @@ public class MapController {
         updateRoutePanelVis();
     }
 
-    private void showRoute(int speciesId) {
+    private void showRoute(MigrationRecordDAO.SpeciesOption species) {
+        int speciesId = species.getSpeciesId();
         WebEngine engine = webView.getEngine();
         int currentYear = -1;
 
@@ -146,9 +156,15 @@ public class MapController {
             //Adds routes and markers
             engine.executeScript(String.format("addRoutePoint(%f, %f);",
                     r.getLatitude(), r.getLongitude()));
-            engine.executeScript(String.format("addMarker('%d-%d', %f, %f, '%s');",
-                    speciesId, year, r.getLatitude(), r.getLongitude(),
-                    "Species " + speciesId));
+            engine.executeScript(String.format("addMarker('%d-%d', %f, %f, '%s', '%s');",
+                    speciesId,
+                    year,
+                    r.getLatitude(),
+                    r.getLongitude(),
+                    species.getCommonName(),
+                    r.getParsedDate()
+
+            ));
         }
 
         //draw line

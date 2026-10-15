@@ -7,24 +7,39 @@ import com.wildtrack.model.MigrationRecord;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * Supplies migration data to the map screen.
+ * Sits between the controllers and the DAO, the map does not
+ * rely on where the data comes from
+ */
 public class MapService {
     private final MigrationRecordDAO dao;
 
-    // No-arg constructor used by the rest of the app: wires up the real
-    // SQLite-backed DAO so controllers can just call `new MapService()`.
-
+    /**
+     * Wires up the real SQLite-backed DAO, so controllers can just call
+     * new MapService().
+     */
     public MapService() {
         this.dao = new SqliteMigrationRecordDAO(DatabaseConnection.getInstance());
     }
 
-    // constructor used by tests: lets a fake/mock DAO be passed in so
-    // tests don't touch the real database.
+    /**
+     * Lets a dummy DAO get passed in so tests dont touch the real database.
+     *
+     * @param dao the data access object to read migration records from
+     */
+
     public MapService(MigrationRecordDAO dao) {
         this.dao = dao;
     }
 
-    // Builds the full record list by first fetching every active species, then
-    // pulling that species migration records
+    /**
+     * Builds a record list by first fetching every active species,
+     * then pulling that species' migration records.
+     *
+     * @return every migration record across all active species
+     */
     public List<MigrationRecord> getAllRecords() {
         List<MigrationRecord> list = new ArrayList<>();
         for (MigrationRecordDAO.SpeciesOption s : dao.findActiveSpeciesOptions()) {
@@ -33,18 +48,28 @@ public class MapService {
         return list;
     }
 
-    //Route for a single specie by id
+    /**
+     * Route for a single species by id.
+     * @param speciesId the species to look up
+     * @return that species' migration records
+     */
     public List<MigrationRecord> getRouteForSpecies(int speciesId) {
         return dao.findBySpeciesId(speciesId);
     }
 
-    //Species list for the dropdown in the map
+    /**
+     * Species list for the dropdown on the map.
+     * @return id and name pairs for every active species
+     */
     public List<MigrationRecordDAO.SpeciesOption> getSpecies() {
         return dao.findActiveSpeciesOptions();
     }
 
-    // Walks every species records and collects each distinct region name,
-    // used to populate the region filter dropdown on the map.
+    /**
+     * Walks every species' records and collects each distinct region name,
+     * then populates region filter
+     * @return each region that appears in the data, with no duplicates
+     */
     public List<String> getRegions() {
         List<String> regions = new ArrayList<>();
         for (MigrationRecordDAO.SpeciesOption s : dao.findActiveSpeciesOptions()) {
@@ -57,9 +82,11 @@ public class MapService {
         return regions;
     }
 
-    // Returns species that have at least one record in the region.
-    // `break` stops checking a species remaining records once one match is found,
-    // since we only need to know it qualifies, not how many times.
+    /**
+     * Returns species that have at least one record in the region.
+     * @param region the region name to match
+     * @return species with at least one record in that region
+     */
     public List<MigrationRecordDAO.SpeciesOption> getSpeciesInRegion(String region) {
         List<MigrationRecordDAO.SpeciesOption> matches = new ArrayList<>();
         for (MigrationRecordDAO.SpeciesOption s : dao.findActiveSpeciesOptions()) {
