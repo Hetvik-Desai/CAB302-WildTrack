@@ -6,6 +6,14 @@ import com.wildtrack.model.User;
 public class DashboardRouter {
 
     public static String dashboardFxmlFor(User.Role role) {
-        return "";
+        if (role == null) {
+            throw new IllegalArgumentException("Role is required.");
+        }
+        return switch (role) {
+            case EXPLORER -> "explorer-dashboard.fxml";
+            case RESEARCHER -> "researcher-dashboard.fxml";
+            case ADMIN -> "admin-dashboard.fxml";
+            default -> throw new IllegalArgumentException("Unknown role: " + role);
+        };
     }
 }
