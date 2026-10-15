@@ -22,7 +22,6 @@
 
             <HBox alignment="CENTER_RIGHT">
                 <padding><Insets top="6" right="10" bottom="6" left="10"/></padding>
-                <Button fx:id="backButton" text="Back to Dashboard" onAction="#handleBack"/>
             </HBox>
         </VBox>
     </top>

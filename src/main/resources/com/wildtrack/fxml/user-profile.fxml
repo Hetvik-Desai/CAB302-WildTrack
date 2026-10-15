@@ -142,7 +142,6 @@
                     </VBox>
 
                     <HBox maxWidth="930" alignment="CENTER_LEFT">
-                        <Button text="Back to Dashboard" onAction="#handleBack" styleClass="primary-button"/>
                     </HBox>
                 </VBox>
             </content>

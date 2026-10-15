@@ -38,10 +38,6 @@
                     <Insets bottom="32" left="40" right="40" top="20" />
                 </padding>
 
-                <!-- Back Button navigation, separate from the decorative Home/Map links above -->
-                <Hyperlink fx:id="backButton" onAction="#handleBack"  text="← Back to Dashboard" styleClass="back-link"/>
-
-
                 <!-- Header: Title & Description (left), species & environmental dropdown (right)-->
                 <HBox>
                     <VBox>
