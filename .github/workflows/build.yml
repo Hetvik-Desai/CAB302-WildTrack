@@ -2,9 +2,10 @@ name: Build and Test
 
 on:
   push:
-    branches: [ main ]
+    branches: [ integration ]
   pull_request:
-    branches: [ main ]
+    branches: [ integration ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -26,12 +27,23 @@ jobs:
           sqlite3 data/wildtrack.db < src/main/resources/com/wildtrack/sql/schema.sql
           sqlite3 data/wildtrack.db < src/main/resources/com/wildtrack/sql/seed_data.sql
 
-      - name: Build and run tests
-        run: mvn --batch-mode clean install
+      - name: Build, test, and generate Javadoc
+        run: mvn --batch-mode clean verify
 
-      - name: Upload test reports
+      - name: Upload submission deliverables
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wildtrack-submission-deliverables
+          path: |
+            target/*.jar
+            target/surefire-reports/
+          if-no-files-found: error
+
+      - name: Upload test reports on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: test-reports
           path: target/surefire-reports/
+          if-no-files-found: warn
