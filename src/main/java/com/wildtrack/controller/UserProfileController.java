@@ -1,12 +1,14 @@
 package com.wildtrack.controller;
 
 import com.wildtrack.model.User;
+import com.wildtrack.service.UserRoleProfileService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
@@ -32,16 +34,21 @@ public class UserProfileController {
     @FXML private Label roleNameLabel;
     @FXML private Label roleCardNameLabel;
     @FXML private Label roleDescriptionLabel;
+    @FXML private Label roleCardIconLabel;
+    @FXML private Label roleDetailsLabel;
+    @FXML private Button roleDetailsButton;
     @FXML private Label memberSinceLabel;
     @FXML private Label basedInLabel;
     @FXML private Label statusLabel;
 
     private User currentUser;
+    private final UserRoleProfileService roleProfileService = new UserRoleProfileService();
 
     /** Called by whichever dashboard navigates here. */
     public void setUser(User user) {
         this.currentUser = user;
-        ProfileSummary summary = buildProfileSummary(user);
+        UserRoleProfileService.RolePresentation role = roleProfileService.profileFor(user.getRole());
+        ProfileSummary summary = buildProfileSummary(user, role);
 
         nameLabel.setText(summary.fullName());
         fullNameValueLabel.setText(summary.fullName());
@@ -49,12 +56,26 @@ public class UserProfileController {
         passwordLabel.setText(summary.maskedPassword());
         phoneLabel.setText(summary.phone());
         navBarController.setUser(user, "Profile");
-        roleNameLabel.setText(summary.roleLabel());
-        roleCardNameLabel.setText(summary.roleLabel());
-        roleDescriptionLabel.setText(summary.roleDescription());
+        roleNameLabel.setText(role.label());
+        roleCardNameLabel.setText(role.label());
+        roleDescriptionLabel.setText(role.description());
+        roleCardIconLabel.setText(role.icon());
+        roleDetailsLabel.setText(role.details());
+        roleDetailsLabel.setVisible(false);
+        roleDetailsLabel.setManaged(false);
+        roleDetailsButton.setText("View role details");
         memberSinceLabel.setText(summary.memberSince());
         basedInLabel.setText(summary.basedIn());
         statusLabel.setText(user.isActive() ? "Active account" : "Inactive account");
+    }
+
+    @FXML
+    private void handleRoleDetailsToggle() {
+        boolean showDetails = !roleDetailsLabel.isVisible();
+        roleDetailsLabel.setVisible(showDetails);
+        roleDetailsLabel.setManaged(showDetails);
+        roleDetailsButton.setText(showDetails ? "Hide role details" : "View role details");
+        roleDetailsButton.setAccessibleText(showDetails ? "Hide details about your account role" : "Show details about your account role");
     }
 
     /** Routes back to whichever dashboard the user came from, based on their role. */
@@ -101,36 +122,21 @@ public class UserProfileController {
     }
 
     static ProfileSummary buildProfileSummary(User user) {
-        String roleLabel = formatRole(user.getRole());
+        UserRoleProfileService.RolePresentation role = new UserRoleProfileService().profileFor(user.getRole());
+        return buildProfileSummary(user, role);
+    }
+
+    private static ProfileSummary buildProfileSummary(User user, UserRoleProfileService.RolePresentation role) {
         return new ProfileSummary(
                 user.getUsername(),
                 user.getEmail(),
                 "************",
                 "+61 431 123 123",
-                roleLabel,
-                roleDescriptionFor(user.getRole()),
+                role.label(),
+                role.description(),
                 formatMemberSince(user.getCreatedAt()),
                 "Australia"
         );
-    }
-
-    private static String formatRole(User.Role role) {
-        if (role == null) {
-            return "User";
-        }
-
-        String lowerCaseRole = role.name().toLowerCase();
-        return Character.toUpperCase(lowerCaseRole.charAt(0)) + lowerCaseRole.substring(1);
-    }
-
-    private static String roleDescriptionFor(User.Role role) {
-        if (role == User.Role.RESEARCHER) {
-            return "Analyse data, compare migration";
-        }
-        if (role == User.Role.EXPLORER) {
-            return "Explore species, log sightings";
-        }
-        return "Manage users and species";
     }
 
     private static String formatMemberSince(String storedDate) {
