@@ -5,6 +5,7 @@ import com.wildtrack.dao.SqliteUserDAO;
 import com.wildtrack.dao.UserDAO;
 import com.wildtrack.database.DatabaseConnection;
 import com.wildtrack.model.User;
+import com.wildtrack.service.DashboardRouter;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -161,19 +162,11 @@ public class LoginController {
      */
     private void navigateToDashboard(User user) {
         String fxmlPath;
-        switch (user.getRole()) {
-            case EXPLORER:
-                fxmlPath = "/com/wildtrack/fxml/explorer-dashboard.fxml";
-                break;
-            case ADMIN:
-                fxmlPath = "/com/wildtrack/fxml/admin-dashboard.fxml";
-                break;
-            case RESEARCHER:
-                fxmlPath = "/com/wildtrack/fxml/researcher-dashboard.fxml";
-                break;
-            default:
-                errorLabel.setText("Invalid role. Cannot continue");
-                return;
+        try {
+            fxmlPath = "/com/wildtrack/fxml/" + DashboardRouter.dashboardFxmlFor(user.getRole());
+        } catch (IllegalArgumentException e) {
+            errorLabel.setText("Invalid role. Cannot continue");
+            return;
         }
 
         try {
