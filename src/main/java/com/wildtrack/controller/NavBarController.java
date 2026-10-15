@@ -48,6 +48,13 @@ public class NavBarController {
                 Platform.runLater(() -> newScene.getRoot().requestFocus());
             }
         });
+        // Hyperlink already opens with Space; this makes Enter work as well.
+        homeLink.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                goHome();
+                event.consume();
+            }
+        });
     }
 
     /**
