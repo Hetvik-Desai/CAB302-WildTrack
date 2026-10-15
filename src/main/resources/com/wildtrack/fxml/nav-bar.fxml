@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
@@ -16,8 +17,8 @@
       alignment="CENTER_LEFT" spacing="24" styleClass="app-nav-bar">
     <padding><Insets top="16" right="32" bottom="16" left="32"/></padding>
 
-    <Label text="&#127758;" styleClass="app-nav-logo-icon"/>
-    <Label text="WILDTRACK" styleClass="app-nav-logo-text"/>
+    <Label text="&#127758;" styleClass="app-nav-logo-icon" onMouseClicked="#goHome"/>
+    <Hyperlink fx:id="homeLink" text="WILDTRACK" styleClass="app-nav-logo-text" onAction="#goHome"/>
     <HBox fx:id="navBox" alignment="CENTER_LEFT" spacing="24"/>
 
     <Region HBox.hgrow="ALWAYS"/>

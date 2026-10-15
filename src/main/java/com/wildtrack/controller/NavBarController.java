@@ -2,12 +2,15 @@ package com.wildtrack.controller;
 
 import com.wildtrack.model.User;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import com.wildtrack.dao.SqliteSightingDAO;
 import com.wildtrack.dao.SqliteSpeciesDAO;
 import com.wildtrack.database.DatabaseConnection;
+import com.wildtrack.service.DashboardRouter;
 import com.wildtrack.service.SightingService;
 import com.wildtrack.service.SpeciesService;
 import javafx.fxml.FXMLLoader;
@@ -29,8 +32,22 @@ public class NavBarController {
     @FXML private Label roleLabel;
     @FXML private ImageView avatarView;
     @FXML private HBox guestBox;
+    @FXML private Hyperlink homeLink;
 
     private User currentUser;
+
+    /**
+     * Runs once after nav-bar.fxml loads. Stops the WILDTRACK link from showing a
+     * focus ring every time a new screen opens (it still gets focus when Tab is pressed).
+     */
+    @FXML
+    private void initialize() {
+        homeLink.sceneProperty().addListener((observable, oldScene, newScene) -> {
+            if (newScene != null) {
+                Platform.runLater(() -> newScene.getRoot().requestFocus());
+            }
+        });
+    }
 
     /**
      * Fills in the role name and the role's menu, highlighting activePage.
@@ -62,6 +79,38 @@ public class NavBarController {
                 link.setOnMouseClicked(event -> open(name));
             }
             navBox.getChildren().add(link);
+        }
+    }
+
+    /**
+     * Takes the logged-in user to the dashboard that belongs to their role.
+     * Does nothing when nobody is logged in (for example on the login screen).
+     */
+    @FXML
+    private void goHome() {
+        if (currentUser == null) {
+            return;
+        }
+
+        try {
+            String fxml = DashboardRouter.dashboardFxmlFor(currentUser.getRole());
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/" + fxml));
+            Parent root = loader.load();
+
+            Object controller = loader.getController();
+            if (controller instanceof ExplorerDashboardController c) {
+                c.setUser(currentUser);
+            } else if (controller instanceof ResearcherDashboardController c) {
+                c.setUser(currentUser);
+            } else if (controller instanceof AdminDashboardController c) {
+                c.setUser(currentUser);
+            }
+
+            Stage stage = (Stage) navBox.getScene().getWindow();
+            stage.getScene().setRoot(root);
+            stage.setTitle("WildTrack - " + currentUser.getRole().name());
+        } catch (IOException | IllegalArgumentException e) {
+            e.printStackTrace();
         }
     }
 
