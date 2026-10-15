@@ -6,6 +6,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import com.wildtrack.dao.SqliteSightingDAO;
 import com.wildtrack.dao.SqliteSpeciesDAO;
@@ -60,6 +61,13 @@ public class NavBarController {
         String role = user.getRole().name();
         roleLabel.setText(role.charAt(0) + role.substring(1).toLowerCase());
         roleLabel.setOnMouseClicked(event -> open("Profile"));
+        // Keyboard users can reach the role label with Tab and open the profile with Enter or Space.
+        roleLabel.setFocusTraversable(true);
+        roleLabel.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER || event.getCode() == KeyCode.SPACE) {
+                open("Profile");
+            }
+        });
 
         navBox.getChildren().clear();
         switch (user.getRole()) {
@@ -77,6 +85,13 @@ public class NavBarController {
                 link.getStyleClass().add("app-nav-link-active");
             } else {
                 link.setOnMouseClicked(event -> open(name));
+                // Keyboard users can Tab to a menu link and open it with Enter or Space.
+                link.setFocusTraversable(true);
+                link.setOnKeyPressed(event -> {
+                    if (event.getCode() == KeyCode.ENTER || event.getCode() == KeyCode.SPACE) {
+                        open(name);
+                    }
+                });
             }
             navBox.getChildren().add(link);
         }
