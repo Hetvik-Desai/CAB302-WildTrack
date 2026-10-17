@@ -112,3 +112,20 @@
     -fx-background-position: center center;
     -fx-background-repeat: no-repeat;
 }
+
+.password-input {
+    -fx-padding: 10 46 10 10;
+}
+
+.password-toggle {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+    -fx-padding: 6 12 6 12;
+    -fx-text-fill: #555555;
+}
+
+.password-toggle:hover {
+    -fx-text-fill: #111111;
+}
