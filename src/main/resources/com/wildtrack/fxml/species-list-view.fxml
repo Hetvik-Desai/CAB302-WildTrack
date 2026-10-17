@@ -19,7 +19,6 @@
                     <Label text="Choose a species" style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
                     <Label text="Select an animal to view its profile" style="-fx-text-fill: gray; -fx-font-size: 12px;"/>
                 </VBox>
-                <Button fx:id="backButton" text="Back to Dashboard" onAction="#handleBack"/>
             </HBox>
         </VBox>
     </top>

@@ -5,6 +5,8 @@ import com.wildtrack.dao.SqliteUserDAO;
 import com.wildtrack.dao.UserDAO;
 import com.wildtrack.database.DatabaseConnection;
 import com.wildtrack.model.User;
+import com.wildtrack.service.DashboardRouter;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

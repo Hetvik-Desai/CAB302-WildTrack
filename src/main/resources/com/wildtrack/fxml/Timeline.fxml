@@ -38,9 +38,6 @@
                     <Insets top="20" right="40" bottom="32" left="40"/>
                 </padding>
 
-                <!-- Back Button navigation, separate from the decorative Home/Map links above -->
-                <Hyperlink fx:id="backButton" text="← Back to Dashboard" onAction="#handleBack" styleClass="signup-link"/>
-
                 <!--  Header: title/subtitle on left, species dropdown menu/selector on right  -->
                 <HBox alignment="CENTER_LEFT">
                     <VBox spacing="4">
