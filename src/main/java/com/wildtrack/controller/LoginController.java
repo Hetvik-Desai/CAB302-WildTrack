@@ -5,64 +5,93 @@ import com.wildtrack.dao.SqliteUserDAO;
 import com.wildtrack.dao.UserDAO;
 import com.wildtrack.database.DatabaseConnection;
 import com.wildtrack.model.User;
-
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
 import org.mindrot.jbcrypt.BCrypt;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 import java.io.IOException;
 import java.util.Optional;
 
 /**
- * Controller for the login screen (login.fxml).
- * Handles US-S01 (authenticate a user against the users table) and
- * US-S02/US-S03 (send each role to its own dashboard after a successful login).
+ * Controls login authentication, password visibility, and dashboard routing.
  */
 public class LoginController {
 
-    // =====================================================================
-    // FXML-injected fields
-    // =====================================================================
-
     @FXML private TextField emailField;
     @FXML private PasswordField passwordField;
+    @FXML private TextField visiblePasswordField;
+    @FXML private Button passwordToggleButton;
     @FXML private Label errorLabel;
     @FXML private Button loginButton;
     @FXML private NavBarController navBarController;
+    @FXML private ImageView passwordVisibilityIcon;
 
-    // Not final - tests swap this out for a fake via setUserDAO()
-    // so they don't have to hit the real SQLite database.
     private UserDAO userDAO = new SqliteUserDAO(DatabaseConnection.getInstance());
 
-    /** Package-private on purpose - only LoginControllerTest needs this. */
     void setUserDAO(UserDAO userDAO) {
         this.userDAO = userDAO;
     }
 
-    /** Runs once after login.fxml loads: the shared nav bar shows its guest (not logged in) state. */
     @FXML
     private void initialize() {
         navBarController.showGuest();
+
+        // Both fields always contain the same password.
+        visiblePasswordField.textProperty()
+                .bindBidirectional(passwordField.textProperty());
+
+        // Start with the password hidden.
+        visiblePasswordField.setVisible(false);
+        visiblePasswordField.setManaged(false);
     }
 
-    // =====================================================================
-    // Authentication result types
-    // =====================================================================
+    @FXML
+    private void handlePasswordVisibilityToggle() {
+        boolean revealPassword = !visiblePasswordField.isVisible();
 
-    /** The various ways a login attempt can end, success or otherwise. */
+        visiblePasswordField.setVisible(revealPassword);
+        visiblePasswordField.setManaged(revealPassword);
+
+        passwordField.setVisible(!revealPassword);
+        passwordField.setManaged(!revealPassword);
+
+        String iconPath = revealPassword
+                ? "/com/wildtrack/images/eye-open.png"
+                : "/com/wildtrack/images/eye-closed.png";
+
+        passwordVisibilityIcon.setImage(
+                new Image(getClass().getResourceAsStream(iconPath))
+        );
+        passwordToggleButton.setAccessibleText(
+                revealPassword ? "Hide password" : "Show password"
+        );
+
+        if (revealPassword) {
+            visiblePasswordField.requestFocus();
+            visiblePasswordField.positionCaret(visiblePasswordField.getLength());
+        } else {
+            passwordField.requestFocus();
+            passwordField.positionCaret(passwordField.getLength());
+        }
+    }
+
     enum AuthOutcome {
-        SUCCESS, EMPTY_FIELDS, NOT_FOUND, INACTIVE, WRONG_PASSWORD, DB_ERROR
+        SUCCESS,
+        EMPTY_FIELDS,
+        NOT_FOUND,
+        INACTIVE,
+        WRONG_PASSWORD,
+        DB_ERROR
     }
 
-    /** Pairs an outcome with the matched user (null unless a row was found). */
     static class AuthResult {
         final AuthOutcome outcome;
         final User user;
@@ -73,52 +102,32 @@ public class LoginController {
         }
     }
 
-    // =====================================================================
-    // Event Handlers
-    // =====================================================================
-
-    /**
-     * Runs when the user clicks "Log in". Delegates the actual decision to
-     * authenticate(), then updates the UI based on the result.
-     */
     @FXML
     private void handleLogin() {
         errorLabel.setText("");
 
-        AuthResult result = authenticate(emailField.getText(), passwordField.getText());
+        AuthResult result = authenticate(
+                emailField.getText(),
+                passwordField.getText()
+        );
 
         switch (result.outcome) {
-            case EMPTY_FIELDS:
-                errorLabel.setText("Please enter a valid email and password");
-                break;
-            case DB_ERROR:
-                errorLabel.setText("Unable to reach database. Please try again later.");
-                break;
-            // Same message for both - telling someone "email not found" vs
-            // "wrong password" separately would let someone know which emails
-            // are actually registered.
-            case NOT_FOUND:
-            case WRONG_PASSWORD:
-                errorLabel.setText("Incorrect email or password");
-                break;
-            case INACTIVE:
-                errorLabel.setText("This account has been deactivated.");
-                break;
-            case SUCCESS:
-                navigateToDashboard(result.user);
-                break;
+            case EMPTY_FIELDS ->
+                    errorLabel.setText("Please enter a valid email and password");
+
+            case DB_ERROR ->
+                    errorLabel.setText("Unable to reach database. Please try again later.");
+
+            case NOT_FOUND, WRONG_PASSWORD ->
+                    errorLabel.setText("Incorrect email or password");
+
+            case INACTIVE ->
+                    errorLabel.setText("This account has been deactivated.");
+
+            case SUCCESS -> navigateToDashboard(result.user);
         }
     }
 
-    // =====================================================================
-    // Authentication logic
-    // =====================================================================
-
-    /**
-     * Checks the given email/password against the users table. Deliberately
-     * has no dependency on @FXML fields so it can be exercised directly by
-     * LoginControllerTest with a fake UserDAO instead of the real database.
-     */
     AuthResult authenticate(String email, String password) {
         String cleanEmail = email == null ? "" : email.trim();
         String cleanPassword = password == null ? "" : password;
@@ -151,29 +160,20 @@ public class LoginController {
         return new AuthResult(AuthOutcome.SUCCESS, user);
     }
 
-    // =====================================================================
-    // Navigation
-    // =====================================================================
-
-    /**
-     * Swaps the current scene for the user dashboard that matches
-     * the logged-in user's role.
-     */
     private void navigateToDashboard(User user) {
         String fxmlPath;
+
         switch (user.getRole()) {
-            case EXPLORER:
-                fxmlPath = "/com/wildtrack/fxml/explorer-dashboard.fxml";
-                break;
-            case ADMIN:
-                fxmlPath = "/com/wildtrack/fxml/admin-dashboard.fxml";
-                break;
-            case RESEARCHER:
-                fxmlPath = "/com/wildtrack/fxml/researcher-dashboard.fxml";
-                break;
-            default:
-                errorLabel.setText("Invalid role. Cannot continue");
+            case EXPLORER ->
+                    fxmlPath = "/com/wildtrack/fxml/explorer-dashboard.fxml";
+            case RESEARCHER ->
+                    fxmlPath = "/com/wildtrack/fxml/researcher-dashboard.fxml";
+            case ADMIN ->
+                    fxmlPath = "/com/wildtrack/fxml/admin-dashboard.fxml";
+            default -> {
+                errorLabel.setText("Invalid role. Cannot continue.");
                 return;
+            }
         }
 
         try {
@@ -181,12 +181,13 @@ public class LoginController {
             Parent root = loader.load();
 
             Object controller = loader.getController();
-            if (controller instanceof ExplorerDashboardController c) {
-                c.setUser(user);
-            } else if (controller instanceof ResearcherDashboardController c) {
-                c.setUser(user);
-            } else if (controller instanceof AdminDashboardController c) {
-                c.setUser(user);
+
+            if (controller instanceof ExplorerDashboardController explorerController) {
+                explorerController.setUser(user);
+            } else if (controller instanceof ResearcherDashboardController researcherController) {
+                researcherController.setUser(user);
+            } else if (controller instanceof AdminDashboardController adminController) {
+                adminController.setUser(user);
             }
 
             Stage stage = (Stage) loginButton.getScene().getWindow();
