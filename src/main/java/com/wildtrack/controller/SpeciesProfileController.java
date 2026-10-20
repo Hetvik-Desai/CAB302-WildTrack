@@ -11,6 +11,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import java.net.URL;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -99,6 +102,8 @@ public class SpeciesProfileController {
                         ? species.getConservationNotes()
                         : "No conservation notes available.");
 
+        loadPhotos(species);
+
         noDataLabel.setVisible(false);
     }
 
@@ -111,5 +116,46 @@ public class SpeciesProfileController {
         funFactsLabel.setText("");
         conservationStatusLabel.setText("");
         conservationNotesLabel.setText("");
+        clearPhotos();
+
+    }
+
+    @FXML private ImageView speciesImageView;
+    @FXML private ImageView galleryPhoto1;
+    @FXML private ImageView galleryPhoto2;
+    @FXML private ImageView galleryPhoto3;
+
+    private void loadPhotos(Species species) {
+        setPhoto(speciesImageView, speciesService.getMainPhotoPath(species));
+        setPhoto(galleryPhoto1, speciesService.getGalleryPhotoPath(species, 1));
+        setPhoto(galleryPhoto2, speciesService.getGalleryPhotoPath(species, 2));
+        setPhoto(galleryPhoto3, speciesService.getGalleryPhotoPath(species, 3));
+    }
+
+    private void setPhoto(ImageView view, String path) {
+        if (speciesService.photoExists(path)) {
+            URL url = getClass().getResource(path);
+            Image image = new Image(url.toExternalForm());
+            view.setImage(image);
+
+            double w = view.getFitWidth();
+            double h = view.getFitHeight();
+            double ratio = Math.max(w / image.getWidth(), h / image.getHeight());
+            double cropW = w / ratio;
+            double cropH = h / ratio;
+            view.setViewport(new javafx.geometry.Rectangle2D(
+                    (image.getWidth() - cropW) / 2,
+                    (image.getHeight() - cropH) / 2,
+                    cropW, cropH));
+        } else {
+            view.setImage(null);
+        }
+    }
+
+    private void clearPhotos() {
+        speciesImageView.setImage(null);
+        galleryPhoto1.setImage(null);
+        galleryPhoto2.setImage(null);
+        galleryPhoto3.setImage(null);
     }
 }

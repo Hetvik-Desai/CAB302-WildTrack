@@ -19,6 +19,9 @@
   no hardcoded per-species facts (Family/Weight/Length/etc.) since the
   species table doesn't store them and this screen must work for any
   species, not just Humpback Whale (US-E04: don't show fabricated info).
+  Photos are loaded from resources/images/species/<species>/ (one main
+  photo and three gallery photos); the grey "[ photo ]" box is shown
+  when a photo is missing.
   Migration section removed for now - that data belongs to
   migration_records, not species, and isn't wired up yet.
 -->
@@ -64,8 +67,8 @@
 
                     <StackPane prefWidth="320" prefHeight="220"
                                style="-fx-background-color: #dddddd; -fx-background-radius: 6;">
-                        <ImageView fx:id="speciesImageView" fitWidth="320" fitHeight="220" preserveRatio="true"/>
                         <Label text="[ photo ]" style="-fx-text-fill: #888888;"/>
+                        <ImageView fx:id="speciesImageView" fitWidth="320" fitHeight="220"/>
                     </StackPane>
 
                 </HBox>
@@ -97,18 +100,20 @@
             <Label text="Gallery" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px;"/>
         </StackPane>
 
-        <!-- ===== Gallery photo row (placeholders - no photo data in DB) ===== -->
-        <HBox spacing="12">
-            <StackPane prefWidth="220" prefHeight="140" style="-fx-background-color: #dddddd; -fx-background-radius: 4;">
-                <Label text="[ photo ]" style="-fx-text-fill: #888888;"/>
-            </StackPane>
-            <StackPane prefWidth="220" prefHeight="140" style="-fx-background-color: #dddddd; -fx-background-radius: 4;">
-                <Label text="[ photo ]" style="-fx-text-fill: #888888;"/>
-            </StackPane>
-            <StackPane prefWidth="220" prefHeight="140" style="-fx-background-color: #dddddd; -fx-background-radius: 4;">
-                <Label text="[ photo ]" style="-fx-text-fill: #888888;"/>
-            </StackPane>
-        </HBox>
+                <!-- ===== Gallery photo row (loaded from resources/images/species/<species>/; grey placeholder shown if a photo is missing) ===== -->                <HBox spacing="12">
+                    <StackPane prefWidth="220" prefHeight="140" style="-fx-background-color: #dddddd; -fx-background-radius: 4;">
+                        <Label text="[ photo ]" style="-fx-text-fill: #888888;"/>
+                        <ImageView fx:id="galleryPhoto1" fitWidth="220" fitHeight="140"/>
+                    </StackPane>
+                    <StackPane prefWidth="220" prefHeight="140" style="-fx-background-color: #dddddd; -fx-background-radius: 4;">
+                        <Label text="[ photo ]" style="-fx-text-fill: #888888;"/>
+                        <ImageView fx:id="galleryPhoto2" fitWidth="220" fitHeight="140"/>
+                    </StackPane>
+                    <StackPane prefWidth="220" prefHeight="140" style="-fx-background-color: #dddddd; -fx-background-radius: 4;">
+                        <Label text="[ photo ]" style="-fx-text-fill: #888888;"/>
+                        <ImageView fx:id="galleryPhoto3" fitWidth="220" fitHeight="140"/>
+                    </StackPane>
+                </HBox>
 
         <Label fx:id="noDataLabel" text="No data available." visible="false" style="-fx-text-fill: #cc0000;"/>
 
