@@ -41,4 +41,44 @@ class SpeciesServiceTest {
         List<Species> allSpecies = speciesService.getAllSpecies();
         assertFalse(allSpecies.isEmpty());
     }
+
+    private Species findSpecies(String commonName) {
+        return speciesService.getAllSpecies().stream()
+                .filter(s -> s.getCommonName().equals(commonName))
+                .findFirst()
+                .orElseThrow();
+    }
+
+    @Test
+    void getMainPhotoPath_returnsMainPhotoInSpeciesFolder() {
+        Species tern = findSpecies("Artic Tern");
+        assertEquals("/com/wildtrack/images/species/artic-tern/artic-tern.jpg",
+                speciesService.getMainPhotoPath(tern));
+    }
+
+    @Test
+    void getGalleryPhotoPath_returnsNumberedPhotoInSpeciesFolder() {
+        Species tern = findSpecies("Artic Tern");
+        assertEquals("/com/wildtrack/images/species/artic-tern/artic-tern-gallery-2.jpg",
+                speciesService.getGalleryPhotoPath(tern, 2));
+    }
+
+    @Test
+    void getGalleryPhotoPath_withNumberOutOfRange_throws() {
+        Species tern = findSpecies("Artic Tern");
+        assertThrows(IllegalArgumentException.class, () -> speciesService.getGalleryPhotoPath(tern, 0));
+        assertThrows(IllegalArgumentException.class, () -> speciesService.getGalleryPhotoPath(tern, 4));
+    }
+
+    @Test
+    void photoExists_forExistingPhoto_returnsTrue() {
+        Species tern = findSpecies("Artic Tern");
+        assertTrue(speciesService.photoExists(speciesService.getMainPhotoPath(tern)));
+    }
+
+    @Test
+    void photoExists_forMissingPhoto_returnsFalse() {
+        assertFalse(speciesService.photoExists("/com/wildtrack/images/species/no-such-species/none.jpg"));
+    }
+
 }
