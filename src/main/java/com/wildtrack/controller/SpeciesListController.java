@@ -65,7 +65,7 @@ public class SpeciesListController {
         imageView.setPreserveRatio(true);
 
         try {
-            String imagePath = "/com/wildtrack/images/species/" + getImageFileName(species.getCommonName());
+            String imagePath = speciesService.getMainPhotoPath(species);
             Image image = new Image(getClass().getResourceAsStream(imagePath));
             imageView.setImage(image);
 
@@ -128,10 +128,6 @@ public class SpeciesListController {
         card.setOnMouseClicked(event -> openSpeciesProfile(species.getSpeciesId()));
 
         return card;
-    }
-
-    private String getImageFileName(String commonName) {
-        return commonName.toLowerCase().replace(" ", "-") + ".jpg";
     }
 
     private void openSpeciesProfile(int speciesId) {
