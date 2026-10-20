@@ -56,8 +56,8 @@
                                    style="-fx-font-style: italic; -fx-text-fill: #666666; -fx-font-size: 14px;"/>
                         </VBox>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Button fx:id="backToSpeciesButton" text="Back to Species" onAction="#handleBackToSpecies"
-                                style="-fx-background-color: #30A7D7; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Button fx:id="backToSpeciesButton" text="← Back to Species" onAction="#handleBackToSpecies"
+                                style="-fx-background-color: white; -fx-text-fill: #30A7D7; -fx-font-size: 14px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand; -fx-border-color: #e0e0e0; -fx-border-radius: 8;"/>
                     </HBox>
 
                     <!-- ===== Overview (left) + photo (right) ===== -->
