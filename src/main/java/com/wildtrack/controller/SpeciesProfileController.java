@@ -14,6 +14,7 @@ import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import java.net.URL;
+import javafx.scene.layout.HBox;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -126,29 +127,27 @@ public class SpeciesProfileController {
     @FXML private ImageView galleryPhoto3;
 
     private void loadPhotos(Species species) {
-        setPhoto(speciesImageView, speciesService.getMainPhotoPath(species));
-        setPhoto(galleryPhoto1, speciesService.getGalleryPhotoPath(species, 1));
-        setPhoto(galleryPhoto2, speciesService.getGalleryPhotoPath(species, 2));
-        setPhoto(galleryPhoto3, speciesService.getGalleryPhotoPath(species, 3));
+        setPhoto(speciesImageView, speciesService.getMainPhotoPath(species), MAIN_RATIO);
+        setPhoto(galleryPhoto1, speciesService.getGalleryPhotoPath(species, 1), GALLERY_RATIO);
+        setPhoto(galleryPhoto2, speciesService.getGalleryPhotoPath(species, 2), GALLERY_RATIO);
+        setPhoto(galleryPhoto3, speciesService.getGalleryPhotoPath(species, 3), GALLERY_RATIO);
     }
 
-    private void setPhoto(ImageView view, String path) {
+    private void setPhoto(ImageView view, String path, double ratio) {
         if (speciesService.photoExists(path)) {
             URL url = getClass().getResource(path);
             Image image = new Image(url.toExternalForm());
             view.setImage(image);
 
-            double w = view.getFitWidth();
-            double h = view.getFitHeight();
-            double ratio = Math.max(w / image.getWidth(), h / image.getHeight());
-            double cropW = w / ratio;
-            double cropH = h / ratio;
+            double cropW = Math.min(image.getWidth(), image.getHeight() * ratio);
+            double cropH = cropW / ratio;
             view.setViewport(new javafx.geometry.Rectangle2D(
                     (image.getWidth() - cropW) / 2,
                     (image.getHeight() - cropH) / 2,
                     cropW, cropH));
         } else {
             view.setImage(null);
+            view.setViewport(null);
         }
     }
 
@@ -157,5 +156,18 @@ public class SpeciesProfileController {
         galleryPhoto1.setImage(null);
         galleryPhoto2.setImage(null);
         galleryPhoto3.setImage(null);
+    }
+
+    @FXML private HBox galleryRow;
+
+    private static final double MAIN_RATIO = 420.0 / 280.0;
+    private static final double GALLERY_RATIO = 2.0;
+
+    @FXML
+    private void initialize() {
+        for (ImageView view : new ImageView[]{galleryPhoto1, galleryPhoto2, galleryPhoto3}) {
+            view.fitWidthProperty().bind(galleryRow.widthProperty().subtract(32).divide(3));
+            view.fitHeightProperty().bind(view.fitWidthProperty().divide(GALLERY_RATIO));
+        }
     }
 }
