@@ -2,12 +2,11 @@
 
 <!--
   Researcher Tools screen for WildTrack
-  Layout matches the team's medium-fidelity design: It is currently missing the finer details of the actual images and updates section, however the boxes have been layed out
+  Layout matches the team's medium-fidelity design: It is currently missing the finer details of the actual images and updates section, however the boxes have been laid out
 -->
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.control.ScrollPane?>
@@ -15,7 +14,6 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TableColumn?>
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
