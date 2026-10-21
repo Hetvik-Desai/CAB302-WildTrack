@@ -10,6 +10,7 @@ import com.wildtrack.model.CorrelatedRow;
 import com.wildtrack.model.EnvironmentalData;
 import com.wildtrack.model.MigrationRecord;
 import com.wildtrack.model.User;
+import com.wildtrack.service.CorrelationService;
 import com.wildtrack.service.ResearchRecordFilter;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -158,9 +159,8 @@ public class ResearcherToolsController {
         List<String> regions = filtered.stream().map(MigrationRecord::getRegion).distinct().toList();
 
         List<EnvironmentalData> allEnvData = environmentalDataDAO.findByRegions(regions);
-        List<EnvironmentalData> filteredByType = allEnvData.stream().filter(e -> e.getVariableType().equalsIgnoreCase(selectedType)).toList();
 
-        List<CorrelatedRow> relevantData = findRelevantEnvironmentalData(filtered, filteredByType);
+        List<CorrelatedRow> relevantData = CorrelationService.buildRows(filtered, allEnvData, selectedType);
 
         //Once relevant data is found, it can be posted to table
         if (relevantData.isEmpty()) {
@@ -168,30 +168,6 @@ public class ResearcherToolsController {
         } else {
             displayCorrelationTable(relevantData);
         }
-    }
-
-    //Input for current time scope on days either side of migration movement compared to environmental data
-    private static final int TIME_SCOPE = 30;
-
-    private List<CorrelatedRow> findRelevantEnvironmentalData(List<MigrationRecord> migrationRecords, List<EnvironmentalData> allEnvData) {
-
-        List<CorrelatedRow> relevant = new ArrayList<>();
-
-        for (EnvironmentalData env : allEnvData) {
-            for (MigrationRecord record : migrationRecords) {
-                boolean sameRegion = env.getRegion().equalsIgnoreCase(record.getRegion());
-                boolean datesClose = env.getParsedDate() != null && record.getParsedDate() != null
-                        && Math.abs(ChronoUnit.DAYS.between(env.getParsedDate(), record.getParsedDate())) <= TIME_SCOPE;
-
-                if (sameRegion && datesClose) {
-                    relevant.add(new CorrelatedRow(
-                            env.getRegion(), record.getRecordDate(), env.getRecordedDate(),env.getValue(), env.getUnit()
-                    ));
-                    break;
-                }
-            }
-        }
-        return relevant;
     }
 
     private void showNoRelevantInformation(){

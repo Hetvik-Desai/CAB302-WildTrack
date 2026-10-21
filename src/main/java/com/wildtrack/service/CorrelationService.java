@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CorrelationService {
-    public static final int TIME_SCOPE = 30;
+    public static final int TIME_SCOPE = 30; //Input for current time scope on days either side of migration movement compared to environmental data
 
     public static List<CorrelatedRow> buildRows(List<MigrationRecord> records,
                                                 List<EnvironmentalData> envData,
