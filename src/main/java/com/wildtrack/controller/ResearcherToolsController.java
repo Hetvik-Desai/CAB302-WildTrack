@@ -10,6 +10,7 @@ import com.wildtrack.model.CorrelatedRow;
 import com.wildtrack.model.EnvironmentalData;
 import com.wildtrack.model.MigrationRecord;
 import com.wildtrack.model.User;
+import com.wildtrack.service.ResearchRecordFilter;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -63,6 +64,9 @@ public class ResearcherToolsController {
     //Populate combobox dropdown with possible species from database
     @FXML private ComboBox<MigrationRecordDAO.SpeciesOption> speciesDropdown;
     @FXML private ComboBox<String> environmentalTypeDropdown;
+    @FXML private ComboBox<String> regionDropdown;
+    @FXML private ComboBox<String> yearDropdown;
+    private boolean populatingFilters = false;
     private MigrationRecordDAO migrationRecordDAO;
     private EnvironmentalDataDAO environmentalDataDAO;
 
@@ -83,13 +87,24 @@ public class ResearcherToolsController {
         migrationRecordDAO = new SqliteMigrationRecordDAO(connectionProvider);
         environmentalDataDAO = new SqliteEnvironmentalDataDAO(connectionProvider);
 
-        //Add dropdown options from database --> event check for dropdown selection
-        List<MigrationRecordDAO.SpeciesOption> options = migrationRecordDAO.findActiveSpeciesOptions();
-        speciesDropdown.getItems().addAll(options);
+        //Add dropdown options from database
+        List<MigrationRecordDAO.SpeciesOption> speciesOptions = migrationRecordDAO.findActiveSpeciesOptions();
+        speciesDropdown.getItems().addAll(speciesOptions);
         environmentalTypeDropdown.getItems().addAll("rainfall", "temperature");
+        regionDropdown.getItems().add("All regions");
+        yearDropdown.getItems().addAll("All years", "2023", "2024");
 
+        regionDropdown.setValue("All regions");
+        yearDropdown.setValue("All years");
+
+        //Event check for dropdown selection
         environmentalTypeDropdown.setOnAction(event -> checkUpdateTable());
-        speciesDropdown.setOnAction(event -> checkUpdateTable());
+        speciesDropdown.setOnAction(event -> {
+            checkRegionOptions();
+            checkUpdateTable();
+        });
+        regionDropdown.setOnAction(event -> checkUpdateTable());
+        yearDropdown.setOnAction(event -> checkUpdateTable());
 
         regionColumn.setCellValueFactory(new PropertyValueFactory<>("region"));
         migrationDateColumn.setCellValueFactory(new PropertyValueFactory<>("migrationDate"));
@@ -98,8 +113,34 @@ public class ResearcherToolsController {
         unitColumn.setCellValueFactory(new PropertyValueFactory<>("unit"));
     }
 
+    //Check what regions are available when a new species is selected for region dropdown
+    private void checkRegionOptions(){
+        MigrationRecordDAO.SpeciesOption species = speciesDropdown.getValue();
+        if (species == null) {
+            return;
+        }
+
+        List<String> regions = migrationRecordDAO.findBySpeciesId(species.getSpeciesId()).stream()
+                .map(MigrationRecord::getRegion).distinct().sorted().toList();
+
+        List<String> options = new ArrayList<>();
+        options.add("All regions");
+        options.addAll(regions);
+
+        populatingFilters = true;
+        // Stops region dropdown from being empty after species change
+        try {
+            regionDropdown.getSelectionModel().clearSelection();   // clear currently selected option from dropdown
+            regionDropdown.setItems(FXCollections.observableArrayList(options));
+            regionDropdown.getSelectionModel().selectFirst();      // select index 0 which is always "All Regions"
+        } finally {
+            populatingFilters = false;                             // always reset the flag to stop the DAO from keeping this on forever
+        }
+    }
+
     //Check that both dropdowns are selected to trigger table updating
     private void checkUpdateTable(){
+        if (populatingFilters) return;
         MigrationRecordDAO.SpeciesOption selectedSpecies = speciesDropdown.getValue();
         String selectedType = environmentalTypeDropdown.getValue();
 
@@ -113,12 +154,14 @@ public class ResearcherToolsController {
     //Actual function to implement changes to table
     private void updateTable(MigrationRecordDAO.SpeciesOption selectedSpecies, String selectedType){
         List<MigrationRecord> records = migrationRecordDAO.findBySpeciesId(selectedSpecies.getSpeciesId());
-        List<String> regions = records.stream().map(MigrationRecord::getRegion).distinct().toList();
+        List<MigrationRecord> filtered = ResearchRecordFilter.filter(records, regionDropdown.getValue(), yearDropdown.getValue());
+
+        List<String> regions = filtered.stream().map(MigrationRecord::getRegion).distinct().toList();
 
         List<EnvironmentalData> allEnvData = environmentalDataDAO.findByRegions(regions);
         List<EnvironmentalData> filteredByType = allEnvData.stream().filter(e -> e.getVariableType().equalsIgnoreCase(selectedType)).toList();
 
-        List<CorrelatedRow> relevantData = findRelevantEnvironmentalData(records, filteredByType);
+        List<CorrelatedRow> relevantData = findRelevantEnvironmentalData(filtered, filteredByType);
 
         //Once relevant data is found, it can be posted to table
         if (relevantData.isEmpty()) {

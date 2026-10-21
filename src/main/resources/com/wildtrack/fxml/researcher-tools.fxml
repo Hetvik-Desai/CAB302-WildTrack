@@ -55,6 +55,14 @@
                         <Label text="Species:" styleClass="field-label"/>
                         <ComboBox fx:id="speciesDropdown" prefWidth="220" promptText="Select Species" />
                     </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Region:" styleClass="field-label"/>
+                        <ComboBox fx:id="regionDropdown" prefWidth="220" promptText="Select Region" />
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Year:" styleClass="field-label"/>
+                        <ComboBox fx:id="yearDropdown" prefWidth="220" promptText="Select Year" />
+                    </HBox>
                 </HBox>
 
                 <!-- Upper Section (Table) -->
