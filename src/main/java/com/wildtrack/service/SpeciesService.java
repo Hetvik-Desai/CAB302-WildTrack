@@ -85,6 +85,31 @@ public class SpeciesService {
         species.setConservationNotes(blankToNull(species.getConservationNotes()));
     }
 
+    public static final int GALLERY_SIZE = 3;
+
+    private static final String IMAGE_BASE = "/com/wildtrack/images/species/";
+
+    public String getMainPhotoPath(Species species) {
+        String slug = toSlug(species.getCommonName());
+        return IMAGE_BASE + slug + "/" + slug + ".jpg";
+    }
+
+    public String getGalleryPhotoPath(Species species, int number) {
+        if (number < 1 || number > GALLERY_SIZE) {
+            throw new IllegalArgumentException("Gallery photo number must be 1 to " + GALLERY_SIZE);
+        }
+        String slug = toSlug(species.getCommonName());
+        return IMAGE_BASE + slug + "/" + slug + "-gallery-" + number + ".jpg";
+    }
+
+    public boolean photoExists(String resourcePath) {
+        return getClass().getResource(resourcePath) != null;
+    }
+
+    private String toSlug(String name) {
+        return name.toLowerCase().trim().replaceAll("[^a-z0-9]+", "-");
+    }
+
     private String blankToNull(String value) {
         return value == null || value.isBlank() ? null : value.trim();
     }

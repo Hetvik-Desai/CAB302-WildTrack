@@ -9,7 +9,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -65,7 +64,7 @@ public class SpeciesListController {
         imageView.setPreserveRatio(true);
 
         try {
-            String imagePath = "/com/wildtrack/images/species/" + getImageFileName(species.getCommonName());
+            String imagePath = speciesService.getMainPhotoPath(species);
             Image image = new Image(getClass().getResourceAsStream(imagePath));
             imageView.setImage(image);
 
@@ -110,7 +109,8 @@ public class SpeciesListController {
                 ? species.getConservationStatus()
                 : "Status unavailable";
         Label statusLabel = new Label(statusText);
-        statusLabel.setStyle("-fx-text-fill: #dddddd; -fx-font-size: 13px;");
+        statusLabel.setStyle("-fx-text-fill: " + statusColor(species.getConservationStatus())
+                + "; -fx-font-size: 13px; -fx-font-weight: bold;");
 
         VBox darkTextBox = new VBox(3, nameLabel, statusLabel);
         darkTextBox.setMaxWidth(cardWidth);
@@ -128,10 +128,6 @@ public class SpeciesListController {
         card.setOnMouseClicked(event -> openSpeciesProfile(species.getSpeciesId()));
 
         return card;
-    }
-
-    private String getImageFileName(String commonName) {
-        return commonName.toLowerCase().replace(" ", "-") + ".jpg";
     }
 
     private void openSpeciesProfile(int speciesId) {
@@ -175,5 +171,19 @@ public class SpeciesListController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private String statusColor(String status) {
+        if (status == null) {
+            return "#dddddd";
+        }
+        return switch (status.toLowerCase().trim()) {
+            case "least concern" -> "#6fcf6f";
+            case "near threatened" -> "#c5e063";
+            case "vulnerable" -> "#ffd23f";
+            case "endangered" -> "#ff9f43";
+            case "critically endangered" -> "#ff6b6b";
+            default -> "#dddddd";
+        };
     }
 }

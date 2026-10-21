@@ -110,8 +110,7 @@
                         <HBox spacing="18">
                             <HBox styleClass="sighting-card" spacing="12">
                                 <ImageView fitWidth="92" fitHeight="82" preserveRatio="false">
-                                    <image><Image url="@../images/species/humpback-whale.jpg"/></image>
-                                </ImageView>
+                                    <image><Image url="@../images/species/humpback-whale/humpback-whale.jpg"/></image>                                </ImageView>
                                 <VBox alignment="CENTER_LEFT" spacing="6">
                                     <Label text="Humpback Whale" styleClass="sighting-title"/>
                                     <Label text="12 Aug 2026" styleClass="sighting-meta"/>
@@ -120,8 +119,7 @@
                             </HBox>
                             <HBox styleClass="sighting-card" spacing="12">
                                 <ImageView fitWidth="92" fitHeight="82" preserveRatio="false">
-                                    <image><Image url="@../images/species/loggerhead-turtle.jpg"/></image>
-                                </ImageView>
+                                    <image><Image url="@../images/species/loggerhead-turtle/loggerhead-turtle.jpg"/></image>                                </ImageView>
                                 <VBox alignment="CENTER_LEFT" spacing="6">
                                     <Label text="Loggerhead Turtle" styleClass="sighting-title"/>
                                     <Label text="08 Aug 2026" styleClass="sighting-meta"/>
@@ -130,8 +128,7 @@
                             </HBox>
                             <HBox styleClass="sighting-card" spacing="12">
                                 <ImageView fitWidth="92" fitHeight="82" preserveRatio="false">
-                                    <image><Image url="@../images/species/monarch-butterfly.jpg"/></image>
-                                </ImageView>
+                                    <image><Image url="@../images/species/monarch-butterfly/monarch-butterfly.jpg"/></image>                                </ImageView>
                                 <VBox alignment="CENTER_LEFT" spacing="6">
                                     <Label text="Monarch Butterfly" styleClass="sighting-title"/>
                                     <Label text="02 Aug 2026" styleClass="sighting-meta"/>
