@@ -22,7 +22,6 @@ import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,12 +31,10 @@ import java.util.List;
 
 public class ResearcherToolsController {
 
-    private User currentUser;
     @FXML private BorderPane rootPane;
     @FXML private NavBarController navBarController;
 
     public void setCurrentUser(User user){
-        this.currentUser = user;
         if (user.getRole() != User.Role.RESEARCHER && user.getRole() != User.Role.ADMIN) {
             //Block Access to Page -- Acts as Guard Clause
             denyEntry();
@@ -58,7 +55,6 @@ public class ResearcherToolsController {
         }
     }
 
-    @FXML private Hyperlink backButton;
     @FXML private Label errorLabel;
 
     //Populate combobox dropdown with possible species from database
@@ -177,26 +173,5 @@ public class ResearcherToolsController {
 
     private void displayCorrelationTable(List<CorrelatedRow> rows) {
         correlatedTable.setItems(FXCollections.observableArrayList(rows));
-    }
-
-    //Navigation
-    @FXML
-    private void handleBack() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/wildtrack/fxml/researcher-dashboard.fxml"));
-            Parent root = loader.load();
-
-            ResearcherDashboardController controller = loader.getController();
-            if (currentUser != null) {
-                controller.setUser(currentUser);
-            }
-
-            Stage stage = (Stage) backButton.getScene().getWindow();
-            stage.getScene().setRoot(root);
-            stage.setTitle("WildTrack - RESEARCHER");
-
-        } catch (IOException e) {
-            errorLabel.setText("Unable to return to the dashboard. Please try again later.");
-        }
     }
 }
