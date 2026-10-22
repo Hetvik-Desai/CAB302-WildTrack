@@ -1,9 +1,11 @@
 package com.wildtrack.service;
 
 import com.wildtrack.model.MigrationAlert;
-import com.wildtrack.model.MigrationAlert.AlertType;
 import com.wildtrack.model.MigrationRecord;
 import com.wildtrack.model.Sighting;
+import com.wildtrack.service.pattern.PatternDetector;
+import com.wildtrack.service.pattern.RouteShiftDetector;
+import com.wildtrack.service.pattern.TimingShiftDetector;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -15,22 +17,27 @@ import java.util.TreeMap;
  * Looks at one species' migration history and works out if anything "notable" changed
  * from one year to the next (US-R10, US-R11).
  *
- * This only compares two years if BOTH years actually have migration records - a year
- * with no data is just skipped, never treated as "the species didn't move" (US-S04 / US-R10 AC).
+ * This class only decides WHICH years are compared. It only compares two years if BOTH
+ * years actually have migration records - a year with no data is just skipped, never
+ * treated as "the species didn't move" (US-S04 / US-R10 AC).
  *
- * The thresholds below are a simple, defined rule the whole team can see and tweak -
- * they're not meant to be a perfect scientific model, just a clear, explainable trigger.
+ * WHAT counts as notable is decided by the PatternDetectors it is given (Strategy pattern).
+ * The thresholds live inside each detector - they're a simple, defined rule the whole team
+ * can see and tweak, not a perfect scientific model.
  */
 public class MigrationPatternAnalyzer {
 
-    // If a species arrives more than this many days earlier/later than last year, that's "notable".
-    private static final int TIMING_THRESHOLD_DAYS = 10;
+    private final List<PatternDetector> detectors;
 
-    // If a species' average location moves more than this many km year-on-year, that's "notable".
-    private static final double ROUTE_THRESHOLD_KM = 200.0;
+    /** Default setup used by the app: look for timing shifts, then route shifts. */
+    public MigrationPatternAnalyzer() {
+        this(List.of(new TimingShiftDetector(), new RouteShiftDetector()));
+    }
 
-    // Average radius of the Earth, used by the distance calculation below.
-    private static final double EARTH_RADIUS_KM = 6371.0;
+    /** Lets a caller (or a test) choose exactly which detectors run, in the order given. */
+    public MigrationPatternAnalyzer(List<PatternDetector> detectors) {
+        this.detectors = List.copyOf(detectors);
+    }
 
     /**
      * Builds the list of alerts for one species.
@@ -59,8 +66,10 @@ public class MigrationPatternAnalyzer {
             List<MigrationRecord> earlierRecords = recordsByYear.get(earlierYear);
             List<MigrationRecord> laterRecords = recordsByYear.get(laterYear);
 
-            checkTimingShift(speciesId, speciesName, earlierYear, laterYear, earlierRecords, laterRecords, alerts);
-            checkRouteShift(speciesId, speciesName, earlierYear, laterYear, earlierRecords, laterRecords, alerts);
+            for (PatternDetector detector : detectors) {
+                detector.detect(speciesId, speciesName, earlierYear, laterYear, earlierRecords, laterRecords)
+                        .ifPresent(alerts::add);
+            }
         }
 
         return alerts;
@@ -81,94 +90,6 @@ public class MigrationPatternAnalyzer {
                 .toList();
 
         return analyze(speciesId, speciesName, verifiedRecords);
-    }
-
-    // =====================================================================
-    // Timing shift
-    // =====================================================================
-
-    /** Compares the earliest ("arrival") record of each year and flags a big shift in day-of-year. */
-    private void checkTimingShift(int speciesId, String speciesName, int earlierYear, int laterYear,
-                                  List<MigrationRecord> earlierRecords, List<MigrationRecord> laterRecords,
-                                  List<MigrationAlert> alerts) {
-
-        LocalDate earlierArrival = findEarliestDate(earlierRecords);
-        LocalDate laterArrival = findEarliestDate(laterRecords);
-
-        // If either year's dates couldn't be parsed, there's nothing reliable to compare.
-        if (earlierArrival == null || laterArrival == null) {
-            return;
-        }
-
-        int dayDifference = Math.abs(laterArrival.getDayOfYear() - earlierArrival.getDayOfYear());
-
-        if (dayDifference >= TIMING_THRESHOLD_DAYS) {
-            String direction = laterArrival.getDayOfYear() > earlierArrival.getDayOfYear() ? "later" : "earlier";
-            String message = String.format(
-                    "%s's first recorded sighting in %d was %d days %s than in %d.",
-                    speciesName, laterYear, dayDifference, direction, earlierYear);
-
-            alerts.add(new MigrationAlert(speciesId, speciesName, AlertType.TIMING_SHIFT, message, earlierYear, laterYear));
-        }
-    }
-
-    /** Earliest (by parsed date) record in the list, or null if none of them have a usable date. */
-    private LocalDate findEarliestDate(List<MigrationRecord> records) {
-        LocalDate earliest = null;
-        for (MigrationRecord record : records) {
-            LocalDate parsed = record.getParsedDate();
-            if (parsed != null && (earliest == null || parsed.isBefore(earliest))) {
-                earliest = parsed;
-            }
-        }
-        return earliest;
-    }
-
-    // =====================================================================
-    // Route shift
-    // =====================================================================
-
-    /** Compares the average location of each year's records and flags a big jump in distance. */
-    private void checkRouteShift(int speciesId, String speciesName, int earlierYear, int laterYear,
-                                 List<MigrationRecord> earlierRecords, List<MigrationRecord> laterRecords,
-                                 List<MigrationAlert> alerts) {
-
-        double[] earlierCentre = averageLocation(earlierRecords);
-        double[] laterCentre = averageLocation(laterRecords);
-
-        double distanceKm = haversineDistanceKm(earlierCentre[0], earlierCentre[1], laterCentre[0], laterCentre[1]);
-
-        if (distanceKm >= ROUTE_THRESHOLD_KM) {
-            String message = String.format(
-                    "%s's average migration location shifted by about %.0f km between %d and %d.",
-                    speciesName, distanceKm, earlierYear, laterYear);
-
-            alerts.add(new MigrationAlert(speciesId, speciesName, AlertType.ROUTE_SHIFT, message, earlierYear, laterYear));
-        }
-    }
-
-    /** Returns {averageLatitude, averageLongitude} for a list of records. */
-    private double[] averageLocation(List<MigrationRecord> records) {
-        double totalLat = 0;
-        double totalLon = 0;
-        for (MigrationRecord record : records) {
-            totalLat += record.getLatitude();
-            totalLon += record.getLongitude();
-        }
-        return new double[]{totalLat / records.size(), totalLon / records.size()};
-    }
-
-    /** Standard great-circle distance between two lat/long points, in kilometres. */
-    private double haversineDistanceKm(double lat1, double lon1, double lat2, double lon2) {
-        double latDistance = Math.toRadians(lat2 - lat1);
-        double lonDistance = Math.toRadians(lon2 - lon1);
-
-        double a = Math.sin(latDistance / 2) * Math.sin(latDistance / 2)
-                + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
-                * Math.sin(lonDistance / 2) * Math.sin(lonDistance / 2);
-
-        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        return EARTH_RADIUS_KM * c;
     }
 
     // =====================================================================
