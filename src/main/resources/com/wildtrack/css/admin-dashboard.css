@@ -5,29 +5,19 @@
    assigns style classes. The look mirrors the Researcher dashboard: deep
    navy surfaces, a single blue accent, white text and soft muted-blue
    secondary text.
-
-   Layout of this file:
-     1. Theme palette (looked-up colours)
-     2. Root / page background
-     3. Header bar (brand, ADMIN badge, username, logout)
-     4. Page body and heading
-     5. Feature cards (icon, title, description, action button)
-     6. Footer
    ========================================================================== */
 
 
 /* ==========================================================================
-   1. THEME PALETTE
-   Looked-up colours are declared once here and reused everywhere below, so
-   the whole dashboard can be re-themed by editing only these values.
+   1. Theme
    ========================================================================== */
 .admin-dashboard {
     -wt-bg:            #070919;   /* page background (deepest navy)            */
     -wt-surface:       #0d1430;   /* header bar and card surface               */
-    -wt-surface-alt:   #101a3a;   /* lighter surface, used for gradients/pills */
+    -wt-surface-alt:   #101a3a;   /* lighter surface, used for gradients */
     -wt-border:        #22375d;   /* hairline borders and dividers             */
     -wt-border-hover:  #3b83c2;   /* border colour when a card is hovered      */
-    -wt-accent:        #367db8;   /* primary blue (matches Researcher buttons) */
+    -wt-accent:        #367db8;   /* primary blue                               */
     -wt-accent-hover:  #4592d1;   /* lighter blue for hover                    */
     -wt-accent-press:  #2c6a9f;   /* darker blue for pressed state             */
     -wt-accent-soft:   rgba(54, 125, 184, 0.16); /* translucent blue fill      */
@@ -39,7 +29,7 @@
 
 
 /* ==========================================================================
-   2. ROOT / PAGE BACKGROUND
+   2. Page Background
    ========================================================================== */
 .admin-dashboard {
     -fx-background-color: -wt-bg;
@@ -48,13 +38,11 @@
 
 
 /* ==========================================================================
-   3. HEADER BAR
-   A slim, full-width bar: brand on the left, user info and logout on the
-   right (the FXML places a growing Region between the two groups).
+   3. Header
    ========================================================================== */
 .admin-header {
     -fx-background-color: -wt-surface;
-    /* Hairline separator under the header (top, right, bottom, left) */
+    /* Separator under the header (top, right, bottom, left) */
     -fx-border-color: transparent transparent -wt-border transparent;
     -fx-border-width: 0 0 1 0;
     -fx-padding: 16 60 16 60;
@@ -74,10 +62,7 @@
     -fx-max-height: 44;
 }
 
-/* Brand globe icon. A Region drawn from an SVG outline (-fx-shape) and
-   filled with the brand blue, so it stays crisp at any size and needs no
-   image file or icon font. The outline is a globe with meridians and
-   latitude lines. Size matches the outline's square proportions. */
+/* Brand globe icon.*/
 .brand-globe {
     -fx-background-color: #1d7fc0;
     -fx-shape: "M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z";
@@ -95,7 +80,7 @@
     -fx-text-fill: -wt-text;
 }
 
-/* Small pill that tells the user which role's dashboard this is */
+/* Small text that tells the user which role's dashboard this is */
 .admin-badge {
     -fx-background-color: -wt-accent;
     -fx-background-radius: 14;
@@ -105,7 +90,7 @@
     -fx-text-fill: white;
 }
 
-/* Logged-in username, shown as a subtle outlined pill next to logout */
+/* Logged-in username */
 .username-label {
     -fx-background-color: -wt-surface-alt;
     -fx-background-radius: 20;
@@ -117,7 +102,7 @@
     -fx-text-fill: -wt-text;
 }
 
-/* Round white power button (same control as on the Researcher dashboard) */
+/* Round white power button */
 .logout-button {
     -fx-background-color: #f8f8fa;
     -fx-background-radius: 50%;
@@ -137,7 +122,6 @@
 .logout-button:hover   { -fx-background-color: #d6e4f4; }
 .logout-button:pressed { -fx-background-color: #b9d0ea; }
 
-/* Remove JavaFX's default blue focus halo; replace with a clear thin ring */
 .logout-button:focused {
     -fx-background-insets: 0;
     -fx-border-color: -wt-accent-hover;
@@ -147,16 +131,15 @@
 
 
 /* ==========================================================================
-   4. PAGE BODY AND HEADING
-   The body stacks: heading block -> card row -> (spacer) -> footer.
+   4. Page Body and Heading
    ========================================================================== */
 .dashboard-body {
     -fx-background-color: linear-gradient(to bottom, #080a1a, -wt-bg);
     -fx-padding: 48 80 28 80;
-    -fx-spacing: 40;          /* gap between heading, cards and footer */
+    -fx-spacing: 40;/* gap between heading, cards and footer */
 }
 
-/* Heading block gets a blue accent bar on its left edge for structure */
+
 .dashboard-heading {
     -fx-border-color: transparent transparent transparent -wt-accent;
     -fx-border-width: 0 0 0 4;
@@ -184,12 +167,11 @@
 
 
 /* ==========================================================================
-   5. FEATURE CARDS
+   5. Features
    Three equal-width cards in one row. Every card shares the same structure
-   so they line up perfectly:  icon -> title -> description -> button.
    ========================================================================== */
 .admin-card-row {
-    -fx-spacing: 28;          /* gutter between cards */
+    -fx-spacing: 28;/* space between cards */
 }
 
 .admin-card {
@@ -201,21 +183,18 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 18, 0.1, 0, 6);
     -fx-padding: 32 30 30 30;
     -fx-spacing: 14;
-    /* Identical preferred width + horizontal grow = three equal columns,
-       regardless of how long each card's description text is. */
     -fx-pref-width: 300;
     -fx-min-width: 240;
     -fx-max-width: infinity;
     -fx-min-height: 330;
 }
 
-/* Gentle hover feedback: brighter border and a deeper shadow */
+/* Gentle hover feedback: bright border and a deep shadow */
 .admin-card:hover {
     -fx-border-color: -wt-border-hover;
     -fx-effect: dropshadow(gaussian, rgba(54, 125, 184, 0.35), 22, 0.1, 0, 8);
 }
 
-/* Round icon "well": translucent blue fill with a solid blue outline */
 .card-icon {
     -fx-alignment: center;
     -fx-background-color: -wt-accent-soft;
@@ -231,35 +210,30 @@
     -fx-max-height: 76;
 }
 
-/* Shared look for the three feature icons: a light-blue fill. Each icon is
-   a Region shaped by an SVG outline (-fx-shape), so no icon font is needed
-   and they render identically on every machine. */
 .card-icon-glyph {
     -fx-background-color: #cfe6fa;
-    -fx-background-radius: 0;   /* shape is drawn by -fx-shape, not a rounded box */
-    -fx-padding: 0;             /* padding would shrink the drawn icon */
-    -fx-scale-shape: true;      /* stretch the outline to the Region's size */
-    -fx-position-shape: true;   /* keep the outline centred in the Region */
+    -fx-background-radius: 0;
+    -fx-padding: 0;
+    -fx-scale-shape: true;
+    -fx-position-shape: true;
 }
 
-/* Each outline gets its own width/height that matches its natural aspect
-   ratio; otherwise JavaFX would stretch the shape to fill a square. */
 
-/* Users & Roles: two people (a group of accounts) */
+/* Users & Roles */
 .icon-users {
     -fx-shape: "M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z";
     -fx-min-width: 46;  -fx-pref-width: 46;  -fx-max-width: 46;
     -fx-min-height: 29; -fx-pref-height: 29; -fx-max-height: 29;
 }
 
-/* Species & Migration Data: an animal paw print (wildlife) */
+/* Species & Migration Data */
 .icon-species {
     -fx-shape: "M2.4 11a1.9 2.5 0 1 0 3.8 0a1.9 2.5 0 1 0 -3.8 0zM6.699999999999999 6.3a2 2.8 0 1 0 4 0a2 2.8 0 1 0 -4 0zM13.3 6.3a2 2.8 0 1 0 4 0a2 2.8 0 1 0 -4 0zM17.8 11a1.9 2.5 0 1 0 3.8 0a1.9 2.5 0 1 0 -3.8 0zM12 11.5c-2.6 0-5.5 2.8-5.5 5.6 0 1.8 1.3 2.9 2.9 2.9 1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c1.6 0 2.9-1.1 2.9-2.9 0-2.8-2.9-5.6-5.5-5.6z";
     -fx-min-width: 40;  -fx-pref-width: 40;  -fx-max-width: 40;
     -fx-min-height: 34; -fx-pref-height: 34; -fx-max-height: 34;
 }
 
-/* Review Sightings & Reports: an eye (observing / reviewing sightings) */
+/* Review Sightings & Reports */
 .icon-sightings {
     -fx-shape: "M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z";
     -fx-min-width: 46;  -fx-pref-width: 46;  -fx-max-width: 46;
@@ -270,7 +244,7 @@
     -fx-font-size: 22;
     -fx-font-weight: bold;
     -fx-text-fill: -wt-text;
-    -fx-padding: 8 0 0 0;     /* breathing room between icon and title */
+    -fx-padding: 8 0 0 0;     /* space between icon and title */
 }
 
 .card-description {
@@ -279,7 +253,7 @@
     -fx-text-fill: -wt-text-muted;
 }
 
-/* Primary action: full card width, so all three buttons are identical */
+
 .card-action {
     -fx-background-color: -wt-accent;
     -fx-background-radius: 10;
@@ -299,7 +273,7 @@
     -fx-background-color: -wt-accent-press;
 }
 
-/* Keyboard focus: swap the default halo for a light ring (accessibility) */
+
 .card-action:focused {
     -fx-background-insets: 0;
     -fx-border-color: #bfdcf5;
@@ -309,7 +283,7 @@
 
 
 /* ==========================================================================
-   6. FOOTER
+   6. Footer
    ========================================================================== */
 .signed-in-label {
     -fx-font-size: 13;

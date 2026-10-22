@@ -1,0 +1,500 @@
+/* ==========================================================================
+   WildTrack - Admin > Species and Migration Data (species-management.fxml)
+   Presentation for the screen where admins manage species records and
+   their migration records (two tabs: Species, Migration records).
+   The FXML only assigns style classes, nothing is styled inline.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Theme
+   ========================================================================== */
+.species-management {
+    -wt-bg:            #070919;   /* page background (deepest navy)            */
+    -wt-surface:       #0d1430;   /* header bar, cards and table surface        */
+    -wt-surface-alt:   #101a3a;   /* lighter surface: inputs, table header      */
+    -wt-border:        #22375d;   /* hairline borders and dividers              */
+    -wt-border-hover:  #3b83c2;   /* brighter border for hover / focus          */
+    -wt-accent:        #367db8;   /* primary blue                               */
+    -wt-accent-hover:  #4592d1;   /* lighter blue for hover                     */
+    -wt-accent-press:  #2c6a9f;   /* darker blue for pressed state              */
+    -wt-accent-soft:   rgba(54, 125, 184, 0.16);  /* translucent blue fill      */
+    -wt-text:          #f7f8fc;   /* primary text                               */
+    -wt-text-muted:    #8eadcf;   /* secondary text                             */
+    -wt-text-faint:    #6384b3;   /* tertiary text, prompt text                 */
+    -wt-error:         #f3b4af;   /* destructive / error tint                   */
+    -wt-warning:       #f2cf8a;   /* "flag / caution" tint                      */
+}
+
+
+/* ==========================================================================
+   2. Page Background
+   ========================================================================== */
+.species-management {
+    -fx-background-color: -wt-bg;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ==========================================================================
+   3. Header
+   ========================================================================== */
+.page-header {
+    -fx-background-color: -wt-surface;
+    -fx-border-color: transparent transparent -wt-border transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 18 60 18 60;
+    -fx-spacing: 14;
+}
+
+/* Title and buttons share one baseline-aligned row */
+.header-row {
+    -fx-alignment: center-left;
+    -fx-spacing: 12;
+}
+
+.page-title {
+    -fx-font-size: 26;
+    -fx-font-weight: bold;
+    -fx-text-fill: -wt-text;
+}
+
+/* Status message */
+.status-label {
+    -fx-background-color: -wt-accent-soft;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent transparent transparent -wt-accent;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-radius: 10;
+    -fx-font-size: 14;
+    -fx-padding: 10 16 10 16;
+    -fx-text-fill: #cfe6fa;
+    -fx-max-width: infinity;
+}
+
+
+/* ==========================================================================
+   4. Tabs
+   ========================================================================== */
+.species-management .tab-pane > .tab-header-area {
+    -fx-padding: 0 60 0 60;     /* line the first tab up with the page content */
+}
+
+.species-management .tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: -wt-surface;
+    -fx-border-color: transparent transparent -wt-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.species-management .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent transparent transparent transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-padding: 10 24 8 24;
+}
+
+.species-management .tab .tab-label {
+    -fx-font-size: 15;
+    -fx-font-weight: bold;
+    -fx-text-fill: -wt-text-muted;
+}
+
+.species-management .tab:hover .tab-label {
+    -fx-text-fill: #cfe6fa;
+}
+
+/* Selected tab: bright label plus a blue underline */
+.species-management .tab:selected {
+    -fx-border-color: transparent transparent -wt-accent transparent;
+}
+
+.species-management .tab:selected .tab-label {
+    -fx-text-fill: -wt-text;
+}
+
+.species-management .tab-pane:focused > .tab-header-area > .headers-region > .tab .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+/* The area under the tabs stays transparent so the page gradient shows */
+.species-management .tab-pane > .tab-content-area {
+    -fx-background-color: transparent;
+}
+
+
+/* ==========================================================================
+   5. Tab pages, Scrolling And Form Layout
+   ========================================================================== */
+.tab-page {
+    -fx-background-color: linear-gradient(to bottom, #080a1a, -wt-bg);
+    -fx-padding: 28 60 32 60;
+    -fx-spacing: 18;
+}
+
+/* ScrollPane (species tabs): transparent so the page background shows. */
+.species-management .scroll-pane {
+    -fx-background: -wt-bg;
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.species-management .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Short explanatory sentence above a table */
+.tab-hint {
+    -fx-font-size: 15;
+    -fx-text-fill: -wt-text-muted;
+}
+
+/* Two-column form: labels on the left, inputs on the right */
+.form-grid {
+    -fx-hgap: 16;
+    -fx-vgap: 14;
+    -fx-padding: 4 0 0 0;
+}
+
+/* Field captions. Labels placed directly in a GridPane are matched by type */
+GridPane > .label,
+.field-label {
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+    -fx-text-fill: -wt-text-muted;
+}
+
+/* Row of action buttons under a form or table */
+.button-row {
+    -fx-alignment: center-left;
+    -fx-spacing: 12;
+    -fx-padding: 4 0 0 0;
+}
+
+
+/* ==========================================================================
+   6. Text Inputs, Text Areas and Combo boxes
+   ========================================================================== */
+.species-management .text-field,
+.species-management .text-area,
+.species-management .combo-box-base {
+    -fx-control-inner-background: -wt-surface-alt;
+    -fx-background-color: -wt-surface-alt;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-border-color: -wt-border;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-font-size: 14;
+    -fx-text-fill: -wt-text;
+    -fx-prompt-text-fill: -wt-text-faint;
+    -fx-highlight-fill: rgba(54, 125, 184, 0.55);    /* selected-text colour */
+    -fx-highlight-text-fill: white;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.species-management .text-field {
+    -fx-padding: 9 12 9 12;
+}
+
+.species-management .text-field:hover,
+.species-management .text-area:hover,
+.species-management .combo-box-base:hover {
+    -fx-border-color: #2f5688;
+}
+
+.species-management .text-field:focused,
+.species-management .text-area:focused,
+.species-management .combo-box-base:focused {
+    -fx-border-color: -wt-border-hover;
+    -fx-effect: dropshadow(gaussian, rgba(54, 125, 184, 0.35), 8, 0.2, 0, 0);
+}
+
+.species-management .text-field:disabled,
+.species-management .text-area:disabled,
+.species-management .combo-box-base:disabled {
+    -fx-opacity: 0.5;
+}
+
+.species-management .text-area {
+    -fx-padding: 0;
+}
+
+.species-management .text-area .content {
+    -fx-background-color: -wt-surface-alt;
+    -fx-background-radius: 8;
+    -fx-padding: 6 8 6 8;
+}
+
+.species-management .text-area .scroll-pane {
+    -fx-background-color: transparent;
+}
+
+/* ComboBox: selected value, arrow and the drop-down list */
+.species-management .combo-box-base {
+    -fx-padding: 3 0 3 4;
+}
+
+.species-management .combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -wt-text;
+    -fx-prompt-text-fill: -wt-text-faint;
+}
+
+.species-management .combo-box-base > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 10 0 10;
+}
+
+.species-management .combo-box-base > .arrow-button > .arrow {
+    -fx-background-color: -wt-text-muted;
+}
+
+.combo-box-popup > .list-view {
+    /* Drop-down list: opens in its own window outside the root */
+    -fx-background-color: #0d1430;
+    -fx-background-radius: 8;
+    -fx-border-color: #22375d;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 14, 0.1, 0, 4);
+}
+
+.combo-box-popup > .list-view .list-cell {
+    -fx-background-color: #0d1430;
+    -fx-text-fill: #f7f8fc;
+    -fx-padding: 8 12 8 12;
+}
+
+.combo-box-popup > .list-view .list-cell:filled:hover {
+    -fx-background-color: rgba(54, 125, 184, 0.30);
+}
+
+.combo-box-popup > .list-view .list-cell:filled:selected {
+    -fx-background-color: #367db8;
+    -fx-text-fill: white;
+}
+
+
+/* ==========================================================================
+   7. Buttons
+   ========================================================================== */
+.primary-button,
+.secondary-button,
+.warning-button,
+.danger-button,
+.back-button {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.5;
+    -fx-cursor: hand;
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+}
+
+/* Primary: solid blue, same as the dashboard's card buttons */
+.primary-button {
+    -fx-background-color: -wt-accent;
+    -fx-border-color: -wt-accent;
+    -fx-text-fill: white;
+}
+.primary-button:hover   { -fx-background-color: -wt-accent-hover; -fx-border-color: -wt-accent-hover; }
+.primary-button:pressed { -fx-background-color: -wt-accent-press; -fx-border-color: -wt-accent-press; }
+
+/* Secondary and back: transparent with a blue outline */
+.secondary-button,
+.back-button {
+    -fx-background-color: transparent;
+    -fx-border-color: -wt-accent;
+    -fx-text-fill: #cfe6fa;
+}
+.secondary-button:hover,
+.back-button:hover   { -fx-background-color: -wt-accent-soft; }
+.secondary-button:pressed,
+.back-button:pressed { -fx-background-color: rgba(54, 125, 184, 0.30); }
+
+/* Warning: amber tint for "flag"-style decisions */
+.warning-button {
+    -fx-background-color: rgba(240, 185, 80, 0.14);
+    -fx-border-color: #c9973f;
+    -fx-text-fill: -wt-warning;
+}
+.warning-button:hover   { -fx-background-color: rgba(240, 185, 80, 0.28); }
+.warning-button:pressed { -fx-background-color: rgba(240, 185, 80, 0.38); }
+
+/* Danger: red tint for deactivate / delete / reject */
+.danger-button {
+    -fx-background-color: rgba(243, 120, 110, 0.16);
+    -fx-border-color: #c0605a;
+    -fx-text-fill: -wt-error;
+}
+.danger-button:hover   { -fx-background-color: rgba(243, 120, 110, 0.30); }
+.danger-button:pressed { -fx-background-color: rgba(243, 120, 110, 0.40); }
+
+/* Keyboard focus: thin light ring */
+.primary-button:focused,
+.secondary-button:focused,
+.warning-button:focused,
+.danger-button:focused,
+.back-button:focused {
+    -fx-background-insets: 0;
+    -fx-border-color: #bfdcf5;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled,
+.warning-button:disabled,
+.danger-button:disabled,
+.back-button:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+
+/* ==========================================================================
+   8. Data Tables
+   ========================================================================== */
+
+/* Container: card surface, border and shadow */
+.data-table {
+    -fx-control-inner-background:     -wt-surface;
+    -fx-control-inner-background-alt: #0f1736;
+    -fx-selection-bar:                rgba(54, 125, 184, 0.35);
+    -fx-selection-bar-non-focused:    rgba(54, 125, 184, 0.22);
+    -fx-table-cell-border-color:      transparent;
+    -fx-text-background-color:        -wt-text;
+
+    -fx-background-color: -wt-surface;
+    -fx-background-radius: 16;
+    -fx-background-insets: 0;
+    -fx-border-color: -wt-border;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 18, 0.1, 0, 6);
+    -fx-padding: 1;            /* keeps square child corners inside the border */
+    -fx-min-height: 240;       /* always room for 4 rows */
+}
+
+.data-table:disabled { -fx-opacity: 0.55; }
+
+/* Column header row */
+.data-table .column-header-background {
+    -fx-background-color: -wt-surface-alt;
+    -fx-background-radius: 15 15 0 0;     /* follows the card's rounded top */
+    -fx-border-color: transparent transparent -wt-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.data-table .column-header,
+.data-table .filler {
+    -fx-background-color: -wt-surface-alt;
+    -fx-border-color: transparent;
+    -fx-size: 46;                          /* header row height */
+    -fx-padding: 0 0 0 16;                 /* same indent as cells so text lines up */
+}
+
+.data-table .column-header .label {
+    -fx-font-size: 13;
+    -fx-font-weight: bold;
+    -fx-text-fill: -wt-text-muted;
+    -fx-alignment: center-left;
+    -fx-padding: 0;
+}
+
+.data-table .column-header .arrow {
+    -fx-background-color: -wt-accent-hover;     /* sort-direction arrow */
+}
+
+/* Rows and cells */
+.data-table .table-row-cell {
+    -fx-cell-size: 50;                          /* comfortable row height */
+    -fx-background-color: -wt-surface;
+    -fx-border-color: transparent transparent -wt-border transparent;
+    -fx-border-width: 0 0 1 0;                  /* hairline between rows */
+}
+
+.data-table .table-row-cell:odd {
+    -fx-background-color: #0f1736;
+}
+
+.data-table .table-row-cell:filled:hover {
+    -fx-background-color: rgba(54, 125, 184, 0.14);
+}
+
+.data-table .table-row-cell:filled:selected {
+    -fx-background-color: rgba(54, 125, 184, 0.35);
+}
+
+.data-table:focused .table-row-cell:filled:selected {
+    -fx-background-color: rgba(54, 125, 184, 0.45);
+}
+
+/* Empty rows below the data blend into the card, with no lines */
+.data-table .table-row-cell:empty {
+    -fx-background-color: -wt-surface;
+    -fx-border-color: transparent;
+}
+
+.data-table .table-cell,
+.data-table .table-row-cell:filled:selected .table-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.data-table .table-cell {
+    -fx-alignment: center-left;
+    -fx-font-size: 14;
+    -fx-padding: 0 0 0 16;
+    -fx-text-fill: -wt-text;
+}
+
+/* Keep text readable inside selected rows */
+.data-table .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/* Empty-table message and corner */
+.data-table .placeholder .label {
+    -fx-font-size: 15;
+    -fx-text-fill: -wt-text-muted;
+}
+
+.data-table .corner {
+    -fx-background-color: -wt-surface-alt;
+}
+
+
+/* ==========================================================================
+   9. Scroll Bars
+   ========================================================================== */
+.species-management .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.species-management .scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.species-management .scroll-bar .thumb {
+    -fx-background-color: #2a4c80;
+    -fx-background-radius: 6;
+}
+
+.species-management .scroll-bar .thumb:hover {
+    -fx-background-color: -wt-accent;
+}
+
+.species-management .scroll-bar .increment-button,
+.species-management .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.species-management .scroll-bar .increment-arrow,
+.species-management .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}

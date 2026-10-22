@@ -1,0 +1,326 @@
+/* ==========================================================================
+   WildTrack - Admin > User Management (UserManagementView.fxml)
+   Presentation for the user management screen. It reuses the visual language
+   of the Admin dashboard (admin-dashboard.css): deep navy surfaces, one blue
+   accent, white primary text and soft blue-grey secondary text, so moving
+   between the two screens feels like one product.
+   The FXML only assigns style classes, nothing is styled inline.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Theme
+   ========================================================================== */
+.user-management {
+    -wt-bg:            #070919;   /* page background (deepest navy)            */
+    -wt-surface:       #0d1430;   /* header bar and table surface               */
+    -wt-surface-alt:   #101a3a;   /* lighter surface: table header, zebra rows  */
+    -wt-border:        #22375d;   /* hairline borders and dividers              */
+    -wt-border-hover:  #3b83c2;   /* brighter border for hover / focus          */
+    -wt-accent:        #367db8;   /* primary blue                               */
+    -wt-accent-hover:  #4592d1;   /* lighter blue for hover                     */
+    -wt-accent-press:  #2c6a9f;   /* darker blue for pressed state              */
+    -wt-accent-soft:   rgba(54, 125, 184, 0.16);  /* translucent blue fill      */
+    -wt-text:          #f7f8fc;   /* primary text                               */
+    -wt-text-muted:    #8eadcf;   /* secondary text                             */
+    -wt-text-faint:    #6384b3;   /* tertiary text                              */
+    -wt-error:         #f3b4af;   /* warnings / access messages                 */
+}
+
+
+/* ==========================================================================
+   2. Root
+   ========================================================================== */
+.user-management {
+    -fx-background-color: -wt-bg;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ==========================================================================
+   3. Header
+   ========================================================================== */
+.um-header {
+    -fx-background-color: -wt-surface;
+    -fx-border-color: transparent transparent -wt-border transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 14 60 14 60;
+    -fx-spacing: 14;
+}
+
+/* Back button */
+.back-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-border-color: -wt-accent;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.5;
+    -fx-cursor: hand;
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18 8 18;
+    -fx-text-fill: #cfe6fa;
+}
+
+.back-button:hover   { -fx-background-color: -wt-accent-soft; }
+.back-button:pressed { -fx-background-color: rgba(54, 125, 184, 0.30); }
+
+/* The button starts disabled until the navigator supplies an Admin identity. */
+.back-button:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+.back-button:focused {
+    -fx-background-insets: 0;
+    -fx-border-color: #bfdcf5;
+}
+
+/* Breadcrumb: muted parent trail, bright current page */
+.breadcrumb-parent {
+    -fx-font-size: 15;
+    -fx-text-fill: -wt-text-muted;
+}
+
+.breadcrumb-current {
+    -fx-font-size: 15;
+    -fx-font-weight: bold;
+    -fx-text-fill: -wt-text;
+}
+
+
+/* ==========================================================================
+   4. Page Body
+   ========================================================================== */
+.um-body {
+    -fx-background-color: linear-gradient(to bottom, #080a1a, -wt-bg);
+    -fx-padding: 32 60 32 60;
+    -fx-spacing: 18;
+}
+
+/* Notice banner shown until an Admin identity is supplied. */
+.access-message {
+    -fx-background-color: rgba(243, 180, 175, 0.10);
+    -fx-background-radius: 10;
+    -fx-border-color: transparent transparent transparent -wt-error;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-radius: 10;
+    -fx-font-size: 14;
+    -fx-padding: 12 18 12 18;
+    -fx-text-fill: -wt-error;
+    -fx-max-width: infinity;   /* stretch the banner across the full width */
+}
+
+
+/* ==========================================================================
+   5. User Table
+   ========================================================================== */
+
+/* Container: card surface, border and shadow */
+.user-table {
+    -fx-control-inner-background:     -wt-surface;
+    -fx-control-inner-background-alt: #0f1736;               /* zebra stripe */
+    -fx-selection-bar:                rgba(54, 125, 184, 0.35);
+    -fx-selection-bar-non-focused:    rgba(54, 125, 184, 0.22);
+    -fx-table-cell-border-color:      transparent;
+    -fx-text-background-color:        -wt-text;
+
+    -fx-background-color: -wt-surface;
+    -fx-background-radius: 16;
+    -fx-background-insets: 0;
+    -fx-border-color: -wt-border;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 18, 0.1, 0, 6);
+    -fx-padding: 1;            /* keeps square child corners inside the border */
+}
+
+/* Greyed-out look while the table is disabled */
+.user-table:disabled { -fx-opacity: 0.55; }
+
+/* Column header row */
+.user-table .column-header-background {
+    -fx-background-color: -wt-surface-alt;
+    -fx-background-radius: 15 15 0 0;     /* follows the card's rounded top */
+    -fx-border-color: transparent transparent -wt-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.user-table .column-header,
+.user-table .filler {
+    -fx-background-color: -wt-surface-alt;
+    -fx-border-color: transparent;
+    -fx-size: 46;                          /* header row height */
+    -fx-padding: 0 0 0 16;                 /* same left indent as .table-cell */
+}
+
+.user-table .column-header .label {
+    -fx-font-size: 13;
+    -fx-font-weight: bold;
+    -fx-text-fill: -wt-text-muted;
+    -fx-alignment: center-left;
+    -fx-padding: 0;
+}
+
+/* Sort-direction arrow in the header uses the accent blue */
+.user-table .column-header .arrow {
+    -fx-background-color: -wt-accent-hover;
+}
+
+/* Rows and cells  */
+.user-table .table-row-cell {
+    -fx-cell-size: 54;                      /* comfortable row height */
+    -fx-background-color: -wt-surface;
+    -fx-border-color: transparent transparent -wt-border transparent;
+    -fx-border-width: 0 0 1 0;              /* hairline between rows */
+}
+
+/* Zebra striping for easier scanning across wide rows */
+.user-table .table-row-cell:odd {
+    -fx-background-color: #0f1736;
+}
+
+/* Hover highlight */
+.user-table .table-row-cell:filled:hover {
+    -fx-background-color: rgba(54, 125, 184, 0.14);
+}
+
+/* Selected row: stronger blue tint */
+.user-table .table-row-cell:filled:selected {
+    -fx-background-color: rgba(54, 125, 184, 0.35);
+}
+
+.user-table:focused .table-row-cell:filled:selected {
+    -fx-background-color: rgba(54, 125, 184, 0.45);
+}
+
+/* Empty rows below the data */
+.user-table .table-row-cell:empty {
+    -fx-background-color: -wt-surface;
+    -fx-border-color: transparent;
+}
+
+.user-table .table-cell,
+.user-table .table-row-cell:filled:selected .table-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.user-table .table-cell {
+    -fx-alignment: center-left;
+    -fx-font-size: 14;
+    -fx-padding: 0 0 0 16;
+    -fx-text-fill: -wt-text;
+}
+
+/* Text colour inside selected rows */
+.user-table .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/* Empty-table message */
+.user-table .placeholder .label {
+    -fx-font-size: 15;
+    -fx-text-fill: -wt-text-muted;
+}
+
+/* Square area where the header meets the scroll bar */
+.user-table .corner {
+    -fx-background-color: -wt-surface-alt;
+}
+
+
+/* ==========================================================================
+   6. Controls inside the table cells
+   ========================================================================== */
+
+.user-table .table-cell HBox {
+    -fx-alignment: center-left;
+    -fx-spacing: 8;
+}
+
+/* Compact primary button (e.g. "Edit", "Save", "Change role") */
+.user-table .table-cell .button {
+    -fx-background-color: -wt-accent;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-font-size: 13;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+    -fx-text-fill: white;
+}
+
+.user-table .table-cell .button:hover   { -fx-background-color: -wt-accent-hover; }
+.user-table .table-cell .button:pressed { -fx-background-color: -wt-accent-press; }
+
+.user-table .table-cell .button:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+.user-table .table-cell .button.danger-button {
+    -fx-background-color: rgba(243, 120, 110, 0.18);
+    -fx-border-color: #c0605a;
+    -fx-border-radius: 8;
+    -fx-text-fill: -wt-error;
+}
+
+.user-table .table-cell .button.danger-button:hover {
+    -fx-background-color: rgba(243, 120, 110, 0.32);
+}
+
+/* Role drop-down */
+.user-table .table-cell .combo-box-base {
+    -fx-background-color: -wt-surface-alt;
+    -fx-background-radius: 8;
+    -fx-border-color: -wt-border;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+}
+
+.user-table .table-cell .combo-box-base:hover {
+    -fx-border-color: -wt-border-hover;
+}
+
+.user-table .table-cell .combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -wt-text;
+}
+
+.user-table .table-cell .combo-box-base .arrow {
+    -fx-background-color: -wt-text-muted;
+}
+
+
+/* ==========================================================================
+   7. Scroll Bars
+   ========================================================================== */
+.user-table .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.user-table .scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.user-table .scroll-bar .thumb {
+    -fx-background-color: #2a4c80;
+    -fx-background-radius: 6;
+}
+
+.user-table .scroll-bar .thumb:hover {
+    -fx-background-color: -wt-accent;
+}
+
+.user-table .scroll-bar .increment-button,
+.user-table .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.user-table .scroll-bar .increment-arrow,
+.user-table .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
