@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.control.cell.PropertyValueFactory?>
 <?import javafx.scene.layout.*?>
@@ -9,15 +8,17 @@
   (US-A02, US-A03, US-A04, US-A05).
 -->
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.wildtrack.controller.SpeciesManagementController">
+            fx:controller="com.wildtrack.controller.SpeciesManagementController"
+            stylesheets="@../css/species-management.css" styleClass="species-management">
 
     <!-- Header bar: title, status message (updated by the controller after
      every action), and navigation back to the admin dashboard. -->
-    <top><VBox spacing="8" style="-fx-background-color: #10182b;">
-        <padding><Insets top="14" right="20" bottom="14" left="20"/></padding>
-        <Label text="Species and migration data" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
-        <Label fx:id="statusLabel" text="Select a species or migration record to edit." wrapText="true" style="-fx-text-fill: #d7e5f5;"/>
-        <Button text="Back to Admin dashboard" onAction="#handleBack"/>
+    <top><VBox styleClass="page-header">
+        <HBox styleClass="header-row">
+            <Label text="Species and migration data" styleClass="page-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button text="Back to Admin dashboard" onAction="#handleBack" styleClass="back-button"/>
+        </HBox>
+        <Label fx:id="statusLabel" text="Select a species or migration record to edit." wrapText="true" styleClass="status-label"/>
     </VBox></top>
 
     <!-- Two tabs share one controller: Species (create/edit/deactivate species)
@@ -27,19 +28,19 @@
 
             <!-- Species tab: table of existing species above, a form below for creating a new one or editing the row selected in the table. -->
             <Tab text="Species">
-                <ScrollPane fitToWidth="true"><VBox spacing="10">
-                    <padding><Insets top="14" right="18" bottom="14" left="18"/></padding>
+                <ScrollPane fitToWidth="true"><VBox styleClass="tab-page">
 
                     <!-- Columns bound via PropertyValueFactory to Species getters (getCommonName, getScientificName, getConservationStatus).
                     Selecting a row calls showSpecies() in the controller, which fills the form fields below. -->
-                    <TableView fx:id="speciesTable" prefHeight="175">
+                    <TableView fx:id="speciesTable" prefHeight="175" styleClass="data-table">
                         <columns>
                             <TableColumn text="Common name" prefWidth="180"><cellValueFactory><PropertyValueFactory property="commonName"/></cellValueFactory></TableColumn>
                             <TableColumn text="Scientific name" prefWidth="200"><cellValueFactory><PropertyValueFactory property="scientificName"/></cellValueFactory></TableColumn>
                             <TableColumn text="Conservation" prefWidth="140"><cellValueFactory><PropertyValueFactory property="conservationStatus"/></cellValueFactory></TableColumn>
                         </columns>
+                        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
                     </TableView>
-                    <GridPane hgap="10" vgap="8">
+                    <GridPane styleClass="form-grid">
                         <columnConstraints><ColumnConstraints minWidth="130"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
                         <Label text="Common name *" GridPane.rowIndex="0"/><TextField fx:id="commonNameField" promptText="e.g. Humpback whale" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
                         <Label text="Scientific name *" GridPane.rowIndex="1"/><TextField fx:id="scientificNameField" promptText="e.g. Megaptera novaeangliae" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
@@ -51,17 +52,16 @@
 
                     <!-- New species clears the form (handleNewSpecies); Save creates or updates depending on whether a row is selected (handleSaveSpecies);
                     Deactivate soft-deletes the selected row after a confirmation dialog (handleDeactivateSpecies) - there is no hard-delete for species. -->
-                    <HBox spacing="8"><Button text="New species" onAction="#handleNewSpecies"/><Button text="Save species" onAction="#handleSaveSpecies" defaultButton="true"/><Button text="Deactivate selected species" onAction="#handleDeactivateSpecies"/></HBox>
+                    <HBox styleClass="button-row"><Button text="New species" onAction="#handleNewSpecies" styleClass="secondary-button"/><Button text="Save species" onAction="#handleSaveSpecies" defaultButton="true" styleClass="primary-button"/><Button text="Deactivate selected species" onAction="#handleDeactivateSpecies" styleClass="danger-button"/></HBox>
                 </VBox></ScrollPane>
             </Tab>
 
             <!-- Migration records tab: same list-above/form-below pattern as Species, but this one supports a real delete,
             since migration points don't need the "retain linked data" guarantee species do. -->
             <Tab text="Migration records">
-                <ScrollPane fitToWidth="true"><VBox spacing="10">
-                    <padding><Insets top="14" right="18" bottom="14" left="18"/></padding>
-                    <TableView fx:id="migrationTable" prefHeight="220"/>
-                    <GridPane hgap="10" vgap="8">
+                <ScrollPane fitToWidth="true"><VBox styleClass="tab-page">
+                    <TableView fx:id="migrationTable" prefHeight="220" styleClass="data-table"><columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy></TableView>
+                    <GridPane styleClass="form-grid">
                         <columnConstraints><ColumnConstraints minWidth="130"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
                         <Label text="Species *" GridPane.rowIndex="0"/><ComboBox fx:id="migrationSpeciesBox" promptText="Select species" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
                         <Label text="Region" GridPane.rowIndex="1"/><TextField fx:id="regionField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
@@ -71,7 +71,7 @@
                         <Label text="Sequence order" GridPane.rowIndex="5"/><TextField fx:id="sequenceField" promptText="Optional non-negative integer" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
                         <Label text="Notes" GridPane.rowIndex="6"/><TextArea fx:id="notesField" prefRowCount="2" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
                     </GridPane>
-                    <HBox spacing="8"><Button text="New record" onAction="#handleNewMigration"/><Button text="Save record" onAction="#handleSaveMigration"/><Button text="Delete selected record" onAction="#handleDeleteMigration"/></HBox>
+                    <HBox styleClass="button-row"><Button text="New record" onAction="#handleNewMigration" styleClass="secondary-button"/><Button text="Save record" onAction="#handleSaveMigration" styleClass="primary-button"/><Button text="Delete selected record" onAction="#handleDeleteMigration" styleClass="danger-button"/></HBox>
                 </VBox></ScrollPane>
             </Tab>
         </tabs>

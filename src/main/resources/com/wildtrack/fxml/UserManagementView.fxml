@@ -13,53 +13,44 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.geometry.Insets?>
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.wildtrack.controller.UserManagementController"
-            style="-fx-background-color: #0c1220;">
+            stylesheets="@../css/Usermanagementview.css" styleClass="user-management">
 
     <!-- ============ breadcrumb / back navigation ============ -->
     <top>
-        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #10182b;">
-            <padding>
-                <Insets top="12" right="20" bottom="12" left="20"/>
-            </padding>
+        <HBox alignment="CENTER_LEFT" styleClass="um-header">
 
             <!-- Disabled until an Admin identity is supplied by the navigator. -->
-            <Button fx:id="backButton" text="&lt; Back" onAction="#handleBack" disable="true"
-                    style="-fx-background-color: transparent; -fx-text-fill: #8b93a3; -fx-cursor: hand;"/>
+            <Button fx:id="backButton" text="Back to Admin dashboard" onAction="#handleBack" disable="true" styleClass="back-button"/>
 
-            <Label text="Admin dashboard / " style="-fx-text-fill: #8b93a3; -fx-font-size: 11px;"/>
-            <Label text="User management" style="-fx-text-fill: #f2f3f5; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+            <Label text="Admin dashboard / " styleClass="breadcrumb-parent"/>
+            <Label text="User management" styleClass="breadcrumb-current"/>
         </HBox>
     </top>
 
     <!-- ============ CENTER: the actual user table ============ -->
     <center>
-        <VBox spacing="8">
-            <BorderPane.margin>
-                <Insets top="16" right="24" bottom="16" left="24"/>
-            </BorderPane.margin>
+        <VBox styleClass="um-body">
 
             <!-- Shown until an Admin identity is supplied, including direct FXML loads. -->
-            <Label fx:id="accessMessage" text="Admin access is required to view user management."
-                   style="-fx-text-fill: #d85a30; -fx-font-size: 13px;"/>
+            <Label fx:id="accessMessage" text="Admin access is required to view user management." wrapText="true" styleClass="access-message"/>
 
-            <TableView fx:id="userTable" disable="true" style="-fx-background-color: #141b2d;">
+            <TableView fx:id="userTable" disable="true" styleClass="user-table" VBox.vgrow="ALWAYS">
 
-            <columns>
+                <columns>
 
-                <TableColumn fx:id="usernameColumn" text="Username" prefWidth="160"/>
-                <TableColumn fx:id="roleColumn" text="Role" prefWidth="120"/>
+                    <TableColumn fx:id="usernameColumn" text="Username" prefWidth="160"/>
+                    <TableColumn fx:id="roleColumn" text="Role" prefWidth="120"/>
 
-                <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="220"/>
-            </columns>
+                    <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="220"/>
+                </columns>
 
-            <columnResizePolicy>
-                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
-            </columnResizePolicy>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
             </TableView>
         </VBox>
     </center>
