@@ -1,4 +1,3 @@
-/*
 package com.wildtrack.service.pattern;
 
 import com.wildtrack.model.MigrationAlert;
@@ -9,12 +8,10 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-*/
 /**
  * Flags a species whose first recorded sighting of the year moved a lot in the
  * calendar compared with the year before (US-R10).
- *//*
-
+ */
 public class TimingShiftDetector implements PatternDetector {
 
     // If a species arrives this many days earlier/later than last year, that's "notable".
@@ -48,9 +45,7 @@ public class TimingShiftDetector implements PatternDetector {
                 message, earlierYear, laterYear));
     }
 
-    */
-/** Earliest (by parsed date) record in the list, or null if none of them have a usable date. *//*
-
+    /** Earliest (by parsed date) record in the list, or null if none of them have a usable date. */
     private LocalDate findEarliestDate(List<MigrationRecord> records) {
         LocalDate earliest = null;
         for (MigrationRecord record : records) {
@@ -62,4 +57,3 @@ public class TimingShiftDetector implements PatternDetector {
         return earliest;
     }
 }
-*/

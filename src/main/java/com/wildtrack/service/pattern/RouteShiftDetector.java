@@ -1,4 +1,3 @@
-/*
 package com.wildtrack.service.pattern;
 
 import com.wildtrack.model.MigrationAlert;
@@ -8,12 +7,10 @@ import com.wildtrack.model.MigrationRecord;
 import java.util.List;
 import java.util.Optional;
 
-*/
 /**
  * Flags a species whose average recorded location moved a long way compared
  * with the year before (US-R10).
- *//*
-
+ */
 public class RouteShiftDetector implements PatternDetector {
 
     // If a species' average location moves more than this many km year-on-year, that's "notable".
@@ -44,9 +41,7 @@ public class RouteShiftDetector implements PatternDetector {
                 message, earlierYear, laterYear));
     }
 
-    */
-/** Returns {averageLatitude, averageLongitude} for a list of records. *//*
-
+    /** Returns {averageLatitude, averageLongitude} for a list of records. */
     private double[] averageLocation(List<MigrationRecord> records) {
         double totalLat = 0;
         double totalLon = 0;
@@ -57,9 +52,7 @@ public class RouteShiftDetector implements PatternDetector {
         return new double[]{totalLat / records.size(), totalLon / records.size()};
     }
 
-    */
-/** Standard great-circle distance between two lat/long points, in kilometres. *//*
-
+    /** Standard great-circle distance between two lat/long points, in kilometres. */
     private double haversineDistanceKm(double lat1, double lon1, double lat2, double lon2) {
         double latDistance = Math.toRadians(lat2 - lat1);
         double lonDistance = Math.toRadians(lon2 - lon1);
@@ -72,4 +65,3 @@ public class RouteShiftDetector implements PatternDetector {
         return EARTH_RADIUS_KM * c;
     }
 }
-*/
