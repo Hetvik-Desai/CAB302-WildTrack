@@ -19,6 +19,7 @@ import java.io.IOException;
 public class AdminDashboardController {
     @FXML private Label welcomeLabel;
     @FXML private Label statusLabel;
+    @FXML private Label usernameLabel;
     @FXML private Button userManagementButton;
     @FXML private Button speciesManagementButton;
     @FXML private Button contentManagementButton;
@@ -28,7 +29,7 @@ public class AdminDashboardController {
 
     public void setUser(User user) {
         this.currentUser = user;
-        welcomeLabel.setText("Welcome, " + user.getUsername() + "!");
+        usernameLabel.setText(user.getUsername());
         statusLabel.setText("");
         // The button should only be usable by an Admin. The check in the
         // handler below is still required because a disabled button alone
