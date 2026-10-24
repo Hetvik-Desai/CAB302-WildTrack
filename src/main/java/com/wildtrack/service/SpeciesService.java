@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Validates and persists species records managed by an Admin (US-A02, US-A03, US-A04/US-A05).
+ * Validates and persists species records managed by an Admin.
  * createSpecies() and updateSpecies() share validateSpecies(),
  * which also runs the duplicate-name check against existing records.
  */

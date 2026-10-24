@@ -10,7 +10,7 @@ import java.util.Optional;
 
 /**
  * Flags a species whose first recorded sighting of the year moved a lot in the
- * calendar compared with the year before (US-R10).
+ * calendar compared with the year before.
  */
 public class TimingShiftDetector implements PatternDetector {
 

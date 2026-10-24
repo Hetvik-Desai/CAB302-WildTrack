@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Tests each PatternDetector on its own (US-R10), without going through the analyzer.
+ * Tests each PatternDetector on its own, without going through the analyzer.
  */
 class PatternDetectorTest {
 
@@ -23,7 +23,7 @@ class PatternDetectorTest {
         return record;
     }
 
-    // ---------------------------------------------------------------- timing
+    // ------------------ timing ----------------------------------------------
 
     @Test
     void timingDetector_returnsEmpty_whenShiftIsUnderThreshold() {
@@ -65,7 +65,7 @@ class PatternDetectorTest {
         assertTrue(alert.isEmpty());
     }
 
-    // ----------------------------------------------------------------- route
+    // ------------------------- route ----------------------------------------
 
     @Test
     void routeDetector_returnsEmpty_whenLocationBarelyMoves() {

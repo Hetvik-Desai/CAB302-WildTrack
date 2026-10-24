@@ -15,13 +15,13 @@ import java.util.TreeMap;
 
 /**
  * Looks at one species' migration history and works out if anything "notable" changed
- * from one year to the next (US-R10, US-R11).
+ * from one year to the next.
  *
- * This class only decides WHICH years are compared. It only compares two years if BOTH
+ * This class only decides Which years are compared. It only compares two years if BOTH
  * years actually have migration records - a year with no data is just skipped, never
- * treated as "the species didn't move" (US-S04 / US-R10 AC).
+ * treated as "the species didn't move".
  *
- * WHAT counts as notable is decided by the PatternDetectors it is given (Strategy pattern).
+ * What counts as notable is decided by the PatternDetectors it is given (Strategy pattern).
  * The thresholds live inside each detector - they're a simple, defined rule the whole team
  * can see and tweak, not a perfect scientific model.
  */
@@ -77,8 +77,7 @@ public class MigrationPatternAnalyzer {
 
     /**
      * Runs the normal migration-pattern analysis over citizen sighting data.
-     *
-     * US-A10 requires flagged/rejected sightings to be handled appropriately, so
+     * requires flagged/rejected sightings to be handled appropriately, so
      * only VERIFIED sightings are converted into analysis records. The original
      * sighting rows remain unchanged; this method just filters out unreliable
      * data before it can create false timing or route alerts.

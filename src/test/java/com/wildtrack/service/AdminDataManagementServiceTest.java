@@ -14,9 +14,9 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Sprint 4 M4 tests for US-A02, US-A03, and US-A05.
- * DAO fakes make these tests and prevent test data being written to SQLite.
- * Services under test are constructed via their DAO-accepting constructors (constructor injection),
+ * Tests for admin species and migration record management.
+ * Fake DAOs are used so no test data is written to SQLite.
+ * The services are built with their DAO constructors (constructor injection).
  */
 class AdminDataManagementServiceTest {
 
@@ -175,7 +175,6 @@ class AdminDataManagementServiceTest {
         return record;
     }
 
-    // lets tests run without a real database and lets us inspect what was inserted/updated.
     // lets tests run without a real database and lets us inspect what was inserted/updated.
     private static final class FakeSpeciesDAO implements SpeciesDAO {
         final List<Species> active = new ArrayList<>();

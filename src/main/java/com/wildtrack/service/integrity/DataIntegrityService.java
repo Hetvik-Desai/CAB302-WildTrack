@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Runs a set of IntegrityRules and collects their findings (US-A11).
+ * Runs a set of IntegrityRules and collects their findings.
  * Admin-only. Each rule is its own class (Strategy pattern), so a new check
  * is added by writing a new rule, not by changing this service.
  */

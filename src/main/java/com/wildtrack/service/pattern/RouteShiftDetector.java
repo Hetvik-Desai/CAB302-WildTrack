@@ -8,8 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Flags a species whose average recorded location moved a long way compared
- * with the year before (US-R10).
+ * Flags a species whose average recorded location moved a long way compared with the year before..
  */
 public class RouteShiftDetector implements PatternDetector {
 

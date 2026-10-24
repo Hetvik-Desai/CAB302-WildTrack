@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Characterisation tests for US-A04 / US-A11, run against a real temporary SQLite database.
+ * Characterisation tests, run against a real temporary SQLite database.
  * They describe behaviour that already exists: deactivating a species hides it from
  * active lists but keeps its migration and sighting rows.
  */
@@ -30,6 +30,7 @@ class SqliteSpeciesDAOTest {
     private SqliteMigrationRecordDAO migrationDAO;
     private SqliteSightingDAO sightingDAO;
 
+    // Create a fresh database and DAOs before each test.
     @BeforeEach
     void setUp() {
         provider = TestDatabase.create(tempDir);

@@ -3,7 +3,7 @@ package com.wildtrack.service.integrity;
 import java.util.List;
 
 /**
- * One data-integrity check (US-A11). Each rule is its own class, so a new check
+ * One data-integrity check. Each rule is its own class, so a new check
  * can be added without changing DataIntegrityService.
  */
 public interface IntegrityRule {

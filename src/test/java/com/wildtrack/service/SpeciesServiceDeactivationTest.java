@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Tests for US-A04: only an active Admin can deactivate a species.
+ * Tests for only an active Admin can deactivate a species.
  * Uses a recording fake DAO so no database is needed.
  */
 class SpeciesServiceDeactivationTest {

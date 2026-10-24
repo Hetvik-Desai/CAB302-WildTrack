@@ -1,9 +1,9 @@
 package com.wildtrack.model;
 
 /**
- * One detected "notable change" in a species' migration pattern (US-R10/US-R11).
- * This isn't stored in the database - MigrationPatternAnalyzer builds fresh section of alerts panel in
- * Migration History Screen.
+ * One notable change detected in a species' migration pattern (e.g. a timing or route shift).
+ * Alerts are not stored in the database. MigrationPatternAnalyzer builds them fresh each time
+ * for the alerts panel on the Migration History screen.
  */
 public class MigrationAlert {
 

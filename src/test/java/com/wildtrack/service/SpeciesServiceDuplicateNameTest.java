@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Tests for US-A04 / US-A11: duplicate-name checks must also count deactivated species.
+ * Tests for duplicate-name checks must also count deactivated species.
  * Species 1 is active, species 2 has been deactivated.
  */
 class SpeciesServiceDuplicateNameTest {
@@ -57,7 +57,7 @@ class SpeciesServiceDuplicateNameTest {
         assertTrue(dao.updated.isEmpty());
     }
 
-    // The next three already pass today. They guard against the fix breaking normal behaviour.
+    // The next three already pass. They guard against the fix breaking normal behaviour.
 
     @Test
     void createIsStillRejectedWhenNameMatchesActiveSpecies() {

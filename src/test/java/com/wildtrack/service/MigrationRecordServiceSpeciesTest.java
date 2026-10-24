@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Tests for US-A11: migration records must belong to an active species.
+ * Tests for migration records must belong to an active species.
  * Species 1 is active, species 2 has been deactivated (so it is not in the active list).
  */
 class MigrationRecordServiceSpeciesTest {
