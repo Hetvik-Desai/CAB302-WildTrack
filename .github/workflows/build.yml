@@ -1,5 +1,30 @@
+# =============================================================================
+# WildTrack - Continuous Integration (CI) Workflow
+#
+# Purpose:
+#   Automatically builds the WildTrack JavaFX application and runs the full
+#   test suite whenever code changes are pushed to main or proposed through a
+#   pull request. This catches broken builds and failing tests early, so
+#   problems are found before they reach the shared main branch.
+#
+# Pipeline summary:
+#   1. Check out the repository
+#   2. Set up Java 17 (with Maven dependency caching)
+#   3. Recreate the local SQLite database from the shared SQL scripts
+#   4. Compile, run tests and generate Javadoc with Maven
+#   5. Upload the submission deliverables or test reports if something fails
+# =============================================================================
+
 name: Build and Test
 
+# -----------------------------------------------------------------------------
+# Triggers
+#   - push to main:     verifies the main branch is always in a working state.
+#   - pull_request:     verifies a teammate's changes Before they are merged,
+#                       supporting our branching and code review workflow.
+#   - workflow_dispatch: allows the team to run the pipeline manually from the
+#                       GitHub Actions tab (e.g. before a release or demo).
+# -----------------------------------------------------------------------------
 on:
   push:
     branches: [ main ]
@@ -9,11 +34,19 @@ on:
 
 jobs:
   build:
+    # Run on the latest Ubuntu runner provided by GitHub. A clean machine each
+    # time confirms the project builds without relying on anyone's local setup.
     runs-on: ubuntu-latest
     steps:
+      # Step 1: Download the repository source code onto the runner so that
+      # the later steps have files to build and test.
       - name: Check out code
         uses: actions/checkout@v4
 
+      # Step 2: Install Java 17 to match the version required in our README.
+      # Using the Temurin (Eclipse Adoptium) distribution keeps the build
+      # consistent across the team. 'cache: maven' stores downloaded
+      # dependencies between runs, which speeds up the pipeline considerably.
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -21,15 +54,32 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
+      # Step 3: Build the local SQLite database.
+      # data/wildtrack.db is not committed to Git (it is local to each
+      # developer), so the runner must generate it from our shared scripts.
+      # schema.sql creates the tables and seed_data.sql inserts the test
+      # accounts and sample records that the tests depend on (e.g. the seeded
+      # Explorer, Researcher and Admin users). The order matters: the schema
+      # must exist before data can be inserted.
       - name: Create local database
         run: |
           mkdir -p data
           sqlite3 data/wildtrack.db < src/main/resources/com/wildtrack/sql/schema.sql
           sqlite3 data/wildtrack.db < src/main/resources/com/wildtrack/sql/seed_data.sql
 
+      # Step 4: Compile the code, run all unit tests and generate Javadoc.
+      # 'verify' runs every Maven phase up to and including verification, so
+      # the build fails if the code does not compile or any test fails.
+      # '--batch-mode' removes interactive output and download progress bars,
+      # keeping the CI logs clean and easy to read.
       - name: Build, test, and generate Javadoc
         run: mvn --batch-mode clean verify
 
+      # Step 5a: On a successful build, save the packaged JAR and the test
+      # reports as a downloadable artifact. These are the submission
+      # deliverables, so the team can retrieve a verified build directly from
+      # GitHub. 'if-no-files-found: error' fails the step if the JAR is
+      # missing, so we never upload an empty or incomplete submission.
       - name: Upload submission deliverables
         if: success()
         uses: actions/upload-artifact@v4
@@ -40,6 +90,12 @@ jobs:
             target/surefire-reports/
           if-no-files-found: error
 
+      # Step 5b: If any earlier step fails, upload the Surefire test reports
+      # so the team can see exactly which tests failed and why, without
+      # needing to reproduce the failure locally. 'if-no-files-found: warn'
+      # is used here because a failure (e.g. a compile error) may happen
+      # before any reports exist, and we do not want this step to hide the
+      # original problem with a second error.
       - name: Upload test reports on failure
         if: failure()
         uses: actions/upload-artifact@v4
