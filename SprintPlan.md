@@ -25,7 +25,7 @@ Estimates are story points representing relative effort. Status reflects real pr
 |---|-------------------------------------------------------------------------------------------|---|---|---|-------------------|---|
 | US-S01 | Login authenticates against DB                                                            | Must | 3 | 1 | M5                |  Done |
 | US-S02 | Route user to correct role dashboard                                                      | Must | 3 | 1 | M5                |  Done |
-| US-S03 | Session/role persists correctly                                                           | Must | 2 | 1 | M5                |  Done |
+| US-S03 | Session and Role handling                                                           | Must | 2 | 1 | M5                |  Done |
 | US-S04 | Handle missing/empty data gracefully                                                      | Should | 3 | 3 & 6 | All (own feature) |  Done |
 | US-S05 | Handle app errors without technical detail leaking to user                                | Should | 3 | 6 | All (own feature) |  Done |
 | US-S06 | Role-based dashboard navigation (click "WildTrack" in navbar to return to role dashboard) | Should | 3 | 5 | M2                | Done - added after user testing |
@@ -73,8 +73,8 @@ Estimates are story points representing relative effort. Status reflects real pr
 | US-A06 | List users + assigned roles | Must | 5 | 2 | M5 |  Done |
 | US-A07 | Admin-gated role assignment | Must | 3 | 3 | M5 |  Done |
 | US-A08 | Review sighting/report queue | Should | 5 | 5 | M5 |  Done |
-| US-A09 | Flag/reject content | Should | 3 | 5 | M5 |  Done |
-| US-A10 | Resolve reports | Could | 3 | 5 | M5 |  Done |
+| US-A09 | Moderate Reported content | Should | 3 | 5 | M5 |  Done |
+| US-A10 | Flag/Reject sightings | Could | 3 | 5 | M5 |  Done |
 | US-A11 | Data integrity across species/migration/sighting links | Should | 3 | 5 & 6 | M4 |  Done |
 
 ---
@@ -135,7 +135,7 @@ Estimates are story points representing relative effort. Status reflects real pr
 | All | End-to-end integration pass across all 3 personas                                                      | Done |
 
 **Sprint outcome - checkpoint evidence:**
-- 14 Must-have stories closed (`US-S01`-`US-S03`, `US-R01`, `US-E01`, `US-E04`, `US-E05`, `US-R08`, `US-R09`, `US-R10`, `US-R11`, `US-A06`, `US-A07`)
+- 13 Must-have stories closed (`US-S01`-`US-S03`, `US-R01`, `US-E01`, `US-E04`, `US-E05`, `US-R08`, `US-R09`, `US-R10`, `US-R11`, `US-A06`, `US-A07`)
 - App is demoable start-to-finish for all three roles
 
 **Retrospective:**
