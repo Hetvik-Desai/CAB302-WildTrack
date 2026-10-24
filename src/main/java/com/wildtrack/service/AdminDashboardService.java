@@ -9,23 +9,35 @@ import java.util.List;
 /**
  * Decides who may open the Admin dashboard and which sections it shows (US-A01).
  *
- * RED-PHASE: this only exists so the test class compiles. Every method
- * deliberately returns a "do nothing" answer so the tests fail on their
- * assertions. The real logic is added one test at a time (green phase).
+ * Keeping this logic in a service (not the controller) means the access rules
+ * can be unit tested without starting JavaFX, and every Admin screen can reuse
+ * the same checks. The service has no database access: it only inspects the
+ * User object already held in the session.
  *
  * @author M5 (Hetvik)
  */
 public class AdminDashboardService {
 
-    /** Why a dashboard request was granted or refused. */
+    /**
+     * Why a dashboard request was granted or refused. Using an enum instead of
+     * strings or booleans lets callers and tests tell the failure reasons apart.
+     */
     public enum AccessOutcome {
+        /** The user is an active Admin. */
         GRANTED,
+        /** No user is in the session (null). */
         NOT_LOGGED_IN,
+        /** The account exists but has been deactivated. */
         INACTIVE,
+        /** The account is active but has the Explorer or Researcher role. */
         NOT_ADMIN
     }
 
-    /** Result of an access check, in the same style as LoginController.AuthResult. */
+    /**
+     * Result of an access check, in the same style as LoginController.AuthResult.
+     * The message is written for the end user, so it does not expose technical
+     * detail (US-S05).
+     */
     public static class AccessResult {
         public final AccessOutcome outcome;
         public final String message;
@@ -36,7 +48,11 @@ public class AdminDashboardService {
         }
     }
 
-    /** The areas an Admin can navigate to from the dashboard. */
+    /**
+     * The areas an Admin can navigate to from the dashboard. Each constant
+     * carries the label shown in the UI, so the section list and its wording
+     * are defined in one place.
+     */
     public enum AdminSection {
         USER_MANAGEMENT("Manage users and roles"),
         SPECIES_MANAGEMENT("Manage species and migration data"),
@@ -53,7 +69,16 @@ public class AdminDashboardService {
         }
     }
 
-    /** Full access check with an outcome and a user-facing message. */
+    /**
+     * Full access check with an outcome and a user-facing message.
+     *
+     * The checks run from least to most specific: a missing user, then a
+     * deactivated account, then the wrong role. The null check must stay first
+     * because the later checks would otherwise throw a NullPointerException.
+     *
+     * @param user the session user, which may be null if nobody is logged in
+     * @return an AccessResult describing whether access is granted and why
+     */
     public AccessResult checkAccess(User user) {
         if (user == null) {
             return new AccessResult(
@@ -62,6 +87,7 @@ public class AdminDashboardService {
             );
         }
 
+        // A deactivated Admin must not keep access, even though their role is still ADMIN.
         if (!user.isActive()) {
             return new AccessResult(
                     AccessOutcome.INACTIVE,
@@ -82,12 +108,19 @@ public class AdminDashboardService {
         );
     }
 
-    /** Convenience wrapper: true only if checkAccess would grant access. */
+    /**
+     * Convenience wrapper: true only if checkAccess would grant access.
+     * Used by the controller when it only needs a yes/no answer.
+     */
     public boolean canAccess(User user) {
         return checkAccess(user).outcome == AccessOutcome.GRANTED;
     }
 
-    /** Sections the given user may see on the dashboard (empty if access is denied). */
+    /**
+     * Sections the given user may see on the dashboard (empty if access is denied).
+     * Returning an empty list rather than null means callers can loop over the
+     * result safely without a null check.
+     */
     public List<AdminSection> getNavigationSections(User user) {
         if (!canAccess(user)) {
             return Collections.emptyList();

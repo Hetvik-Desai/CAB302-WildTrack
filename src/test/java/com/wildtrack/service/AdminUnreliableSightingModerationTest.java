@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.fail;
  *
  * This user story focuses on the quality-control decision after an Admin decides a submitted sighting is
  * unreliable. These tests deliberately describe the next behaviour before the
- * production code exists, so they should fail during the red phase.
+ * production code exists.
  *
  * Acceptance criteria covered:
  * - I can flag a sighting during moderation.

@@ -28,8 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * TDD red-phase tests for US-A09 - Moderate reported content.
  *
  * These tests intentionally describe the next slice of behaviour before the
- * production classes exist. They should fail now, giving a clear red phase for
- * Sprint 5 development.
+ * production classes exist.
  *
  * Acceptance criteria covered:
  * - Admins can view reported submissions.
