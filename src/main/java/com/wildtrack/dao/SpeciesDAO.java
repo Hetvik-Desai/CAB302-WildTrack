@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Defines the database operations for managing species records (US-A02, US-A03, US-A05/US-A04).
+ * Defines the database operations for managing species records.
  * Deactivation is soft-delete only - so species are
  * never hard-removed once linked migration or sighting data exists.
  */

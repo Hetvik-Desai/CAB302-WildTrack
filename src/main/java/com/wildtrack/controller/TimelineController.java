@@ -39,59 +39,55 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * US-R09: lets a Researcher pick a species and see its migration history as a route diagram, in date order.
- * A scrub slider and Play button step through the species' waypoints one at a time.
- * US-R10/US-R11: the Pattern Alerts panel below shows notable changes for whichever species is currently selected.
- * The diagram plots real latitude/longitude scaled to fit - it is a styled diagram, not a real map.
+ * Timeline screen for researchers.
+ * Shows a species' migration route as a diagram, with a slider and Play button to step through it.
+ * Also shows pattern alerts for the selected species.
+ * The diagram is scaled from latitude/longitude. It is not a real map.
  */
 public class TimelineController {
 
-    // =====================================================================
-    // FXML-injected fields
-    // =====================================================================
-
+    // FXML fields linked to the timeline screen.
     @FXML private ComboBox<SpeciesOption> speciesComboBox;
-    @FXML private Pane routePane;
-    @FXML private Label noDataLabel;   // shown when a species has zero migration records
-    @FXML private Label errorLabel;    // shown when a database call fails
-    @FXML private NavBarController navBarController;    @FXML private Hyperlink backButton;
+    @FXML private Pane routePane;   // where the route diagram is drawn.
+    @FXML private Label noDataLabel;
+    @FXML private Label errorLabel;
+    @FXML private NavBarController navBarController;
+    @FXML private Hyperlink backButton;
     @FXML private ScrollPane scrollPane;
-    @FXML private VBox alertsListContainer;
+    @FXML private VBox alertsListContainer;   // holds the alert rows.
     @FXML private Label noAlertsLabel;
-    @FXML private Slider waypointSlider;
+    @FXML private Slider waypointSlider;    // picks which waypoint is highlighted.
     @FXML private Button playButton;
-    @FXML private Label selectedWaypointLabel;
+    @FXML private Label selectedWaypointLabel;   // shows the date and region of that waypoint.
 
+    // settings for how the diagram looks and how fast Play moves.
     private static final Color ROUTE_COLOR = Color.web("#4FA8D8");
     private static final double MARKER_RADIUS = 7;
     private static final double DIAGRAM_MARGIN = 40;
     private static final Duration PLAYBACK_STEP_DELAY = Duration.seconds(1.2);
 
-    // Not final - tests can swap these out for fakes.
     private MigrationRecordDAO migrationRecordDAO = new SqliteMigrationRecordDAO(DatabaseConnection.getInstance());
     private MigrationPatternAnalyzer analyzer = new MigrationPatternAnalyzer();
 
-    // Carried over from the dashboard so the Back button can return to it with the user still "logged in" (no re-fetching from the DB).
     private User currentUser;
 
-    // Scrub bar state - kept in sync with whichever species is currently loaded along with their final/end location.
+    // data and state for the species currently shown.
     private List<MigrationRecord> currentRecords = List.of();
-    private WaypointNavigator waypointNavigator = new WaypointNavigator(0);
-    private Timeline playbackTimeline;
+    private WaypointNavigator waypointNavigator = new WaypointNavigator(0);  // keeps the slider index valid.
+    private Timeline playbackTimeline;   // runs the Play button.
     private boolean isPlaying = false;
 
-    /** Package-private on purpose - only TimelineControllerTest needs this. */
+    /** For tests only: swaps in a fake DAO. */
     void setMigrationRecordDAO(MigrationRecordDAO migrationRecordDAO) {
         this.migrationRecordDAO = migrationRecordDAO;
     }
 
-    /** Package-private on purpose - only TimelineControllerTest needs this. */
+    /** For tests only: swaps in a fake analyzer. */
     void setAnalyzer(MigrationPatternAnalyzer analyzer) {
         this.analyzer = analyzer;
     }
 
-    /** Called by whoever navigates here, so the Back button knows who to return to.
-     *  Also tells the shared nav bar which user and page to show. */
+    /** Saves the logged-in user and sets up the nav bar. The user is needed for the Back button. */
     public void setUser(User user) {
         this.currentUser = user;
         navBarController.setUser(user, "Migration History");
@@ -126,6 +122,7 @@ public class TimelineController {
     // Data loading
     // =====================================================================
 
+    // Fills the species dropdown from the database.
     private void loadSpeciesOptions() {
         try {
             List<SpeciesOption> options = migrationRecordDAO.findActiveSpeciesOptions();
@@ -141,9 +138,10 @@ public class TimelineController {
         }
     }
 
+    // loads the migration records and alerts for the chosen species.
     private void loadTimelineFor(SpeciesOption species) {
         errorLabel.setText("");
-        stopPlayback(); // switching species mid-replay would be confusing - always stop first.
+        stopPlayback();  // stop any replay from the previous species.
 
         try {
             List<MigrationRecord> records = migrationRecordDAO.findBySpeciesId(species.getSpeciesId());
@@ -182,8 +180,7 @@ public class TimelineController {
         }
     }
 
-    /** Selects a species by id in the dropdown - kept from before in case another screen wants to link here later. */
-
+    /** selects a species in the dropdown by its id. */
     public void selectSpecies(int speciesId) {
         for (SpeciesOption option : speciesComboBox.getItems()) {
             if (option.getSpeciesId() == speciesId) {
@@ -193,6 +190,7 @@ public class TimelineController {
         }
     }
 
+    // shows an error message and clears the diagram, alerts and slider.
     private void showError(String message) {
         errorLabel.setText(message);
         noDataLabel.setVisible(false);
@@ -205,8 +203,7 @@ public class TimelineController {
         stopPlayback();
     }
 
-    /** Redraws whichever waypoint is currently selected - used when the pane is resized. */
-
+    /** redraws the diagram with the current waypoint (used when the pane is resized). */
     private void redrawCurrentSelection() {
         if (!currentRecords.isEmpty()) {
             int index = waypointNavigator.clampIndex((int) waypointSlider.getValue());
@@ -223,8 +220,7 @@ public class TimelineController {
     // Scrub bar / Play button (waypoint-by-waypoint, not a continuous animation)
     // =====================================================================
 
-    /** Highlights one waypoint on the diagram and shows its date/region underneath the slider. */
-
+    /** draws the diagram with this waypoint highlighted and shows its date and region. */
     private void selectWaypoint(int index) {
         if (currentRecords.isEmpty()) {
             return;
@@ -235,8 +231,7 @@ public class TimelineController {
         selectedWaypointLabel.setText(selected.getDisplayDate() + " · " + selected.getRegion());
     }
 
-    /** Runs when the Play button is clicked - starts or stops the waypoint-by-waypoint replay. */
-
+    /** runs when Play is clicked: starts or stops the replay. */
     @FXML
     private void handlePlayPause() {
         if (currentRecords.size() <= 1) {
@@ -250,6 +245,7 @@ public class TimelineController {
         }
     }
 
+    // starts the replay: moves to the next waypoint.
     private void startPlayback() {
         isPlaying = true;
         playButton.setText("⏸");
@@ -259,6 +255,7 @@ public class TimelineController {
         playbackTimeline.play();
     }
 
+    // moves the slider forward one waypoint, or stops at the last one.
     private void stepForward() {
         int currentIndex = waypointNavigator.clampIndex((int) waypointSlider.getValue());
 
@@ -269,6 +266,7 @@ public class TimelineController {
         waypointSlider.setValue(waypointNavigator.nextIndex(currentIndex));
     }
 
+    // stops the replay and changes the button back to play.
     private void stopPlayback() {
         isPlaying = false;
         playButton.setText("▶");
@@ -282,8 +280,8 @@ public class TimelineController {
     // =====================================================================
 
     /**
-     * Plots each record's latitude/longitude, scaled to fit the pane, and connects them with dashed lines in date order.
-     * The waypoint at selectedIndex is drawn larger and filled to mark it as the "current" one.
+     * draws the route: a circle for each waypoint, joined by dashed lines in date order.
+     * The selected waypoint is bigger and filled in.
      */
     private void drawRoute(List<MigrationRecord> records, int selectedIndex) {
         routePane.getChildren().clear();
@@ -309,8 +307,7 @@ public class TimelineController {
             yPoints[i] = scale(record.getLatitude(), minLat, maxLat, height - DIAGRAM_MARGIN, DIAGRAM_MARGIN);
         }
 
-        // Dashed connecting lines, drawn first so markers sit on top.
-
+        // dashed connecting lines, drawn first so markers sit on top.
         for (int i = 0; i < records.size() - 1; i++) {
             Line line = new Line(xPoints[i], yPoints[i], xPoints[i + 1], yPoints[i + 1]);
             line.setStroke(ROUTE_COLOR);
@@ -319,8 +316,7 @@ public class TimelineController {
             routePane.getChildren().add(line);
         }
 
-        // Waypoint markers - hollow circles, with the currently selected one drawn larger and filled.
-
+        // waypoint markers - hollow circles, with the currently selected one drawn larger and filled.
         for (int i = 0; i < records.size(); i++) {
             boolean isSelected = (i == selectedIndex);
             Circle marker = new Circle(xPoints[i], yPoints[i], isSelected ? MARKER_RADIUS + 3 : MARKER_RADIUS);
@@ -331,9 +327,7 @@ public class TimelineController {
         }
     }
 
-    /** Linearly maps a value from one range to another.
-     * Falls back to the range's midpoint if the source range is zero. */
-
+    /** converts a value from one range to another (e.g. a latitude to a screen position). */
     private double scale(double value, double sourceMin, double sourceMax, double targetMin, double targetMax) {
         if (sourceMax - sourceMin == 0) {
             return (targetMin + targetMax) / 2;
@@ -345,8 +339,7 @@ public class TimelineController {
     // Pattern Alerts panel
     // =====================================================================
 
-    /** Clears and rebuilds the alerts panel for whichever species was just loaded. */
-
+    /** clears the alerts panel and adds a row for each alert. */
     private void renderAlerts(List<MigrationAlert> alerts) {
         alertsListContainer.getChildren().clear();
         noAlertsLabel.setVisible(alerts.isEmpty());
@@ -356,8 +349,7 @@ public class TimelineController {
         }
     }
 
-    /** Builds one alert row: type + explanation on the left, a "View on map" link on the right. */
-
+    /** builds one alert row: the title and message on the left, "View on map" on the right. */
     private HBox buildAlertRow(MigrationAlert alert) {
         Label titleLabel = new Label(alert.getAlertTypeLabel());
         titleLabel.getStyleClass().add("field-label");
@@ -372,7 +364,6 @@ public class TimelineController {
         viewOnMapLink.getStyleClass().add("signup-link");
 
         // Makes sure the route diagram above is scrolled into view.
-
         viewOnMapLink.setOnAction(e -> scrollToRouteDiagram());
 
         Region spacer = new Region();
@@ -393,6 +384,7 @@ public class TimelineController {
     // Navigation
     // =====================================================================
 
+    /** runs when Back is clicked: returns to the researcher dashboard. */
     @FXML
     private void handleBack() {
         stopPlayback(); // don't leave a Timeline running against a screen the user has left

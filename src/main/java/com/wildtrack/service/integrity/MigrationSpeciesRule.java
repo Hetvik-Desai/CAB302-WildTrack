@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Integrity rule (US-A11): finds migration records that belong to a species
+ * Integrity rule: finds migration records that belong to a species
  * that is deactivated or no longer exists.
  * A deactivated species keeps its records on purpose (soft delete), so those are
  * reported as "review" items for the admin, not as errors.

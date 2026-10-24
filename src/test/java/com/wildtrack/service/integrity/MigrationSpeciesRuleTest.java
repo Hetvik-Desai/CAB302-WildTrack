@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Tests for US-A11: MigrationSpeciesRule reports migration records whose species
+ * Tests for MigrationSpeciesRule reports migration records whose species
  * is deactivated or missing. Species 1 is active, species 2 is deactivated,
  * and species 99 does not exist at all.
  */
@@ -99,7 +99,7 @@ class MigrationSpeciesRuleTest {
         assertEquals(rule.getName(), issue.ruleName());
     }
 
-    // Stub DAOs: just lists, no database
+    // temporary DAOs: just lists, no database
     private static class StubSpeciesDAO implements SpeciesDAO {
         final List<Species> all = new ArrayList<>();
 

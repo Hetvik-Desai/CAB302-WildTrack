@@ -21,8 +21,8 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 /**
- * Controller for the Explorer dashboard (explorer-dashboard.fxml).
- * Explorers can view their profile and the Migration Map.
+ * Controller for the Explorer user dashboard.
+ * Explorers can view their user profile, the Migration Map, Sightings, and Species information.
  */
 public class ExplorerDashboardController {
 
@@ -35,7 +35,7 @@ public class ExplorerDashboardController {
         welcomeLabel.setText("Welcome, " + user.getUsername() + "!");
     }
 
-    /** Runs when "User Profile" is clicked - opens the placeholder profile screen. */
+    /** function for redirecting to user profile screen. */
     @FXML
     private void handleUserProfile(ActionEvent event) {
         try {
@@ -73,7 +73,7 @@ public class ExplorerDashboardController {
         }
     }
 
-    /** Runs when "Sightings" is clicked - opens the sightings page. */
+    /** function for redirecting to sightings screen. */
     @FXML
     private void handleSightings(ActionEvent event) {
         try {
@@ -89,7 +89,7 @@ public class ExplorerDashboardController {
             welcomeLabel.setText("Unable to open sightings. Please try again later.");
         }
     }
-    /** Runs when "Species Profile" is clicked - opens the species selection screen. */
+    /** function for redirecting to species profile screen.*/
     @FXML
     private void handleSpeciesProfile(ActionEvent event) {
         try {
@@ -106,7 +106,7 @@ public class ExplorerDashboardController {
         }
     }
 
-    /** Runs when the logout icon is clicked - returns to the login screen. */
+    /** function for logging out the user and goes back to login-screen. */
     @FXML
     private void handleLogout(ActionEvent event) {
         try {

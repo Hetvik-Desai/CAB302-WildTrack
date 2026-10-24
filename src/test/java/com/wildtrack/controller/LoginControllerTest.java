@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
- * Unit tests for LoginController's authentication logic (US-S01).
+ * Unit tests for LoginController's authentication logic.
  * Uses a fake UserDAO instead of SqliteUserDAO so these tests run fast
  * and don't depend on the real wildtrack.db or its seed data.
  */

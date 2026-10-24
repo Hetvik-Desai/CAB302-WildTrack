@@ -4,8 +4,8 @@ import com.wildtrack.model.MigrationRecord;
 import java.util.List;
 
 /**
- * Defines the database operations needed for the migration timeline (US-R09).
- * Also reused by MapService (US-E01) and SpeciesManagementController (US-A05)
+ * Defines the database operations needed for the migration timeline.
+ * Also reused by MapService and SpeciesManagementController.
  * since both need the same migration record CRUD + species-option lookup.
  */
 public interface MigrationRecordDAO {
@@ -22,7 +22,7 @@ public interface MigrationRecordDAO {
     /** Saves changes to an existing migration record, matched by its migrationId. */
     void update(MigrationRecord record);
 
-    /** Permanently removes a migration record by id — no soft-delete for these. */
+    /** Permanently removes a migration record by id - no soft-delete for these. */
     void delete(int migrationId);
 
     /** Returns every active species, for populating the timeline's species selector. */

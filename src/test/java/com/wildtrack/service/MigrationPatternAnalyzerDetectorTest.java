@@ -14,9 +14,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Tests how MigrationPatternAnalyzer uses the detectors it is given (Strategy pattern, US-R10).
- * The original MigrationPatternAnalyzerTest is left unchanged on purpose: it shows the
- * default analyzer behaves exactly as it did before the refactor.
+ * Tests that MigrationPatternAnalyzer works with different sets of pattern detectors (Strategy pattern).
+ * Each detector checks for one kind of change (e.g. timing or route), and the analyzer runs whichever
+ * detectors it is given. These tests check that:
+ * - the default analyzer reports both timing and route changes,
+ * - the analyzer only runs the detectors it is given,
+ * - a new detector can be added without changing the analyzer.
  */
 class MigrationPatternAnalyzerDetectorsTest {
 
@@ -74,7 +77,7 @@ class MigrationPatternAnalyzerDetectorsTest {
     @Test
     void analyzer_runsANewDetector_withoutAnyChangeToTheAnalyzer() {
         // A brand-new kind of check, written here in the test: it records which years it was asked to compare.
-        // This is the point of the refactor - a new alert type needs a new class, not an edit to the analyzer.
+        // the point of the refactor - a new alert type needs a new class, not an edit to the analyzer.
         PatternDetector alwaysAlerts = (speciesId, speciesName, earlierYear, laterYear, earlierRecords, laterRecords) ->
                 Optional.of(new MigrationAlert(speciesId, speciesName, MigrationAlert.AlertType.TIMING_SHIFT,
                         "custom detector ran for " + earlierYear + " -> " + laterYear, earlierYear, laterYear));

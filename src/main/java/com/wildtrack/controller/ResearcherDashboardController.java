@@ -21,25 +21,27 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 /**
- * Controller for the Researcher dashboard (researcher-dashboard.fxml).
- * Researchers have all Explorer features (profile, map) plus Migration Timeline (US-R09).
- * Pattern-change alerts (US-R10/US-R11) are implemented.
+ * Controller for Researcher dashboard.
+ * Opens the other screens/features - user profile, migration timeline, researcher tools,
+ * map, sightings, species profile and handles logout.
  */
 public class ResearcherDashboardController {
 
-    @FXML private Label welcomeLabel;
+    // FXML fields linked to the dashboard screen.
+    @FXML private Label welcomeLabel;    // also used to show error messages.
     @FXML private Button viewTimelineButton;
     @FXML private Button researcherToolsButton;
 
+    // The logged-in user, passed in from the login screen.
     private User currentUser;
 
+    /** saves the logged-in user and shows a welcome message. */
     public void setUser(User user) {
         this.currentUser = user;
         welcomeLabel.setText("Welcome, " + user.getUsername() + "!");
     }
 
-    /** Runs when "User Profile" is clicked - opens the placeholder profile screen. */
-
+    /** runs when the user profile is clicked - opens the profile screen. */
     @FXML
     private void handleUserProfile(ActionEvent event) {
         try {
@@ -51,15 +53,14 @@ public class ResearcherDashboardController {
                 controller.setUser(currentUser);
             }
 
+            //switch to profile screen
             navigateTo(event, root, "WildTrack - Profile");
         } catch (IOException e) {
             welcomeLabel.setText("Unable to open your profile. Please try again later.");
         }
     }
 
-    /** Runs when "Migration Map" is clicked - passes the logged-in user through so
-     *  the map's Back button knows which dashboard to return to. */
-
+    /** runs when the migration map is clicked - opens the map screen. */
     @FXML
     private void handleMigrationMap(ActionEvent event) {
         try {
@@ -77,8 +78,7 @@ public class ResearcherDashboardController {
         }
     }
 
-    /** Runs when "Migration Timeline" is clicked - changes to the timeline screen (US-R09). */
-
+    /** runs when the migration timeline is clicked - opens the timeline screen. */
     @FXML
     private void handleViewTimeline() {
         try {
@@ -90,6 +90,7 @@ public class ResearcherDashboardController {
                 controller.setUser(currentUser);
             }
 
+            // gets the window from the button and swap in the timeline screen.
             Stage stage = (Stage) viewTimelineButton.getScene().getWindow();
             stage.getScene().setRoot(root);
             stage.setTitle("WildTrack - Migration Timeline");
@@ -99,8 +100,7 @@ public class ResearcherDashboardController {
         }
     }
 
-    /** Runs when "Migration Timeline" is clicked - changes to the timeline screen (US-R09). */
-
+    /** runs when the researcher tools is clicked - opens the researcher tools screen. */
     @FXML
     private void handleResearcherTools() {
         try {
@@ -112,6 +112,7 @@ public class ResearcherDashboardController {
                 controller.setCurrentUser(currentUser);
             }
 
+            // passes the user to the tools screen.
             Stage stage = (Stage) researcherToolsButton.getScene().getWindow();
             stage.getScene().setRoot(root);
             stage.setTitle("WildTrack - Researcher Tools");
@@ -121,7 +122,7 @@ public class ResearcherDashboardController {
         }
     }
 
-    /** Runs when "Sightings" is clicked - opens the sightings page. */
+    /** runs when sightings is clicked - opens the sightings page. */
     @FXML
     private void handleSightings(ActionEvent event) {
         try {
@@ -129,6 +130,8 @@ public class ResearcherDashboardController {
             Parent root = loader.load();
 
             SightingsController controller = loader.getController();
+
+            //creates the servicee that gets the sightings data from the database.
             SightingService sightingService = new SightingService(new SqliteSightingDAO(DatabaseConnection.getInstance()));
             controller.init(sightingService, currentUser);
 
@@ -138,7 +141,7 @@ public class ResearcherDashboardController {
         }
     }
 
-    /** Runs when "Species Profile" is clicked - opens the species selection screen. */
+    /** runs when species profile is clicked - opens the species selection screen. */
     @FXML
     private void handleSpeciesProfile(ActionEvent event) {
         try {
@@ -155,8 +158,7 @@ public class ResearcherDashboardController {
         }
     }
 
-    /** Runs when the logout icon is clicked - returns to the login screen. */
-
+    /** runs when the logout icon is clicked - returns to the login screen. */
     @FXML
     private void handleLogout(ActionEvent event) {
         try {
@@ -168,7 +170,7 @@ public class ResearcherDashboardController {
         }
     }
 
-    /** Shared helper - swaps the current scene for a newly loaded one and updates the window title. */
+    /** shared helper - swaps the current scene for a newly loaded one and updates the window title. */
     private void navigateTo(ActionEvent event, Parent root, String title) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.getScene().setRoot(root);

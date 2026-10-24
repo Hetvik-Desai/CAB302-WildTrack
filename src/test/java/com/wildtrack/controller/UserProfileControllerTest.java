@@ -5,8 +5,12 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Tests for UserProfileController: the profile summary text and the dashboard path for each role.
+ */
 class UserProfileControllerTest {
 
+    // Checks an Explorer's details are formatted correctly for display
     @Test
     void buildProfileSummary_formatsExplorerProfileForDisplay() {
         User user = new User(
@@ -31,6 +35,7 @@ class UserProfileControllerTest {
         assertEquals("+61 431 123 123", summary.phone());
     }
 
+    // Explorer users should go back to the Explorer dashboard
     @Test
     void dashboardPath_returnsExplorerDashboardForExplorer() {
         assertEquals(
@@ -39,6 +44,7 @@ class UserProfileControllerTest {
         );
     }
 
+    // Researcher users should go back to the Researcher dashboard
     @Test
     void dashboardPath_returnsResearcherDashboardForResearcher() {
         assertEquals(

@@ -19,32 +19,36 @@ import java.time.format.DateTimeParseException;
 
 /**
  * Controller for the User Profile screen.
+ * Shows the user's details and role information, and returns to the right dashboard.
  */
 public class UserProfileController {
 
+    // date format used in the database, and the format shown on screen.
     private static final DateTimeFormatter STORED_DATE = DateTimeFormatter.ISO_LOCAL_DATE;
     private static final DateTimeFormatter DISPLAY_DATE = DateTimeFormatter.ofPattern("dd MMM yyyy");
 
+    // FXML labels linked to the profile screen.
     @FXML private Label nameLabel;
     @FXML private Label fullNameValueLabel;
     @FXML private Label emailLabel;
-    @FXML private Label passwordLabel;
+    @FXML private Label passwordLabel;  // shows hidden dots, never the real password.
     @FXML private Label phoneLabel;
     @FXML private NavBarController navBarController;
     @FXML private Label roleNameLabel;
     @FXML private Label roleCardNameLabel;
     @FXML private Label roleDescriptionLabel;
     @FXML private Label roleCardIconLabel;
-    @FXML private Label roleDetailsLabel;
-    @FXML private Button roleDetailsButton;
+    @FXML private Label roleDetailsLabel;   // extra role info, hidden until the button is clicked.
+    @FXML private Button roleDetailsButton;  // shows or hides roleDetailsLabel.
     @FXML private Label memberSinceLabel;
     @FXML private Label basedInLabel;
-    @FXML private Label statusLabel;
+    @FXML private Label statusLabel;  // shows account status and error messages.
 
+    // The logged-in user, and the service that gives the text for each role.
     private User currentUser;
     private final UserRoleProfileService roleProfileService = new UserRoleProfileService();
 
-    /** Called by whichever dashboard navigates here. */
+    /** saves the logged-in user and fills the screen with their details. Called by the dashboard. */
     public void setUser(User user) {
         this.currentUser = user;
         UserRoleProfileService.RolePresentation role = roleProfileService.profileFor(user.getRole());
@@ -55,6 +59,8 @@ public class UserProfileController {
         emailLabel.setText(summary.email());
         passwordLabel.setText(summary.maskedPassword());
         phoneLabel.setText(summary.phone());
+
+        // tell the nav bar who is logged in and which page this is.
         navBarController.setUser(user, "Profile");
         roleNameLabel.setText(role.label());
         roleCardNameLabel.setText(role.label());
@@ -69,6 +75,7 @@ public class UserProfileController {
         statusLabel.setText(user.isActive() ? "Active account" : "Inactive account");
     }
 
+    /** runs when the role details button is clicked: shows or hides the extra role info. */
     @FXML
     private void handleRoleDetailsToggle() {
         boolean showDetails = !roleDetailsLabel.isVisible();
@@ -111,6 +118,7 @@ public class UserProfileController {
         }
     }
 
+    /** Returns the dashboard file for a role, or null if the role has no dashboard here. */
     static String dashboardPathFor(User.Role role) {
         if (role == User.Role.EXPLORER) {
             return "/com/wildtrack/fxml/explorer-dashboard.fxml";
@@ -121,11 +129,13 @@ public class UserProfileController {
         return null;
     }
 
+    // Public version: gets the role text itself, then builds the summary (used by tests).
     static ProfileSummary buildProfileSummary(User user) {
         UserRoleProfileService.RolePresentation role = new UserRoleProfileService().profileFor(user.getRole());
         return buildProfileSummary(user, role);
     }
 
+    // collects the values shown on the profile screen.
     private static ProfileSummary buildProfileSummary(User user, UserRoleProfileService.RolePresentation role) {
         return new ProfileSummary(
                 user.getUsername(),
@@ -139,6 +149,7 @@ public class UserProfileController {
         );
     }
 
+    // converts the stored date to a nicer format.
     private static String formatMemberSince(String storedDate) {
         if (storedDate == null || storedDate.isBlank()) {
             return "Unknown";
@@ -151,6 +162,7 @@ public class UserProfileController {
         }
     }
 
+    // holds the values shown on the profile screen.
     record ProfileSummary(
             String fullName,
             String email,

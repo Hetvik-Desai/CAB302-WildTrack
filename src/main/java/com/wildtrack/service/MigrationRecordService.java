@@ -11,7 +11,7 @@ import java.time.format.ResolverStyle;
  * Create and update share the same validate() method
  */
 public class MigrationRecordService {
-    // STRICT resolver rejects impossible dates like 31-02-2024 instead of silently rolling them
+    // strict resolver rejects impossible dates like 31-02-2024 instead of silently rolling them
     // over to 02-03-2024, which the default resolver would do.
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd-MM-uuuu")
             .withResolverStyle(ResolverStyle.STRICT);
@@ -69,7 +69,7 @@ public class MigrationRecordService {
         if (record.getSequenceOrder() != null && record.getSequenceOrder() < 0)
             throw new IllegalArgumentException("Sequence order must be zero or greater.");
 
-        // NEW (US-A11): a migration record must belong to a species that exists and is still active
+        // a migration record must belong to a species that exists and is still active
         boolean speciesIsActive = migrationDAO.findActiveSpeciesOptions().stream()
                 .anyMatch(option -> option.getSpeciesId() == record.getSpeciesId());
         if (!speciesIsActive)

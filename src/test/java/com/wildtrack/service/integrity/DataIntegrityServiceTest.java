@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Tests for US-A11: DataIntegrityService runs every rule, combines their findings,
+ * Tests for DataIntegrityService runs every rule, combines their findings,
  * is admin-only, and keeps going if one rule breaks.
  */
 class DataIntegrityServiceTest {

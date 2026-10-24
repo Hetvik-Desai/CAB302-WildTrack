@@ -6,8 +6,12 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+/**
+ * Tests for UserRoleProfileService: the label, description and icon shown for each user role.
+ */
 class UserRoleProfileServiceTest {
 
+    // The service used by all tests
     private final UserRoleProfileService service = new UserRoleProfileService();
 
     @Test

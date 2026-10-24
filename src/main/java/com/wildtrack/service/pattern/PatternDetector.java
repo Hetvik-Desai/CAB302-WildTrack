@@ -8,7 +8,7 @@ import java.util.Optional;
 
 /**
  * One way of spotting a "notable change" between two consecutive years of a
- * species' migration records (US-R10).
+ * species' migration records.
  *
  * Each kind of change is its own class (Strategy pattern), so a new kind of
  * alert is added by writing a new detector, not by editing MigrationPatternAnalyzer.
